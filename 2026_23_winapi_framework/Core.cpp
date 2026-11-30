@@ -54,6 +54,7 @@ void Core::MainUpdate()
 	pos.y += GET_WHEEL;
 
 	obj.SetPos(pos);*/
+
 }
 
 void Core::CreateBackBuffer()
