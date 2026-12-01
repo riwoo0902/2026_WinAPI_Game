@@ -1,34 +1,15 @@
 #pragma once
 #include<unordered_map>
-//#include<unordered_set>
-
-using Event = std::function<void()>;
-
-struct Handle
-{
-public:
-	Event evt;
-	UINT id;
-public:
-	bool operator==(Handle other) 
-	{ 
-		return id == other.id; 
-	};
-};
+#include "Action.h"
 
 class EventBus
 {
-	DECLARE_SINGLE(EventBus);
 public:
-	Handle Subscribe(wstring group, Event callback);
-	void UnSubscribe(wstring group, Handle handle);
-	void Raise(wstring group);
-	void Clear(wstring group);
-	void ClearAll();
+	static EventHandle Subscribe(wstring group, Event callback);
+	static void UnSubscribe(wstring group, EventHandle handle);
+	static void Raise(wstring group);
+	static void Clear(wstring group);
 private:
-	UINT GetuniqueId() { return id++; };
-private:
-	std::unordered_map<wstring, vector<Handle>> events;
-	UINT id = 0;
+	static std::unordered_map<wstring, Action> events;
 };
 

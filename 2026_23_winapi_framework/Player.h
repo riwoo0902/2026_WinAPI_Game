@@ -7,6 +7,7 @@ class Player :
 {
 public:
     Player();
+    ~Player() override;
     void Update() override;
     void Render(HDC hdc) override;
 
@@ -15,5 +16,7 @@ private:
     float m_fireTimer;
     Texture* m_tex;
     Animator* m_animator;
+private:
+    EventHandle handle;
 };
 

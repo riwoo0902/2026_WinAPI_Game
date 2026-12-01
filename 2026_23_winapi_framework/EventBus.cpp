@@ -1,34 +1,25 @@
 #include "pch.h"
 #include "EventBus.h"
 
+std::unordered_map<wstring, Action> EventBus::events;
 
-Handle EventBus::Subscribe(wstring group, Event callback)
+EventHandle EventBus::Subscribe(wstring group, Event callback)
 {
-	UINT id = GetuniqueId();
-	Handle handle = { callback , id };
-	events[group].push_back(handle);
+	EventHandle handle = events[group].Subscribe(callback);
 	return handle;
 }
 
-void EventBus::UnSubscribe(wstring group, Handle handle)
+void EventBus::UnSubscribe(wstring group, EventHandle handle)
 {
-	std::remove(events[group].begin(), events[group].end(), handle);
+	events[group].UnSubscribe(handle);
 }
 
-void EventBus::Raise(std::wstring group)
+void EventBus::Raise(wstring group)
 {
-	for (auto handle : events[group])
-	{
-		handle.evt();
-	}
+	events[group].Raise();
 }
 
 void EventBus::Clear(wstring group)
 {
-	events[group].clear();
-}
-
-void EventBus::ClearAll()
-{
-	events.clear();
+	events[group].Clear();
 }

@@ -5,6 +5,7 @@
 Bullet::Bullet()
 {
 	AddComponent<CircleCollider>();
+	EventBus::Raise(L"Player Print");
 }
 
 void Bullet::Update()
