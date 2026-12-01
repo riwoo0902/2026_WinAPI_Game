@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "EventBus.h"
 
+std::unordered_map<wstring, Action> EventBus::events;
+
 EventHandle EventBus::Subscribe(wstring group, Event callback)
 {
 	EventHandle handle = events[group].Subscribe(callback);
