@@ -17,6 +17,7 @@ public:
 private:
 	UINT GetNewHandle() { return ++uniqueHandle; }
 private:
+	//function은 비교가 불가능 함으로 EventHandle 이랑 묶어서 관리한다.
 	struct Entry
 	{
 		EventHandle handle;

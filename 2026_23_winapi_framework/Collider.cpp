@@ -9,6 +9,7 @@
 Collider::Collider(ColliderType type)
     : m_type(type)
     , m_id(m_nextId++)
+    , m_collisionable(nullptr)
 {
     GET_SINGLE(CollisionManager)->Register(this);
 }
@@ -57,4 +58,10 @@ Vec2 Collider::GetCenter() const
 float Collider::GetAngle() const
 {
     return GetOwner()->GetAngle();
+}
+
+void Collider::SetOwner(Object* owner)
+{
+    Component::SetOwner(owner);
+    m_collisionable = dynamic_cast<ICollisionable*>(owner);
 }
