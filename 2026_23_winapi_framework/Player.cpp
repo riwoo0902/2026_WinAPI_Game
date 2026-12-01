@@ -7,6 +7,11 @@
 #include "BoxCollider.h"
 #include "Animator.h"
 
+void Print()
+{
+    std::cout << "123";
+}
+
 Player::Player()
     : m_tex(nullptr)
 {
@@ -20,6 +25,13 @@ Player::Player()
         { 0, 0, }, { 32, 32 }, { 32,0 }, 6, 0.1);
     m_animator->Play(L"Walk");
     SetSize(m_animator->GetFrameSize());
+    
+    handle = EventBus::Subscribe(L"Player Print", Print);
+}
+
+Player::~Player()
+{
+    EventBus::UnSubscribe(L"Player Print", handle);
 }
 
 void Player::Render(HDC hdc)

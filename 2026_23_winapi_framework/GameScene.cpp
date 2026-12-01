@@ -28,6 +28,13 @@ void GameScene::Init()
 		enemy->SetDormation(formation, {(i-2) * 20 , 0});
 	}
 
+	for (int i = 0; i < 1000; i++)
+	{
+		Enemy* enemy = AddObject<Enemy>(Layer::Enemy);
+		enemy->SetSize({ 25, 25 });
+		enemy->SetDormation(formation, { (i - 2) * 20 , 0 });
+	}
+
 	Player* player = AddObject<Player>(Layer::Player);
 	player->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
 	//player->SetSize({ 100, 100 });

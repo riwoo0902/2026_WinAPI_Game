@@ -13,7 +13,12 @@ public:							                          \
 	{							                          \
 		static className inst;                            \
 		return &inst;			                          \
-	}
+	}	
+
+#define CopySealed(ClassName)                             \
+public:							                          \
+	ClassName(const ClassName&) = delete;                 \
+	ClassName& operator=(const ClassName&) = delete
 
 #define GET_SINGLE(className) className::GetInst()
 #define fDT Time::GetDT()

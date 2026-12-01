@@ -41,23 +41,23 @@
     <Filter Include="Engine\03. Object\Effect">
       <UniqueIdentifier>{86e942e2-6e13-4642-bffa-76f6d81dab68}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\05. Resource\06. Component">
-      <UniqueIdentifier>{0740e712-be89-4602-af80-4accfbf48c62}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\05. Resource\06. Component\Animation">
-      <UniqueIdentifier>{a2d7b3af-666a-4025-b2ac-097f31ce3759}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\05. Resource\06. Component\Physics">
-      <UniqueIdentifier>{08ad007d-8260-43ac-97a3-4687f7d78e86}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\05. Resource\06. Component\Collider">
-      <UniqueIdentifier>{8a9e0a47-dfe3-4d26-a034-7a2a22d75619}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\Interface">
       <UniqueIdentifier>{cad665c3-f792-4be2-bf6c-5ebc153f4e77}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\09.Event">
       <UniqueIdentifier>{62824f06-4b0c-4e44-ba4d-1a7bdd829fbd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\06. Component">
+      <UniqueIdentifier>{0740e712-be89-4602-af80-4accfbf48c62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\06. Component\Animation">
+      <UniqueIdentifier>{a2d7b3af-666a-4025-b2ac-097f31ce3759}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\06. Component\Physics">
+      <UniqueIdentifier>{08ad007d-8260-43ac-97a3-4687f7d78e86}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\06. Component\Collider">
+      <UniqueIdentifier>{8a9e0a47-dfe3-4d26-a034-7a2a22d75619}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -131,16 +131,16 @@
       <Filter>Engine\05. Resource</Filter>
     </ClInclude>
     <ClInclude Include="Component.h">
-      <Filter>Engine\05. Resource\06. Component</Filter>
+      <Filter>Engine\06. Component</Filter>
     </ClInclude>
     <ClInclude Include="Collider.h">
-      <Filter>Engine\05. Resource\06. Component\Collider</Filter>
+      <Filter>Engine\06. Component\Collider</Filter>
     </ClInclude>
     <ClInclude Include="CircleCollider.h">
-      <Filter>Engine\05. Resource\06. Component\Collider</Filter>
+      <Filter>Engine\06. Component\Collider</Filter>
     </ClInclude>
     <ClInclude Include="BoxCollider.h">
-      <Filter>Engine\05. Resource\06. Component\Collider</Filter>
+      <Filter>Engine\06. Component\Collider</Filter>
     </ClInclude>
     <ClInclude Include="CollisionManager.h">
       <Filter>Engine\02. Manager</Filter>
@@ -152,16 +152,19 @@
       <Filter>Engine\08. Module</Filter>
     </ClInclude>
     <ClInclude Include="Animator.h">
-      <Filter>Engine\05. Resource\06. Component\Animation</Filter>
+      <Filter>Engine\06. Component\Animation</Filter>
     </ClInclude>
     <ClInclude Include="Animation.h">
-      <Filter>Engine\05. Resource\06. Component\Animation</Filter>
+      <Filter>Engine\06. Component\Animation</Filter>
     </ClInclude>
     <ClInclude Include="Splash.h">
       <Filter>Engine\03. Object\Effect</Filter>
     </ClInclude>
     <ClInclude Include="ICollisionable.h">
       <Filter>Engine\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Action.h">
+      <Filter>Engine\09.Event</Filter>
     </ClInclude>
     <ClInclude Include="EventBus.h">
       <Filter>Engine\09.Event</Filter>
@@ -233,16 +236,16 @@
       <Filter>Engine\05. Resource</Filter>
     </ClCompile>
     <ClCompile Include="Component.cpp">
-      <Filter>Engine\05. Resource\06. Component</Filter>
+      <Filter>Engine\06. Component</Filter>
     </ClCompile>
     <ClCompile Include="Collider.cpp">
-      <Filter>Engine\05. Resource\06. Component\Collider</Filter>
+      <Filter>Engine\06. Component\Collider</Filter>
     </ClCompile>
     <ClCompile Include="BoxCollider.cpp">
-      <Filter>Engine\05. Resource\06. Component\Collider</Filter>
+      <Filter>Engine\06. Component\Collider</Filter>
     </ClCompile>
     <ClCompile Include="CircleCollider.cpp">
-      <Filter>Engine\05. Resource\06. Component\Collider</Filter>
+      <Filter>Engine\06. Component\Collider</Filter>
     </ClCompile>
     <ClCompile Include="CollisionManager.cpp">
       <Filter>Engine\02. Manager</Filter>
@@ -254,13 +257,16 @@
       <Filter>Engine\08. Module</Filter>
     </ClCompile>
     <ClCompile Include="Animator.cpp">
-      <Filter>Engine\05. Resource\06. Component\Animation</Filter>
+      <Filter>Engine\06. Component\Animation</Filter>
     </ClCompile>
     <ClCompile Include="Animation.cpp">
-      <Filter>Engine\05. Resource\06. Component\Animation</Filter>
+      <Filter>Engine\06. Component\Animation</Filter>
     </ClCompile>
     <ClCompile Include="Splash.cpp">
       <Filter>Engine\03. Object\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="Action.cpp">
+      <Filter>Engine\09.Event</Filter>
     </ClCompile>
     <ClCompile Include="EventBus.cpp">
       <Filter>Engine\09.Event</Filter>
