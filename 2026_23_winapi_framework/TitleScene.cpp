@@ -11,6 +11,8 @@ void TitleScene::OnUpdate()
 {
 	if (GET_KEYDOWN(Key::ENTER))
 		GET_SINGLE(SceneManager)->LoadScene(L"Game");
+	if (GET_KEYDOWN(Key::F1))
+		GET_SINGLE(SceneManager)->LoadScene(L"YKJ");
 
 }
 

@@ -2,12 +2,14 @@
 #include "SceneManager.h"
 #include "TitleScene.h"
 #include "GameScene.h"
+#include "YKJScene.h"
 #include "CollisionManager.h"
 
 void SceneManager::Init()
 {
 	RegisterScene<TitleScene>(L"Title");
 	RegisterScene<GameScene>(L"Game");
+	RegisterScene<YKJScene>(L"YKJ");
 	LoadScene(L"Title");
 }
 

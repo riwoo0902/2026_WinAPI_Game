@@ -149,6 +149,7 @@
     <ClInclude Include="CollisionManager.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="Core.h" />
+    <ClInclude Include="CurrencyManager.h" />
     <ClInclude Include="Defines.h" />
     <ClInclude Include="EventBus.h" />
     <ClInclude Include="ICollisionable.h" />
@@ -171,6 +172,7 @@
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Time.h" />
     <ClInclude Include="TitleScene.h" />
+    <ClInclude Include="YKJScene.h" />
     <ClInclude Include="Utils.h" />
     <ClInclude Include="Vec2.h" />
     <ClInclude Include="Window.h" />
@@ -186,6 +188,7 @@
     <ClCompile Include="CollisionManager.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="Core.cpp" />
+    <ClCompile Include="CurrencyManager.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EventBus.cpp" />
     <ClCompile Include="Formation.cpp" />
@@ -206,6 +209,7 @@
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Time.cpp" />
     <ClCompile Include="TitleScene.cpp" />
+    <ClCompile Include="YKJScene.cpp" />
     <ClCompile Include="Utils.cpp" />
     <ClCompile Include="Window.cpp" />
   </ItemGroup>
