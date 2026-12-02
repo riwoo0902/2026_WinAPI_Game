@@ -178,9 +178,6 @@
     <ClInclude Include="IUIObject.h">
       <Filter>Engine\07. UI</Filter>
     </ClInclude>
-    <ClInclude Include="UIObject.h">
-      <Filter>Engine\07. UI</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -285,9 +282,6 @@
     </ClCompile>
     <ClCompile Include="MenuScene.cpp">
       <Filter>Engine\04. Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="UIObject.cpp">
-      <Filter>Engine\07. UI</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
