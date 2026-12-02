@@ -16,7 +16,5 @@ private:
     float m_fireTimer;
     Texture* m_tex;
     Animator* m_animator;
-private:
-    EventHandle handle;
 };
 
