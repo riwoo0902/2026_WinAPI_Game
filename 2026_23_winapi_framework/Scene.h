@@ -1,5 +1,6 @@
 #pragma once
 #include "Object.h"
+#include "IUIObject.h"
 
 template<typename T>
 concept ObjectType = std::is_convertible_v<T*, Object*>;
@@ -46,6 +47,7 @@ public:
 private:
 	//vector<Object*> m_objects[(UINT)Layer::END];
 	vector<std::unique_ptr<Object>> m_objects[(UINT)Layer::END];
+	vector<std::unique_ptr<Object>> m_uiObjects[(UINT)Layer::END];
 	vector<PendingObject> m_pendingObjs;
 };
 

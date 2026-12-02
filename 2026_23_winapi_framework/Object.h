@@ -10,10 +10,6 @@ class Object
 public:
 	Object();
 	virtual ~Object();
-public:
-	virtual void OnCollisionEnter(Collider* other) {}
-	virtual void OnCollisionStay(Collider* other) {}
-	virtual void OnCollisionExit(Collider* other) {}
 
 public:                          // 가변인자
 	template<ComponentType T, typename... Args>

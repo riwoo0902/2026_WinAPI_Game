@@ -4,6 +4,8 @@
 #include "BoxCollider.h"
 #include "CircleCollider.h"
 #include "Object.h"
+#include "ICollisionable.h"
+
 // AABB: 가로도 겹치고 세로도 겹치면
 static bool AABB(Vec2 centerA, Vec2 halfA, Vec2 centerB, Vec2 halfB)
 {
@@ -119,7 +121,7 @@ void CollisionManager::Unregister(Collider* collider)
 		// todo: 같이 죽는 중이면 알리지않음
 		other->AddTouch(-1);
 		if (!other->GetOwner()->IsDead())
-			other->GetOwner()->OnCollisionExit(collider);
+			other->OnCollisionExit(collider);
 	}
 }
 // type먼지 확인했음. const 붙인건 const로 들어와서
@@ -176,15 +178,15 @@ void CollisionManager::CollisionColliderUpdate(Collider* a, Collider* b)
 		m_contacts[key] = Contact{ a, b, true };
 		a->AddTouch(1);
 		b->AddTouch(1);
-		a->GetOwner()->OnCollisionEnter(b);
-		b->GetOwner()->OnCollisionEnter(a);
+		a->OnCollisionEnter(b);
+		b->OnCollisionEnter(a);
 	}
 	// 전에 닿았으면 STAY
 	else
 	{
 		iter->second.isTouch = true;
-		a->GetOwner()->OnCollisionStay(b);
-		b->GetOwner()->OnCollisionStay(a);
+		a->OnCollisionStay(b);
+		b->OnCollisionStay(a);
 	}
 }
 
@@ -202,8 +204,8 @@ void CollisionManager::ProcessExit()
 		iter = m_contacts.erase(iter);
 		ct.a->AddTouch(-1);
 		ct.b->AddTouch(-1);
-		ct.a->GetOwner()->OnCollisionExit(ct.b);
-		ct.b->GetOwner()->OnCollisionExit(ct.a);
+		ct.a->OnCollisionExit(ct.b);
+		ct.b->OnCollisionExit(ct.a);
 	}
 
 }

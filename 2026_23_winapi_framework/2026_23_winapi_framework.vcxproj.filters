@@ -175,6 +175,15 @@
     <ClInclude Include="EventBus.h">
       <Filter>Engine\09.Event</Filter>
     </ClInclude>
+    <ClInclude Include="MenuScene.h">
+      <Filter>Engine\04. Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Math.h">
+      <Filter>Engine\99. Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="IUIObject.h">
+      <Filter>Engine\07. UI</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -282,6 +291,9 @@
     </ClCompile>
     <ClCompile Include="EventBus.cpp">
       <Filter>Engine\09.Event</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuScene.cpp">
+      <Filter>Engine\04. Scene</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -1,7 +1,9 @@
 #pragma once
 #include "Object.h"
+#include "ICollisionable.h"
+
 class Enemy :
-    public Object
+    public Object, public ICollisionable
 {
 public:
     Enemy();
@@ -16,6 +18,8 @@ public:
         SetPos(formation->GetPos() + offset);
     }
     void OnCollisionEnter(Collider* other) override;
+    void OnCollisionStay(Collider* other) override;
+    void OnCollisionExit(Collider* other) override;
 private:
     Object* m_formation;
     Vector2 m_offset;

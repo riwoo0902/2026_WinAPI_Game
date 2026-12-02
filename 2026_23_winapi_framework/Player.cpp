@@ -14,11 +14,11 @@ void Print()
 
 Player::Player()
     : m_tex(nullptr)
+    , m_fireTimer(0)
 {
     m_tex = GET_SINGLE(ResourceManager)->GetTexture(L"Player_walk");
     /*if (m_tex != nullptr)
         SetSize({ m_tex->GetWidth(), m_tex->GetHeight() });*/
-
     AddComponent<BoxCollider>();
     m_animator = AddComponent<Animator>();
     m_animator->AddAnimation(L"Walk", L"Player_walk",
