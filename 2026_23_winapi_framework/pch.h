@@ -1,4 +1,4 @@
-#pragma once
+	#pragma once
 // 표준 헤더
 #define NOMINMAX
 #include "framework.h"
@@ -53,6 +53,7 @@ using std::wstring;
 #include "GDISelector.h"
 #include "EventBus.h"
 #include "Math.h"
+#include "Test.h"
 
 // 정적 라이브러리
 #pragma comment(lib, "winmm.lib")
