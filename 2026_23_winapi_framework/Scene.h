@@ -1,5 +1,6 @@
 #pragma once
 #include "Object.h"
+#include "IUIObject.h"
 
 template<typename T>
 concept ObjectType = std::is_convertible_v<T*, Object*>;
@@ -39,6 +40,7 @@ public:
 		//T* obj = new T;
 		T* raw = obj.get();
 		raw->SetLayer(layer);
+		if(dynamic_cast<IUIObject>(raw) != null)
 		//m_objects[(UINT)layer].push_back(std::move(obj));
 		m_pendingObjs.push_back({ std::move(obj), layer });
 		return raw;
@@ -46,6 +48,7 @@ public:
 private:
 	//vector<Object*> m_objects[(UINT)Layer::END];
 	vector<std::unique_ptr<Object>> m_objects[(UINT)Layer::END];
+	vector<std::unique_ptr<Object>> m_uiObjects[(UINT)Layer::END];
 	vector<PendingObject> m_pendingObjs;
 };
 

@@ -6,7 +6,9 @@
 void Animator::Update()
 {
     if (m_cur != nullptr)
+    {
         m_cur->Update();
+    }
 }
 
 void Animator::Render(HDC hdc)
