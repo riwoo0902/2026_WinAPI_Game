@@ -151,6 +151,8 @@
     <ClInclude Include="Core.h" />
     <ClInclude Include="Defines.h" />
     <ClInclude Include="EventBus.h" />
+    <ClInclude Include="IUIObject.h" />
+    <ClInclude Include="Math.h" />
     <ClInclude Include="ICollisionable.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Enums.h" />
@@ -172,7 +174,7 @@
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Time.h" />
     <ClInclude Include="TitleScene.h" />
-    <ClInclude Include="UIManager.h" />
+    <ClInclude Include="UIObject.h" />
     <ClInclude Include="Utils.h" />
     <ClInclude Include="Vec2.h" />
     <ClInclude Include="Window.h" />
@@ -209,7 +211,7 @@
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Time.cpp" />
     <ClCompile Include="TitleScene.cpp" />
-    <ClCompile Include="UIManager.cpp" />
+    <ClCompile Include="UIObject.cpp" />
     <ClCompile Include="Utils.cpp" />
     <ClCompile Include="Window.cpp" />
   </ItemGroup>

@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Scene.h"
 #include "Object.h"
+#include "IUIObject.h"
 
 Scene::~Scene()
 {
@@ -14,7 +15,13 @@ void Scene::Flush()
 	// »ý¼º
 	for (auto& pending : m_pendingObjs)
 	{
-		m_objects[(UINT)pending.layer].push_back(std::move(pending.obj));
+		auto ptr = std::move(pending.obj);
+		if (dynamic_cast<IUIObject*>(ptr.get()) != nullptr) {
+			m_uiObjects[(UINT)pending.layer].push_back(ptr);
+		}
+		else {
+			m_objects[(UINT)pending.layer].push_back(ptr);
+		}
 	}
 	m_pendingObjs.clear();
 }
@@ -23,6 +30,15 @@ void Scene::RemoveDeadObjects()
 {
 	vector<std::unique_ptr<Object>> dead;
 	for (auto& layer : m_objects)
+	{
+		for (auto& obj : layer)
+		{
+			if (obj->IsDead())
+				dead.push_back(std::move(obj));
+		}
+		std::erase(layer, nullptr);
+	}
+	for (auto& layer : m_uiObjects)
 	{
 		for (auto& obj : layer)
 		{

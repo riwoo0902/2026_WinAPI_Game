@@ -172,8 +172,14 @@
     <ClInclude Include="MenuScene.h">
       <Filter>Engine\04. Scene</Filter>
     </ClInclude>
-    <ClInclude Include="UIManager.h">
-      <Filter>Engine\02. Manager</Filter>
+    <ClInclude Include="Math.h">
+      <Filter>Engine\99. Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="IUIObject.h">
+      <Filter>Engine\07. UI</Filter>
+    </ClInclude>
+    <ClInclude Include="UIObject.h">
+      <Filter>Engine\07. UI</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -280,8 +286,8 @@
     <ClCompile Include="MenuScene.cpp">
       <Filter>Engine\04. Scene</Filter>
     </ClCompile>
-    <ClCompile Include="UIManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
+    <ClCompile Include="UIObject.cpp">
+      <Filter>Engine\07. UI</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
