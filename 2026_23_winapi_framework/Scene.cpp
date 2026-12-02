@@ -63,6 +63,7 @@ void Scene::Update()
 			obj->ComponentUpdate();
 		}
 	}
+
 	for (auto& layer : m_uiObjects)
 	{
 		for (size_t i = 0; i < layer.size(); ++i)
@@ -74,6 +75,7 @@ void Scene::Update()
 			obj->ComponentUpdate();
 		}
 	}
+
 	OnUpdate();
 }
 
@@ -98,6 +100,7 @@ void Scene::Render(HDC hdc)
 			obj->ComponentRender(hdc); 
 		}
 	}
+
 	for (auto& layer : m_uiObjects)
 	{
 		if (!std::is_sorted(layer.begin(), layer.end(), byz))
