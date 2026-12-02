@@ -115,6 +115,9 @@
     <ClInclude Include="TitleScene.h">
       <Filter>Engine\04. Scene</Filter>
     </ClInclude>
+    <ClInclude Include="YKJScene.h">
+      <Filter>Engine\04. Scene</Filter>
+    </ClInclude>
     <ClInclude Include="Enemy.h">
       <Filter>Engine\03. Object</Filter>
     </ClInclude>
@@ -143,6 +146,9 @@
       <Filter>Engine\06. Component\Collider</Filter>
     </ClInclude>
     <ClInclude Include="CollisionManager.h">
+      <Filter>Engine\02. Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="CurrencyManager.h">
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
     <ClInclude Include="Utils.h">
@@ -229,6 +235,9 @@
     <ClCompile Include="TitleScene.cpp">
       <Filter>Engine\04. Scene</Filter>
     </ClCompile>
+    <ClCompile Include="YKJScene.cpp">
+      <Filter>Engine\04. Scene</Filter>
+    </ClCompile>
     <ClCompile Include="Enemy.cpp">
       <Filter>Engine\03. Object</Filter>
     </ClCompile>
@@ -257,6 +266,9 @@
       <Filter>Engine\06. Component\Collider</Filter>
     </ClCompile>
     <ClCompile Include="CollisionManager.cpp">
+      <Filter>Engine\02. Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CurrencyManager.cpp">
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="Utils.cpp">
