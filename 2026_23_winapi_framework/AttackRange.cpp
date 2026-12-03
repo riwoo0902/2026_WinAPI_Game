@@ -20,8 +20,8 @@ void AttackRange::Update()
 	float range = GET_SINGLE(StatManager)->Get(StatType::Range);
 	m_baseSize = { range * 2.f, range * 2.f };
 
-	constexpr float PULSE_TIME = 0.15f;
-	constexpr float PULSE_SCALE = 0.3f;
+	constexpr float PULSE_TIME = 0.05f;
+	constexpr float PULSE_SCALE = 0.1f;
 	if (GET_KEYDOWN(Key::LBUTTON))
 	{
 		m_pulseTimer = PULSE_TIME;
