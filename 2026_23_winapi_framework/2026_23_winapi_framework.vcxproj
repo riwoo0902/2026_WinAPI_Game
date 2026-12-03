@@ -156,7 +156,6 @@
     <ClInclude Include="CircleDamageSystem.h" />
     <ClInclude Include="BoxDamageSystem.h" />
     <ClInclude Include="EnemyManager.h" />
-    <ClInclude Include="TechTreeButton.h" />
     <ClInclude Include="TestEnemy.h" />
     <ClInclude Include="StatManager.h" />
     <ClInclude Include="Defines.h" />
@@ -212,7 +211,6 @@
     <ClCompile Include="CircleDamageSystem.cpp" />
     <ClCompile Include="BoxDamageSystem.cpp" />
     <ClCompile Include="EnemyManager.cpp" />
-    <ClCompile Include="TechTreeButton.cpp" />
     <ClCompile Include="TestEnemy.cpp" />
     <ClCompile Include="StatManager.cpp" />
     <ClCompile Include="Enemy.cpp" />
