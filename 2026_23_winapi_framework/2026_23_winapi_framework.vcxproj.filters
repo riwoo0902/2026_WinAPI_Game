@@ -59,6 +59,15 @@
     <Filter Include="Engine\06. Component\Collider">
       <UniqueIdentifier>{8a9e0a47-dfe3-4d26-a034-7a2a22d75619}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Battle">
+      <UniqueIdentifier>{64600fd5-3e34-4051-8625-0b796d336f72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Title">
+      <UniqueIdentifier>{8e7ad658-1f6e-4231-bf59-d7874d69bd53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Menu">
+      <UniqueIdentifier>{73bd85b1-6de8-4278-9ca7-0c838a054d94}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_C++_WinAPI_Game.h">
@@ -202,14 +211,29 @@
     <ClInclude Include="EventBus.h">
       <Filter>Engine\09.Event</Filter>
     </ClInclude>
-    <ClInclude Include="MenuScene.h">
-      <Filter>Engine\04. Scene</Filter>
-    </ClInclude>
     <ClInclude Include="Math.h">
       <Filter>Engine\99. Headers</Filter>
     </ClInclude>
     <ClInclude Include="IUIObject.h">
       <Filter>Engine\07. UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Engine\07. UI</Filter>
+    </ClInclude>
+    <ClInclude Include="LrwScene.h">
+      <Filter>Engine\04. Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="TechTreeButton.h">
+      <Filter>Game\Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="Test.h">
+      <Filter>Engine\99. Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="TexhTreeNode.h">
+      <Filter>Game\Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuScene.h">
+      <Filter>Game\Menu</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -346,8 +370,23 @@
     <ClCompile Include="EventBus.cpp">
       <Filter>Engine\09.Event</Filter>
     </ClCompile>
-    <ClCompile Include="MenuScene.cpp">
+    <ClCompile Include="Button.cpp">
+      <Filter>Engine\07. UI</Filter>
+    </ClCompile>
+    <ClCompile Include="LrwScene.cpp">
       <Filter>Engine\04. Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="TechTreeButton.cpp">
+      <Filter>Game\Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="Test.cpp">
+      <Filter>Engine\99. Headers</Filter>
+    </ClCompile>
+    <ClCompile Include="TexhTreeNode.cpp">
+      <Filter>Game\Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuScene.cpp">
+      <Filter>Game\Menu</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
