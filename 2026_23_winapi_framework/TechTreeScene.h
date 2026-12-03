@@ -1,5 +1,7 @@
 #pragma once
-class TechTreeScene
+#include "Scene.h"
+
+class TechTreeScene : public Scene
 {
 
 

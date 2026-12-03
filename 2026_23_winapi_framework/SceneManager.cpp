@@ -4,6 +4,7 @@
 #include "GameScene.h"
 #include "YKJScene.h"
 #include "LrwScene.h"
+#include "TechTreeScene.h"
 #include "CollisionManager.h"
 
 void SceneManager::Init()
@@ -12,6 +13,7 @@ void SceneManager::Init()
 	RegisterScene<GameScene>(L"Game");
 	RegisterScene<YKJScene>(L"YKJ");
 	RegisterScene<LrwScene>(L"LRW");
+	RegisterScene<TechTreeScene>(L"TechTree");
 	LoadScene(L"Title");
 }
 
