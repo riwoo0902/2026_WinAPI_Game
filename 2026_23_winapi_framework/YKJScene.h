@@ -10,6 +10,7 @@ public:
     void OnRelease() override;
 private:
     void Refresh();
+    void SpawnEnemies();
 private:
     wstring m_goldText;
     wstring m_diaText;
