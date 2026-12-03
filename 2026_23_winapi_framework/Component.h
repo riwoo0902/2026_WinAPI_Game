@@ -15,7 +15,7 @@ public:
     virtual void Render(HDC hdc) {}
 public:
     Object* GetOwner() const { return m_owner; }
-    void SetOwner(Object* owner) { m_owner = owner; }
+    virtual void SetOwner(Object* owner) { m_owner = owner; }
 private:
     Object* m_owner = nullptr;
 };

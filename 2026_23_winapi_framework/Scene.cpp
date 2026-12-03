@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Scene.h"
 #include "Object.h"
+#include "IUIObject.h"
 
 Scene::~Scene()
 {
@@ -14,7 +15,13 @@ void Scene::Flush()
 	// »ý¼º
 	for (auto& pending : m_pendingObjs)
 	{
-		m_objects[(UINT)pending.layer].push_back(std::move(pending.obj));
+		auto ptr = std::move(pending.obj);
+		if (dynamic_cast<IUIObject*>(ptr.get()) == nullptr) {
+			m_objects[(UINT)pending.layer].push_back(std::move(ptr));
+		}
+		else {
+			m_uiObjects[(UINT)pending.layer].push_back(std::move(ptr));
+		}
 	}
 	m_pendingObjs.clear();
 }
@@ -23,6 +30,15 @@ void Scene::RemoveDeadObjects()
 {
 	vector<std::unique_ptr<Object>> dead;
 	for (auto& layer : m_objects)
+	{
+		for (auto& obj : layer)
+		{
+			if (obj->IsDead())
+				dead.push_back(std::move(obj));
+		}
+		std::erase(layer, nullptr);
+	}
+	for (auto& layer : m_uiObjects)
 	{
 		for (auto& obj : layer)
 		{
@@ -47,6 +63,19 @@ void Scene::Update()
 			obj->ComponentUpdate();
 		}
 	}
+
+	for (auto& layer : m_uiObjects)
+	{
+		for (size_t i = 0; i < layer.size(); ++i)
+		{
+			Object* obj = layer[i].get();
+			if (!obj->IsActive())
+				continue;
+			obj->Update();
+			obj->ComponentUpdate();
+		}
+	}
+
 	OnUpdate();
 }
 
@@ -71,12 +100,31 @@ void Scene::Render(HDC hdc)
 			obj->ComponentRender(hdc); 
 		}
 	}
+
+	for (auto& layer : m_uiObjects)
+	{
+		if (!std::is_sorted(layer.begin(), layer.end(), byz))
+			std::stable_sort(layer.begin(), layer.end(), byz);
+
+		for (auto& obj : layer)
+		{
+			if (!obj->IsActive() || obj->IsDead())
+				continue;
+			obj->Render(hdc);
+			obj->ComponentRender(hdc);
+		}
+	}
 	OnRender(hdc);
 }
 
 void Scene::Release()
 {
 	for (auto& layer : m_objects)
+	{
+		layer.clear();
+	}
+
+	for (auto& layer : m_uiObjects)
 	{
 		layer.clear();
 	}

@@ -1,5 +1,7 @@
 #pragma once
 #include "Component.h"
+#include "ICollisionable.h"
+
 enum class ColliderType
 {
     Box, Circle
@@ -23,6 +25,11 @@ public:
     UINT GetId() const { return m_id; }
     void AddTouch(int delta) { m_touchCount += delta; }
     static void ToggleShow() { m_show = !m_show; }
+    void SetOwner(Object* owner) override;
+public:
+    void OnCollisionEnter(Collider* other) { if (m_collisionable != nullptr) m_collisionable->OnCollisionEnter(other); };
+    void OnCollisionStay(Collider* other) { if (m_collisionable != nullptr) m_collisionable->OnCollisionStay(other); };
+    void OnCollisionExit(Collider* other) { if (m_collisionable != nullptr) m_collisionable->OnCollisionExit(other); };
 private:
     int m_touchCount = 0;
     inline static bool m_show = false;
@@ -30,4 +37,5 @@ private:
     inline static UINT m_nextId = 0;
     ColliderType m_type;
     Vec2 m_offset;
+    ICollisionable* m_collisionable;
 };

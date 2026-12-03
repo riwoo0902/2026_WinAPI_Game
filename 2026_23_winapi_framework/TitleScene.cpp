@@ -13,7 +13,8 @@ void TitleScene::OnUpdate()
 		GET_SINGLE(SceneManager)->LoadScene(L"Game");
 	if (GET_KEYDOWN(Key::F2))
 		GET_SINGLE(SceneManager)->LoadScene(L"YKJ");
-
+	if (GET_KEYDOWN(Key::F2))
+		GET_SINGLE(SceneManager)->LoadScene(L"LRW");
 }
 
 void TitleScene::OnRender(HDC hdc)

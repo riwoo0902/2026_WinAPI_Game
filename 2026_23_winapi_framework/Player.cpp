@@ -7,31 +7,25 @@
 #include "BoxCollider.h"
 #include "Animator.h"
 
-void Print()
-{
-    std::cout << "123";
-}
-
 Player::Player()
     : m_tex(nullptr)
+    , m_fireTimer(0)
 {
     m_tex = GET_SINGLE(ResourceManager)->GetTexture(L"Player_walk");
     /*if (m_tex != nullptr)
         SetSize({ m_tex->GetWidth(), m_tex->GetHeight() });*/
-
     AddComponent<BoxCollider>();
     m_animator = AddComponent<Animator>();
     m_animator->AddAnimation(L"Walk", L"Player_walk",
         { 0, 0, }, { 32, 32 }, { 32,0 }, 6, 0.1);
     m_animator->Play(L"Walk");
     SetSize(m_animator->GetFrameSize());
-    
-    handle = EventBus::Subscribe(L"Player Print", Print);
+
 }
 
 Player::~Player()
 {
-    EventBus::UnSubscribe(L"Player Print", handle);
+    
 }
 
 void Player::Render(HDC hdc)

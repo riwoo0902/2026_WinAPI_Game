@@ -6,6 +6,7 @@
 #include "Splash.h"
 
 Enemy::Enemy()
+	: m_formation(nullptr)
 {
 	AddComponent<BoxCollider>();
 }
@@ -27,4 +28,14 @@ void Enemy::OnCollisionEnter(Collider* other)
 	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
 	Splash* splash = scene->AddObject<Splash>(Layer::Effect);
 	splash->SetPos(GetPos());
+}
+
+void Enemy::OnCollisionStay(Collider* other)
+{
+
+}
+
+void Enemy::OnCollisionExit(Collider* other)
+{
+
 }
