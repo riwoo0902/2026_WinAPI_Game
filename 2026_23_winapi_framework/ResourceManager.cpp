@@ -43,6 +43,7 @@ void ResourceManager::RegisterTextures()
     LoadTexture(L"Player_m", L"Texture\\water_player_m.bmp");
     LoadTexture(L"Player_splash", L"Texture\\water_splash_sheet.bmp");
     LoadTexture(L"Player_walk", L"Texture\\water_walk_sheet.bmp");
+    LoadTexture(L"RangeCircle", L"Texture\\range_circle.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)
