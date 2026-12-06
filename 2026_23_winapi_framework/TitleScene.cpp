@@ -6,9 +6,12 @@
 #include "ResourceManager.h"
 #include "UIObject.h"
 
+
+
 void TitleScene::Init()
 {
 	InitStartButton();
+	m_titleTexture = GET_SINGLE(ResourceManager)->GetTexture(L"GameName");
 }
 
 void TitleScene::OnUpdate()
@@ -18,8 +21,9 @@ void TitleScene::OnUpdate()
 
 void TitleScene::OnRender(HDC hdc)
 {
-	
+	Vector2 textPos = { WINDOW_CENTER.x, WINDOW_CENTER.y - 300};
 
+	Utils::DrawTexture(hdc, m_titleTexture, textPos, {500, 200});
 }
 
 void TitleScene::InitStartButton()
@@ -32,7 +36,7 @@ void TitleScene::InitStartButton()
 	btn->OnEvent.Subscribe([this]() { GameStart(); });
 
 	Renderer* btnRender = startBtn->AddComponent<Renderer>();
-	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"TestBtn");
+	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"StartBtn");
 	btnRender->SetTexture(testBtnTexture);
 }
 
@@ -46,6 +50,6 @@ void TitleScene::TestUpdate()
 
 void TitleScene::GameStart()
 {
-	cout << "Game Start";
+	cout << "Game Start" << '\n';
 	GET_SINGLE(SceneManager)->LoadScene(L"Menu");
 }
