@@ -21,6 +21,7 @@ private:
 	void InitGDI();
 private:
 	void TechTreeUpdate();
+	void TechTreeDragUpdate();
 private:
 	void DrawBackground(HDC hdc);
 	void DrawLinks(HDC hdc);

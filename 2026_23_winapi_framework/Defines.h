@@ -17,8 +17,8 @@ public:							                          \
 
 #define CopySealed(ClassName)                             \
 public:							                          \
-	ClassName(const ClassName&) = delete;                 \
-	ClassName& operator=(const ClassName&) = delete
+	ClassName(const ClassName&) = default;                 \
+	ClassName& operator=(const ClassName&) = default
 
 #define GET_SINGLE(className) className::GetInst()
 #define fDT Time::GetDT()

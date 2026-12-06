@@ -28,14 +28,15 @@ void TechTreeScene::OnRender(HDC hdc)
 	transform.eDx = cameraPos.x;
 	transform.eDy = cameraPos.y;
 
-	int savedDC = ::SaveDC(hdc);
+	int savedDC = ::SaveDC(hdc);// 현재 DC 상태 저장
 
-	::SetGraphicsMode(hdc, GM_ADVANCED);
-	::SetWorldTransform(hdc, &transform);
+	::SetGraphicsMode(hdc, GM_ADVANCED); // Transform에 영향을 받도록 모드 변경(안하면 적용 안됨)
+	::SetWorldTransform(hdc, &transform); // 모든 그리기에 XFORM(행렬 연산)을 추가 해서 그려지는 위치나 방향을 변경
 	DrawBackground(hdc);
 	DrawLinks(hdc);
 	DrawNodes(hdc);
-	::RestoreDC(hdc, savedDC);
+
+	::RestoreDC(hdc, savedDC); // 저장된 DC장태로 변경
 }
 
 void TechTreeScene::OnRelease()
