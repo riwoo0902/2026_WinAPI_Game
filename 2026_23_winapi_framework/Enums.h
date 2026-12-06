@@ -30,3 +30,8 @@ enum class FontType
 {
 	TITLE, INGAME, END
 };
+
+enum class TechTreeState
+{
+	Upgrade, CanUpgrade, None
+};

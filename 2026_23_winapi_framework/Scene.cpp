@@ -114,6 +114,7 @@ void Scene::Render(HDC hdc)
 			obj->ComponentRender(hdc);
 		}
 	}
+
 	OnRender(hdc);
 }
 

@@ -1,22 +1,41 @@
 #include "pch.h"
 #include "TechTreeScene.h"
+#include "UIObject.h"
+#include "Button.h"
+#include "Renderer.h"
+#include "ResourceManager.h"
+#include "SceneManager.h"
 
 void TechTreeScene::Init()
 {
 	InitNodes();
 	InitGDI();
+	InitExitBtn();
 }
 
 void TechTreeScene::OnUpdate()
 {
-
+	TechTreeUpdate();
 }
 
 void TechTreeScene::OnRender(HDC hdc)
 {
+	XFORM transform = {};
+
+	transform.eM11 = 1.f;
+	transform.eM22 = 1.f;
+
+	transform.eDx = cameraPos.x;
+	transform.eDy = cameraPos.y;
+
+	int savedDC = ::SaveDC(hdc);
+
+	::SetGraphicsMode(hdc, GM_ADVANCED);
+	::SetWorldTransform(hdc, &transform);
 	DrawBackground(hdc);
 	DrawLinks(hdc);
 	DrawNodes(hdc);
+	::RestoreDC(hdc, savedDC);
 }
 
 void TechTreeScene::OnRelease()
@@ -33,6 +52,20 @@ void TechTreeScene::OnRelease()
 }
 
 #pragma region Init
+
+void TechTreeScene::InitExitBtn()
+{
+	UIObject* techTreBtn = AddObject<UIObject>(Layer::Default);
+	techTreBtn->SetSize({ 100, 100 });
+	techTreBtn->SetPos({ WINDOW_WIDTH - 75,  75 });
+
+	Button* btn = techTreBtn->AddComponent<Button>();
+	btn->OnEvent.Subscribe([this]() { TechTreeExit(); });
+
+	Renderer* btnRender = techTreBtn->AddComponent<Renderer>();
+	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"ExitBtn");
+	btnRender->SetTexture(testBtnTexture);
+}
 
 void TechTreeScene::InitNodes()
 {
@@ -74,6 +107,18 @@ void TechTreeScene::InitGDI()
 	m_nodePen       = ::CreatePen(PS_SOLID, 3, RGB(220, 225, 235));
 	m_activeLinkPen = ::CreatePen(PS_SOLID, 5, RGB(120, 190, 255));
 	m_lockLinkPen   = ::CreatePen(PS_SOLID, 3, RGB(100, 105, 120));
+}
+
+void TechTreeScene::TechTreeUpdate()
+{
+	Vector2 dir;
+
+	if (Input::GetKey(Key::LEFT))  dir.x += 1;
+	if (Input::GetKey(Key::RIGHT)) dir.x += -1;
+	if (Input::GetKey(Key::DOWN))  dir.y += -1;
+	if (Input::GetKey(Key::UP))    dir.y += 1;
+
+	cameraPos += dir * fDT * 300;
 }
 
 #pragma endregion
@@ -135,6 +180,11 @@ void TechTreeScene::DrawNodes(HDC hdc)
 
 	::SelectObject(hdc, oldPen);
 	::SelectObject(hdc, oldBrush);
+}
+
+void TechTreeScene::TechTreeExit()
+{
+	GET_SINGLE(SceneManager)->LoadScene(L"Menu");
 }
 
 #pragma endregion

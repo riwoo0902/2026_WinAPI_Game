@@ -256,6 +256,9 @@
     <ClInclude Include="TechTreeScene.h">
       <Filter>Game\TechTree</Filter>
     </ClInclude>
+    <ClInclude Include="TechTreeNode.h">
+      <Filter>Game\TechTree</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -419,6 +422,9 @@
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="TechTreeScene.cpp">
+      <Filter>Game\TechTree</Filter>
+    </ClCompile>
+    <ClCompile Include="TechTreeNode.cpp">
       <Filter>Game\TechTree</Filter>
     </ClCompile>
   </ItemGroup>

@@ -163,6 +163,7 @@
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="Rigidbody.h" />
     <ClInclude Include="SoundManager.h" />
+    <ClInclude Include="TechTreeNode.h" />
     <ClInclude Include="TechTreeScene.h" />
     <ClInclude Include="TestEnemy.h" />
     <ClInclude Include="Slime.h" />
@@ -223,6 +224,7 @@
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="Rigidbody.cpp" />
     <ClCompile Include="SoundManager.cpp" />
+    <ClCompile Include="TechTreeNode.cpp" />
     <ClCompile Include="TechTreeScene.cpp" />
     <ClCompile Include="TestEnemy.cpp" />
     <ClCompile Include="Slime.cpp" />
