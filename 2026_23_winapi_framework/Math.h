@@ -15,4 +15,18 @@ public:
 		float circleDistance = radius * radius;
 		return distance <= circleDistance;
 	}
+	static Vector2 BoxClamp(Vector2 center, Vector2 size, Vector2 value)
+	{
+		Vector2 half = size / 2;
+		Vector2 min = center - half;
+		Vector2 max = center + half;
+
+		if (value.x < min.x) value.x = min.x;
+		else if (value.x > max.x) value.x = max.x;
+
+		if (value.y < min.y) value.y = min.y;
+		else if (value.y > max.y) value.y = max.y;
+
+		return value;
+	}
 };

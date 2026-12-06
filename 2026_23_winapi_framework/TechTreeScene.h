@@ -20,7 +20,6 @@ private:
 	void InitNodes();
 	void InitGDI();
 private:
-	void TechTreeUpdate();
 	void TechTreeDragUpdate();
 private:
 	void DrawBackground(HDC hdc);
@@ -43,4 +42,6 @@ private:
 	HPEN m_lockLinkPen = nullptr;
 
 	Vector2 cameraPos;
+	float DrawSpeed = 300;
+	const Vector2 CameraWorldSize = { 2000, 1500 };
 };

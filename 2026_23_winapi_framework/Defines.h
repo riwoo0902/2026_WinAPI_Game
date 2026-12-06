@@ -42,5 +42,5 @@ constexpr float FIXED_DT = 1.f / 60.f;
 
 constexpr int SUB_WIDTH = 300;
 constexpr int SUB_GAP = 100;
-constexpr int MAIN_OFFSET = SUB_WIDTH + SUB_GAP;;
+constexpr int MAIN_OFFSET = SUB_WIDTH + SUB_GAP;
 

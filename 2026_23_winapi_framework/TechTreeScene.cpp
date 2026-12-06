@@ -15,7 +15,7 @@ void TechTreeScene::Init()
 
 void TechTreeScene::OnUpdate()
 {
-	TechTreeUpdate();
+	TechTreeDragUpdate();
 }
 
 void TechTreeScene::OnRender(HDC hdc)
@@ -110,16 +110,14 @@ void TechTreeScene::InitGDI()
 	m_lockLinkPen   = ::CreatePen(PS_SOLID, 3, RGB(100, 105, 120));
 }
 
-void TechTreeScene::TechTreeUpdate()
+void TechTreeScene::TechTreeDragUpdate()
 {
-	Vector2 dir;
+	if (Input::GetKey(Key::LBUTTON))
+	{
+		cameraPos += Input::GetMouseDelta() * fDT * DrawSpeed;
 
-	if (Input::GetKey(Key::LEFT))  dir.x += 1;
-	if (Input::GetKey(Key::RIGHT)) dir.x += -1;
-	if (Input::GetKey(Key::DOWN))  dir.y += -1;
-	if (Input::GetKey(Key::UP))    dir.y += 1;
-
-	cameraPos += dir * fDT * 300;
+		cameraPos = Math::BoxClamp({ 0, 0 }, CameraWorldSize, cameraPos);
+	}
 }
 
 #pragma endregion
