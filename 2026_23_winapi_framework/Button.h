@@ -1,17 +1,20 @@
 #pragma once
-#include "Object.h"
+#include "Component.h"
 #include "IUIObject.h"
 #include "Action.h"
 
-class Button : public Object, public IUIObject
+class Button : public Component, public IUIObject
 {
 public:
-	void Update() override;
+	~Button() override;
 public:
+	void Update() override;
+private:
 	void OnButtonClick();
 public:
 	Action OnEvent;
-	bool isHover;
-	bool isClick;
+	bool isHover = false;
+private:
+	bool isClick = false; 
 };
 

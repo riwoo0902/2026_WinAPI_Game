@@ -121,7 +121,7 @@ void CollisionManager::Unregister(Collider* collider)
 		// todo: 같이 죽는 중이면 알리지않음
 		other->AddTouch(-1);
 		if (!other->GetOwner()->IsDead())
-			other->OnCollisionExit(collider);
+			OnCollisionExit(other->GetOwner(), collider);
 	}
 }
 // type먼지 확인했음. const 붙인건 const로 들어와서
@@ -178,15 +178,15 @@ void CollisionManager::CollisionColliderUpdate(Collider* a, Collider* b)
 		m_contacts[key] = Contact{ a, b, true };
 		a->AddTouch(1);
 		b->AddTouch(1);
-		a->OnCollisionEnter(b);
-		b->OnCollisionEnter(a);
+		OnCollisionEnter(a->GetOwner(), b);
+		OnCollisionEnter(b->GetOwner(), a);
 	}
 	// 전에 닿았으면 STAY
 	else
 	{
 		iter->second.isTouch = true;
-		a->OnCollisionStay(b);
-		b->OnCollisionStay(a);
+		OnCollisionStay(a->GetOwner(), b);
+		OnCollisionStay(b->GetOwner(), a);
 	}
 }
 
@@ -204,8 +204,8 @@ void CollisionManager::ProcessExit()
 		iter = m_contacts.erase(iter);
 		ct.a->AddTouch(-1);
 		ct.b->AddTouch(-1);
-		ct.a->OnCollisionExit(ct.b);
-		ct.b->OnCollisionExit(ct.a);
+		OnCollisionExit(ct.a->GetOwner(), ct.b);
+		OnCollisionExit(ct.b->GetOwner(), ct.a);
 	}
 
 }
@@ -216,4 +216,25 @@ ULONGLONG CollisionManager::MakeKey(const Collider* a, const Collider* b)
 	if (lo > hi)
 		std::swap(lo, hi);
 	return (lo << 32) | hi;
+}
+
+void CollisionManager::OnCollisionEnter(Object* owner, Collider* other)
+{
+	ICollisionable* collisionable = dynamic_cast<ICollisionable*>(owner);
+	if (collisionable == nullptr) return;
+	collisionable->OnCollisionEnter(other);
+}
+
+void CollisionManager::OnCollisionStay(Object* owner, Collider* other)
+{
+	ICollisionable* collisionable = dynamic_cast<ICollisionable*>(owner);
+	if (collisionable == nullptr) return;
+	collisionable->OnCollisionStay(other);
+}
+
+void CollisionManager::OnCollisionExit(Object* owner, Collider* other)
+{
+	ICollisionable* collisionable = dynamic_cast<ICollisionable*>(owner);
+	if (collisionable == nullptr) return;
+	collisionable->OnCollisionExit(other);
 }

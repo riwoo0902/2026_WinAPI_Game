@@ -1,27 +1,51 @@
 #include "pch.h"
 #include "TitleScene.h"
 #include "SceneManager.h"
+#include "Button.h"
+#include "Renderer.h"
+#include "ResourceManager.h"
+#include "UIObject.h"
 
 void TitleScene::Init()
 {
-
+	InitStartButton();
 }
 
 void TitleScene::OnUpdate()
 {
-	if (GET_KEYDOWN(Key::ENTER))
-		GET_SINGLE(SceneManager)->LoadScene(L"Game");
-	if (GET_KEYDOWN(Key::F2))
+	TestUpdate();
+}
+
+void TitleScene::OnRender(HDC hdc)
+{
+	
+
+}
+
+void TitleScene::InitStartButton()
+{
+	UIObject* startBtn = AddObject<UIObject>(Layer::Default);
+	startBtn->SetSize({ 200,100 });
+	startBtn->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
+
+	Button* btn = startBtn->AddComponent<Button>();
+	//btn->OnEvent.Subscribe(GameStart);
+
+	Renderer* btnRender = startBtn->AddComponent<Renderer>();
+	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"TestBtn");
+	btnRender->SetTexture(testBtnTexture);
+}
+
+void TitleScene::TestUpdate()
+{
+	if (GET_KEYDOWN(Key::F1))
 		GET_SINGLE(SceneManager)->LoadScene(L"YKJ");
 	if (GET_KEYDOWN(Key::F2))
 		GET_SINGLE(SceneManager)->LoadScene(L"LRW");
 }
 
-void TitleScene::OnRender(HDC hdc)
+void TitleScene::GameStart()
 {
-	Utils::DrawTextColor(hdc, 
-		{ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 },
-		L"TITLE: Press Enter");
-
-
+	cout << "Game Start";
+	GET_SINGLE(SceneManager)->LoadScene(L"Menu");
 }

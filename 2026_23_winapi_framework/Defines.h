@@ -35,8 +35,9 @@ constexpr int TILE = 32;
 constexpr int WINDOW_WIDTH = TILE * 20;
 constexpr int WINDOW_HEIGHT = WINDOW_WIDTH * 9 / 16;
 constexpr int SCALE = 2;
+constexpr float FIXED_DT = 1.f / 60.f;
 
-inline const wchar_t* GAME_TITLE = L"2-3 Framework";
+inline const wchar_t* GAME_TITLE = L"Game Name";
 
 constexpr int SUB_WIDTH = 300;
 constexpr int SUB_GAP = 100;

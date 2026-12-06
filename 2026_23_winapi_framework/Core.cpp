@@ -3,111 +3,58 @@
 #include "SceneManager.h"
 #include "ResourceManager.h"
 #include "CollisionManager.h"
-
-void Core::GameLoop()
-{
-	MainUpdate();
-	MainRender();
-}
-
-void Core::CleanUp()
-{
-	GET_SINGLE(SceneManager)->Release();
-	GET_SINGLE(ResourceManager)->Release();
-	ReleaseBackBuffer();
-	//::ReleaseDC(m_hSubWnd, m_hSubDC);
-	::ReleaseDC(m_hWnd, m_hDC);
-}
-
-bool Core::Init(HWND hWnd)
-{
-	Time::Init();
-	m_hWnd = hWnd;
-	m_hDC = ::GetDC(m_hWnd);
-	::SetStretchBltMode(m_hDC, COLORONCOLOR);
-
-	if (!GET_SINGLE(ResourceManager)->Init())
-		return false;
-	GET_SINGLE(SceneManager)->Init();
-	//obj.SetPos({ WINDOW_WIDTH / 2,WINDOW_HEIGHT / 2 });
-	//obj.SetSize({ 100,100 });
-
-	CreateBackBuffer();
-
-	return true;
-}
+#include "SoundManager.h"
 
 void Core::MainUpdate()
 {
 	Time::Update();
 	Input::Update();
+	// 게임 로직
 	GET_SINGLE(SceneManager)->Update();
-	GET_SINGLE(CollisionManager)->Update();
+	// 물리: 쌓인 시간만큼 1/60초씩(흔한 물리들이 기본값 60)
+	m_physicsAccum += fDT;
+	while (m_physicsAccum >= FIXED_DT)
+	{
+		// 힘 -> 속도 -> 위치 (이걸 적분한다고 한다)
+		GET_SINGLE(SceneManager)->FixedUpdate(FIXED_DT);
+		// 겹침 -> 밀어내기(Resolve) -> Enter/Stay/Exit
+		GET_SINGLE(CollisionManager)->Update();
+		m_physicsAccum -= FIXED_DT;
+	}
+	// 지연이벤트 처리
 	GET_SINGLE(SceneManager)->Flush();
-	/*Vector2 pos = obj.GetPos();
-
-	if (GET_KEY(Key::LEFT))
-		pos.x -= 100 * fDT;
-	if (GET_KEY(Key::RIGHT))
-		pos.x += 100 * fDT;
-
-	pos.y += GET_WHEEL;
-
-	obj.SetPos(pos);*/
-
+	// 위에서 요청한 Sound요청 밑에서 받아주기
+	GET_SINGLE(SoundManager)->Update();
 }
-
-void Core::CreateBackBuffer()
+bool Core::Init(HWND hWnd)
 {
-	m_hAlphaBit = ::CreateCompatibleBitmap(m_hDC, 1, 1);
-	m_hAlphaDC = ::CreateCompatibleDC(m_hDC);
-	m_hOldAlphaBit = (HBITMAP)::SelectObject(m_hAlphaDC, m_hAlphaBit);
+	//float f;
+	//int* a = (int*)&f;
 
-	m_hTempBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);
-	m_hTempDC = ::CreateCompatibleDC(m_hDC);
-	m_hOldTempBit = (HBITMAP)::SelectObject(m_hTempDC, m_hTempBit);
+	// 각종 매니저라던가
+	// 세팅값
+	// input
+	// delta time
+	m_hWnd = hWnd;
+	m_hDC = ::GetDC(m_hWnd);
+	::SetStretchBltMode(m_hDC, COLORONCOLOR);
 
-	m_hBackBit = ::CreateCompatibleBitmap(
-		m_hDC, WINDOW_WIDTH + MAIN_OFFSET, WINDOW_HEIGHT);
-
-	m_hBackDC = ::CreateCompatibleDC(m_hDC);
-
-	::SelectObject(m_hBackDC, m_hBackBit);
+	Time::Init();
+	GET_SINGLE(ResourceManager)->Init();
+	GET_SINGLE(SceneManager)->Init();
+	CreateBackBuffer();
+	return true;
 }
-
-void Core::MainRender()
+void Core::CleanUp()
 {
-	::PatBlt(m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITENESS);
-	GET_SINGLE(SceneManager)->Render(m_hBackDC);
-
-	//::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT,
-	//	m_hBackDC, 0, 0, SRCCOPY); // 고속 복사
-
-	::StretchBlt(m_hDC, 0, 0, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE,
-		m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, SRCCOPY);
-
-	//::PatBlt(m_hBackDC, -MAIN_OFFSET, 0, WINDOW_WIDTH + MAIN_OFFSET, WINDOW_HEIGHT, WHITENESS);;
-	//
-	//GET_SINGLE(SceneManager)->Render(m_hBackDC);
-
-	//::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT,
-	//	m_hBackDC, 0, 0, SRCCOPY); // 고속 복사
-
-	//::BitBlt(m_hSubDC, 0, 0, SUB_WIDTH, WINDOW_HEIGHT,
-	//	m_hBackDC, -MAIN_OFFSET, 0, SRCCOPY); // 고속 복사
-	
-
-
-	//::BitBlt(); // 그냥 옴기기
-	//::TransparentBlt(); // 색깔 제거
-	//::StretchBlt(); // 확대 축소
-	//::PatBlt(); // 색을 채울때
-	//::PlgBlt(); // 회전
-	//::AlphaBlend(); // 알파값
-
-	////::MaskBlt();
-
+	//m_gameScene.Release();
+	GET_SINGLE(SceneManager)->Release();
+	GET_SINGLE(ResourceManager)->Release();
+	ReleaseBackBuffer();
+	::ReleaseDC(m_hSubWnd, m_hSubDC);
+	::ReleaseDC(m_hWnd, m_hDC);
 }
+
 
 void Core::ReleaseBackBuffer()
 {
@@ -120,3 +67,58 @@ void Core::ReleaseBackBuffer()
 	::DeleteDC(m_hBackDC);
 	::DeleteObject(m_hBackBit);
 }
+void Core::CreateBackBuffer()
+{
+	m_hBackBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);
+	m_hBackDC = ::CreateCompatibleDC(m_hDC);
+	::SelectObject(m_hBackDC, m_hBackBit);
+
+	m_hTempBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);
+	m_hTempDC = ::CreateCompatibleDC(m_hDC);
+	m_hOldTempBit = (HBITMAP)::SelectObject(m_hTempDC, m_hTempBit);
+
+	m_hAlphaBit = ::CreateCompatibleBitmap(m_hDC, 1, 1);
+	m_hAlphaDC = ::CreateCompatibleDC(m_hDC);
+	m_hOldAlphaBit = (HBITMAP)::SelectObject(m_hAlphaDC, m_hAlphaBit);
+
+
+	//// 멀티 윈도우 버전
+	//m_hBackBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH + MAIN_OFFSET, WINDOW_HEIGHT);
+	//m_hBackDC = ::CreateCompatibleDC(m_hDC);
+	//::SelectObject(m_hBackDC, m_hBackBit);
+	//::SetViewportOrgEx(m_hBackDC, MAIN_OFFSET, 0, nullptr);
+}
+
+void Core::MainRender()
+{
+	//::SetWindowPos();
+	//::MoveWindow();
+	::PatBlt(m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITENESS); // 값 채울때
+	GET_SINGLE(SceneManager)->Render(m_hBackDC);
+	//::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, m_hBackDC, 0, 0, SRCCOPY);
+	::StretchBlt(m_hDC, 0, 0, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE,
+		m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, SRCCOPY);
+
+	//::PatBlt(m_hBackDC, -MAIN_OFFSET, 0, WINDOW_WIDTH + MAIN_OFFSET, WINDOW_HEIGHT, WHITENESS); // 값 채울때
+	//GET_SINGLE(SceneManager)->Render(m_hBackDC);
+	//::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, m_hBackDC, 0, 0, SRCCOPY);
+	//::BitBlt(m_hSubDC , 0, 0, SUB_WIDTH, WINDOW_HEIGHT, m_hBackDC, -MAIN_OFFSET, 0, SRCCOPY);
+
+	//::Patblt(); // 색칠할때
+	//::Bitblt(); // 그냥 옮길때
+	//::TransparentBlt(); // 색 뺄떄 + 누끼
+	//::StretchBlt(); // 확대 축소, 반전(flip)
+	//::PlgBlt(); // 회전 + 마스크
+	//::AlphaBlend(); // 알파값 조절할때
+}
+
+
+void Core::GameLoop()
+{
+	MainUpdate();
+	//
+	MainRender();
+}
+
+
+

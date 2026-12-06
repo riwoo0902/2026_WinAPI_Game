@@ -5,17 +5,19 @@ class Object;
 class Component
 {
 public:
-    Component() = default;
-    virtual ~Component() = default;
-    // 복사 금지
-    Component(const Component&) = delete;
-    Component& operator=(const Component&) = delete;
+	Component() = default;
+	virtual ~Component() = default;
+	// 복사 금지
+	Component(const Component&) = delete;
+	Component& operator=(const Component&) = delete;
 public:
-    virtual void Update() {}
-    virtual void Render(HDC hdc) {}
+	virtual void Update() {}
+	virtual void Render(HDC hdc) {}
+	virtual void FixedUpdate(float dt) {}
 public:
-    Object* GetOwner() const { return m_owner; }
-    virtual void SetOwner(Object* owner) { m_owner = owner; }
+	Object* GetOwner() const { return m_owner; }
+	void SetOwner(Object* owner) { m_owner = owner; }
 private:
-    Object* m_owner = nullptr;
+	Object* m_owner = nullptr;
 };
+
