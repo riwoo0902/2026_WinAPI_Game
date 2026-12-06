@@ -193,7 +193,6 @@
     <ClInclude Include="Splash.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="Test.h" />
-    <ClInclude Include="TexhTreeNode.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Time.h" />
     <ClInclude Include="TitleScene.h" />
@@ -250,7 +249,6 @@
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="Splash.cpp" />
     <ClCompile Include="Test.cpp" />
-    <ClCompile Include="TexhTreeNode.cpp" />
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Time.cpp" />
     <ClCompile Include="TitleScene.cpp" />

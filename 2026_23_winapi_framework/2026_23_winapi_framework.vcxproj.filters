@@ -238,9 +238,6 @@
     <ClInclude Include="Test.h">
       <Filter>Engine\99. Headers</Filter>
     </ClInclude>
-    <ClInclude Include="TexhTreeNode.h">
-      <Filter>Game\Menu</Filter>
-    </ClInclude>
     <ClInclude Include="MenuScene.h">
       <Filter>Game\Menu</Filter>
     </ClInclude>
@@ -405,9 +402,6 @@
     </ClCompile>
     <ClCompile Include="Test.cpp">
       <Filter>Engine\99. Headers</Filter>
-    </ClCompile>
-    <ClCompile Include="TexhTreeNode.cpp">
-      <Filter>Game\Menu</Filter>
     </ClCompile>
     <ClCompile Include="MenuScene.cpp">
       <Filter>Game\Menu</Filter>
