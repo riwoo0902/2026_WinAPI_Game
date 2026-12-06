@@ -29,7 +29,7 @@ void TitleScene::InitStartButton()
 	startBtn->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
 
 	Button* btn = startBtn->AddComponent<Button>();
-	//btn->OnEvent.Subscribe(GameStart);
+	btn->OnEvent.Subscribe([this]() { GameStart(); });
 
 	Renderer* btnRender = startBtn->AddComponent<Renderer>();
 	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"TestBtn");
