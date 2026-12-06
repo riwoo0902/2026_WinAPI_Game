@@ -197,7 +197,6 @@
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Time.h" />
     <ClInclude Include="TitleScene.h" />
-    <ClInclude Include="TreeNode.h" />
     <ClInclude Include="UIObject.h" />
     <ClInclude Include="YKJScene.h" />
     <ClInclude Include="Utils.h" />
@@ -255,7 +254,6 @@
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Time.cpp" />
     <ClCompile Include="TitleScene.cpp" />
-    <ClCompile Include="TreeNode.cpp" />
     <ClCompile Include="UIObject.cpp" />
     <ClCompile Include="YKJScene.cpp" />
     <ClCompile Include="Utils.cpp" />
