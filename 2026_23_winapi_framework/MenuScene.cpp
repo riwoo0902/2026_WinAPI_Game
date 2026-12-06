@@ -5,6 +5,7 @@
 #include "Renderer.h"
 #include "ResourceManager.h"
 #include "UIObject.h"
+#include "SceneManager.h"
 
 
 void MenuScene::Init()
@@ -77,8 +78,7 @@ void MenuScene::InitBattleBtn()
 void MenuScene::TechTreeBtn()
 {
 	cout << "테크 트리" << '\n';
-
-
+	GET_SINGLE(SceneManager)->LoadScene(L"TechTreeScene");
 }
 
 void MenuScene::WeaponBtn()
