@@ -89,4 +89,5 @@ void MenuScene::WeaponBtn()
 void MenuScene::BattleBtn()
 {
 	cout << "전투 시작" << '\n';
+	GET_SINGLE(SceneManager)->LoadScene(L"YKJ");
 }
