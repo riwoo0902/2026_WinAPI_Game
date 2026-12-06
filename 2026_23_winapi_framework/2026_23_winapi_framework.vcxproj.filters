@@ -71,6 +71,12 @@
     <Filter Include="Engine\06. Component\Renderer">
       <UniqueIdentifier>{fba07e0b-615d-4f37-aff9-d1646c5113e6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\TechTree">
+      <UniqueIdentifier>{56ff5a23-2bb1-42ef-a731-f20cd724cbbe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\WeaponTree">
+      <UniqueIdentifier>{22604a19-be6b-4a68-bf84-1e3e2f2f16bb}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_C++_WinAPI_Game.h">
@@ -247,6 +253,9 @@
     <ClInclude Include="SoundManager.h">
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
+    <ClInclude Include="TechTreeScene.h">
+      <Filter>Game\TechTree</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -408,6 +417,9 @@
     </ClCompile>
     <ClCompile Include="SoundManager.cpp">
       <Filter>Engine\02. Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="TechTreeScene.cpp">
+      <Filter>Game\TechTree</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
