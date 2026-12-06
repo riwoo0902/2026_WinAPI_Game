@@ -52,6 +52,8 @@ void Scene::RemoveDeadObjects()
 
 void Scene::Update()
 {
+	OnUpdate();
+
 	for (auto& layer : m_objects)
 	{
 		for (size_t i = 0; i < layer.size(); ++i)
@@ -75,12 +77,12 @@ void Scene::Update()
 			obj->ComponentUpdate();
 		}
 	}
-
-	OnUpdate();
 }
 
 void Scene::Render(HDC hdc)
 {
+	OnRender(hdc);
+
 	auto byz = [](const std::unique_ptr<Object>& first,
 		const std::unique_ptr<Object>& second)
 		{
@@ -114,7 +116,6 @@ void Scene::Render(HDC hdc)
 			obj->ComponentRender(hdc);
 		}
 	}
-	OnRender(hdc);
 }
 
 void Scene::FixedUpdate(float dt)

@@ -1,10 +1,16 @@
 #include "pch.h"
 #include "TechTreeScene.h"
+#include "UIObject.h"
+#include "Button.h"
+#include "Renderer.h"
+#include "ResourceManager.h"
+#include "SceneManager.h"
 
 void TechTreeScene::Init()
 {
 	InitNodes();
 	InitGDI();
+	InitExitBtn();
 }
 
 void TechTreeScene::OnUpdate()
@@ -22,12 +28,14 @@ void TechTreeScene::OnRender(HDC hdc)
 	transform.eDx = cameraPos.x;
 	transform.eDy = cameraPos.y;
 
+	int savedDC = ::SaveDC(hdc);
+
 	::SetGraphicsMode(hdc, GM_ADVANCED);
 	::SetWorldTransform(hdc, &transform);
 	DrawBackground(hdc);
 	DrawLinks(hdc);
 	DrawNodes(hdc);
-	::ModifyWorldTransform(hdc, nullptr, MWT_IDENTITY);
+	::RestoreDC(hdc, savedDC);
 }
 
 void TechTreeScene::OnRelease()
@@ -44,6 +52,20 @@ void TechTreeScene::OnRelease()
 }
 
 #pragma region Init
+
+void TechTreeScene::InitExitBtn()
+{
+	UIObject* techTreBtn = AddObject<UIObject>(Layer::Default);
+	techTreBtn->SetSize({ 100, 100 });
+	techTreBtn->SetPos({ WINDOW_WIDTH - 75,  75 });
+
+	Button* btn = techTreBtn->AddComponent<Button>();
+	btn->OnEvent.Subscribe([this]() { TechTreeExit(); });
+
+	Renderer* btnRender = techTreBtn->AddComponent<Renderer>();
+	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"ExitBtn");
+	btnRender->SetTexture(testBtnTexture);
+}
 
 void TechTreeScene::InitNodes()
 {
@@ -158,6 +180,11 @@ void TechTreeScene::DrawNodes(HDC hdc)
 
 	::SelectObject(hdc, oldPen);
 	::SelectObject(hdc, oldBrush);
+}
+
+void TechTreeScene::TechTreeExit()
+{
+	GET_SINGLE(SceneManager)->LoadScene(L"Menu");
 }
 
 #pragma endregion

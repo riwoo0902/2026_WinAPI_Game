@@ -16,6 +16,7 @@ public:
 	void OnRender(HDC hdc) override;
 	void OnRelease() override;
 private:
+	void InitExitBtn();
 	void InitNodes();
 	void InitGDI();
 private:
@@ -24,6 +25,8 @@ private:
 	void DrawBackground(HDC hdc);
 	void DrawLinks(HDC hdc);
 	void DrawNodes(HDC hdc);
+private:
+	void TechTreeExit();
 private:
 	Vector2 WINDOW_CENTER = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
 	Vector2 m_nodeSize = { 220, 90 };
