@@ -32,7 +32,7 @@ public:							                          \
 //constexpr int WINDOW_HEIGHT = 720;
 
 constexpr int TILE = 32;
-constexpr int WINDOW_WIDTH = TILE * 60;
+constexpr int WINDOW_WIDTH = TILE * 40;
 constexpr int WINDOW_HEIGHT = WINDOW_WIDTH * 9 / 16;
 constexpr int SCALE = 1;
 constexpr float FIXED_DT = 1.f / 60.f;

@@ -21,7 +21,7 @@ void TitleScene::OnUpdate()
 
 void TitleScene::OnRender(HDC hdc)
 {
-	Vector2 textPos = { WINDOW_CENTER.x, WINDOW_CENTER.y - 300};
+	Vector2 textPos = { WINDOW_CENTER.x, WINDOW_CENTER.y - 200};
 
 	Utils::DrawTexture(hdc, m_titleTexture, textPos, {500, 200});
 }
@@ -30,7 +30,7 @@ void TitleScene::InitStartButton()
 {
 	UIObject* startBtn = AddObject<UIObject>(Layer::Default);
 	startBtn->SetSize({ 200,100 });
-	startBtn->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
+	startBtn->SetPos({ WINDOW_CENTER.x, WINDOW_CENTER.y + 200 });
 
 	Button* btn = startBtn->AddComponent<Button>();
 	btn->OnEvent.Subscribe([this]() { GameStart(); });

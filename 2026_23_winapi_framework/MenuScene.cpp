@@ -33,8 +33,8 @@ void MenuScene::OnRender(HDC hdc)
 void MenuScene::InitTechTreBtn()
 {
 	UIObject* techTreBtn = AddObject<UIObject>(Layer::Default);
-	techTreBtn->SetSize({ 400, 400 });
-	techTreBtn->SetPos({ WINDOW_CENTER.x - 500, WINDOW_CENTER.y });
+	techTreBtn->SetSize({ 350, 350 });
+	techTreBtn->SetPos({ WINDOW_CENTER.x - 400, WINDOW_CENTER.y - 100 });
 
 	Button* btn = techTreBtn->AddComponent<Button>();
 	btn->OnEvent.Subscribe([this]() { TechTreeBtn(); });
@@ -47,8 +47,8 @@ void MenuScene::InitTechTreBtn()
 void MenuScene::InitWeaponBtn()
 {
 	UIObject* weaponBtn = AddObject<UIObject>(Layer::Default);
-	weaponBtn->SetSize({ 400, 400 });
-	weaponBtn->SetPos({ WINDOW_CENTER.x + 500, WINDOW_CENTER.y });
+	weaponBtn->SetSize({ 350, 350 });
+	weaponBtn->SetPos({ WINDOW_CENTER.x + 400, WINDOW_CENTER.y - 100 });
 
 	Button* btn = weaponBtn->AddComponent<Button>();
 	btn->OnEvent.Subscribe([this]() { WeaponBtn(); });
@@ -62,7 +62,7 @@ void MenuScene::InitBattleBtn()
 {
 	UIObject* startBtn = AddObject<UIObject>(Layer::Default);
 	startBtn->SetSize({ 300, 150 });
-	startBtn->SetPos({ WINDOW_CENTER.x , WINDOW_CENTER.y + 400 });
+	startBtn->SetPos({ WINDOW_CENTER.x , WINDOW_CENTER.y + 200 });
 
 	Button* btn = startBtn->AddComponent<Button>();
 	btn->OnEvent.Subscribe([this]() { BattleBtn(); });
