@@ -18,14 +18,14 @@ public:
 	virtual ~Scene();
 	Scene(const Scene&) = default;
 	Scene& operator = (const Scene&) = default;
-	void Flush();
-private:
-	void RemoveDeadObjects();
 public:
 	virtual void Init() abstract;
 	void Update();
+	void FixedUpdate(float dt);
 	void Render(HDC hdc);
 	void Release();
+	void RemoveDeadObjects();
+	void Flush();
 
 protected:
 	virtual void OnUpdate() {}

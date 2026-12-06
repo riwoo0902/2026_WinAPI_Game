@@ -1,5 +1,7 @@
 #pragma once
 #include "Scene.h"
+class Texture;
+
 class TitleScene : public Scene
 {
 public:
@@ -8,5 +10,14 @@ public:
     void OnUpdate() override;
     void OnRender(HDC hdc) override;
 
+private:
+    void InitStartButton();
+private:
+    void TestUpdate();
+private:
+    void GameStart();
+private:
+    Texture* m_titleTexture;
+    Vector2 WINDOW_CENTER = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
 };
 

@@ -6,9 +6,6 @@ Object::Object()
 	, m_size{}
 	, m_active(true)
 {
-
-
-
 }
 
 Object::~Object()
@@ -19,17 +16,19 @@ Object::~Object()
 void Object::ComponentUpdate()
 {
 	for (auto& com : m_components)
-	{
 		com->Update();
-	}
 }
 
 void Object::ComponentRender(HDC hdc)
 {
 	for (auto& com : m_components)
-	{
 		com->Render(hdc);
-	}
+}
+
+void Object::ComponentFixedUpdate(float dt)
+{
+	for (auto& comp : m_components)
+		comp->FixedUpdate(dt);
 }
 
 //void Object::Render(HDC hdc)

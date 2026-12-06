@@ -62,7 +62,6 @@ void GameScene::OnRender(HDC hdc)
 			{ WINDOW_WIDTH , WINDOW_HEIGHT },
 			RGB(0, 0, 0), (BYTE)(m_fade * 255.f));
 
-
 }
 
 

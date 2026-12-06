@@ -59,6 +59,24 @@
     <Filter Include="Engine\06. Component\Collider">
       <UniqueIdentifier>{8a9e0a47-dfe3-4d26-a034-7a2a22d75619}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Battle">
+      <UniqueIdentifier>{64600fd5-3e34-4051-8625-0b796d336f72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Title">
+      <UniqueIdentifier>{8e7ad658-1f6e-4231-bf59-d7874d69bd53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Menu">
+      <UniqueIdentifier>{73bd85b1-6de8-4278-9ca7-0c838a054d94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\06. Component\Renderer">
+      <UniqueIdentifier>{fba07e0b-615d-4f37-aff9-d1646c5113e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\TechTree">
+      <UniqueIdentifier>{56ff5a23-2bb1-42ef-a731-f20cd724cbbe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\WeaponTree">
+      <UniqueIdentifier>{22604a19-be6b-4a68-bf84-1e3e2f2f16bb}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_C++_WinAPI_Game.h">
@@ -205,14 +223,41 @@
     <ClInclude Include="EventBus.h">
       <Filter>Engine\09.Event</Filter>
     </ClInclude>
-    <ClInclude Include="MenuScene.h">
-      <Filter>Engine\04. Scene</Filter>
-    </ClInclude>
     <ClInclude Include="Math.h">
       <Filter>Engine\99. Headers</Filter>
     </ClInclude>
     <ClInclude Include="IUIObject.h">
       <Filter>Engine\07. UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Engine\07. UI</Filter>
+    </ClInclude>
+    <ClInclude Include="LrwScene.h">
+      <Filter>Engine\04. Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Test.h">
+      <Filter>Engine\99. Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="TexhTreeNode.h">
+      <Filter>Game\Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuScene.h">
+      <Filter>Game\Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer.h">
+      <Filter>Engine\06. Component\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="UIObject.h">
+      <Filter>Engine\07. UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Rigidbody.h">
+      <Filter>Engine\06. Component\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundManager.h">
+      <Filter>Engine\02. Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="TechTreeScene.h">
+      <Filter>Game\TechTree</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -352,8 +397,35 @@
     <ClCompile Include="EventBus.cpp">
       <Filter>Engine\09.Event</Filter>
     </ClCompile>
-    <ClCompile Include="MenuScene.cpp">
+    <ClCompile Include="Button.cpp">
+      <Filter>Engine\07. UI</Filter>
+    </ClCompile>
+    <ClCompile Include="LrwScene.cpp">
       <Filter>Engine\04. Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Test.cpp">
+      <Filter>Engine\99. Headers</Filter>
+    </ClCompile>
+    <ClCompile Include="TexhTreeNode.cpp">
+      <Filter>Game\Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuScene.cpp">
+      <Filter>Game\Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer.cpp">
+      <Filter>Engine\06. Component\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="UIObject.cpp">
+      <Filter>Engine\07. UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Rigidbody.cpp">
+      <Filter>Engine\06. Component\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundManager.cpp">
+      <Filter>Engine\02. Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="TechTreeScene.cpp">
+      <Filter>Game\TechTree</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

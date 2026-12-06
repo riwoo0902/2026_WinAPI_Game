@@ -1,14 +1,21 @@
 #include "pch.h"
 #include "Button.h"
+#include "Object.h"
+
+Button::~Button()
+{
+	OnEvent.Clear();
+}
 
 void Button::Update()
 {
-	isHover = Math::InBox(GetPos(), GetSize(), Input::GetMousePos());
+	Object* owner = GetOwner();
+	isHover = Math::InBox(owner->GetPos(), owner->GetSize(), Input::GetMousePos());
 	if (isHover && Input::GetKeyDown(Key::LBUTTON))
 	{
 		isClick = true;
 	}
-	if (Input::GetKeyUp(Key::LBUTTON))
+	else if (Input::GetKeyUp(Key::LBUTTON))
 	{
 		if (isHover && isClick)
 			OnButtonClick();

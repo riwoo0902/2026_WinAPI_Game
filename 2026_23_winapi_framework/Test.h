@@ -3,6 +3,6 @@
 class Test
 {
 public:
-	static void Print(std::string text = "Print");
+	static void Print(std::string text);
+	static void Print();
 };
-
