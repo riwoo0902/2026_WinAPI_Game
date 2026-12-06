@@ -8,5 +8,11 @@ public:
     void OnUpdate() override;
     void OnRender(HDC hdc) override;
 
+private:
+    void InitStartButton();
+private:
+    void TestUpdate();
+private:
+    void GameStart();
 };
 

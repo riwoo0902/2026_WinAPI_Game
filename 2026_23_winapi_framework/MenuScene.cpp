@@ -5,9 +5,6 @@
 
 void MenuScene::Init()
 {
-	 Button* startButton = AddObject<Button>(Layer::Default);
-	 Animator* animator = startButton->AddComponent<Animator>();
-
 
 
 }

@@ -1,6 +1,8 @@
 #pragma once
 
 class Collider;
+class Object;
+
 // 충돌 검사 담당. 콜라이더 명단과 레이어 표를 든다
 struct Contact
 {
@@ -25,6 +27,10 @@ private:
     void CollisionLayerUpdate(Layer left, Layer right);      // 레이어 쌍 하나
     void CollisionColliderUpdate(Collider* a, Collider* b);  // 콜라이더 쌍 하나 ,Enter / Stay
     void ProcessExit();                                    // 이번에 안 닿은 쌍, Exit
+public:
+    void OnCollisionEnter(Object* owner, Collider* other);
+    void OnCollisionStay(Object* owner, Collider* other);
+    void OnCollisionExit(Object* owner, Collider* other);
 private:
     // 레이어별 통
     vector<Collider*> m_byLayer[(UINT)Layer::END];

@@ -117,6 +117,20 @@ void Scene::Render(HDC hdc)
 	OnRender(hdc);
 }
 
+void Scene::FixedUpdate(float dt)
+{
+	for (auto& layer : m_objects)
+	{
+		for (auto& obj : layer)
+		{
+			if (!obj->IsActive() || obj->IsDead())
+				continue;
+			obj->FixedUpdate(dt);              // 물리 넣기
+			obj->ComponentFixedUpdate(dt);     // 물리 기반으로 거속시 반영
+		}
+	}
+}
+
 void Scene::Release()
 {
 	for (auto& layer : m_objects)

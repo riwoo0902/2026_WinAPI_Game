@@ -114,10 +114,12 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(SolutionDir)Library\Fmod\inc</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(SolutionDir)Library\Fmod\lib</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -131,10 +133,12 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(SolutionDir)Library\Fmod\inc</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(SolutionDir)Library\Fmod\lib</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -156,6 +160,9 @@
     <ClInclude Include="CircleDamageSystem.h" />
     <ClInclude Include="BoxDamageSystem.h" />
     <ClInclude Include="EnemyManager.h" />
+    <ClInclude Include="Renderer.h" />
+    <ClInclude Include="Rigidbody.h" />
+    <ClInclude Include="SoundManager.h" />
     <ClInclude Include="TestEnemy.h" />
     <ClInclude Include="StatManager.h" />
     <ClInclude Include="Defines.h" />
@@ -188,6 +195,7 @@
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Time.h" />
     <ClInclude Include="TitleScene.h" />
+    <ClInclude Include="UIObject.h" />
     <ClInclude Include="YKJScene.h" />
     <ClInclude Include="Utils.h" />
     <ClInclude Include="Vec2.h" />
@@ -211,6 +219,9 @@
     <ClCompile Include="CircleDamageSystem.cpp" />
     <ClCompile Include="BoxDamageSystem.cpp" />
     <ClCompile Include="EnemyManager.cpp" />
+    <ClCompile Include="Renderer.cpp" />
+    <ClCompile Include="Rigidbody.cpp" />
+    <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="TestEnemy.cpp" />
     <ClCompile Include="StatManager.cpp" />
     <ClCompile Include="Enemy.cpp" />
@@ -239,6 +250,7 @@
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Time.cpp" />
     <ClCompile Include="TitleScene.cpp" />
+    <ClCompile Include="UIObject.cpp" />
     <ClCompile Include="YKJScene.cpp" />
     <ClCompile Include="Utils.cpp" />
     <ClCompile Include="Window.cpp" />
