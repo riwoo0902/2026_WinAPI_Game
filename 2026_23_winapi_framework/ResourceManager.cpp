@@ -61,7 +61,8 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"TechTreeBtn", L"Texture\\Menu\\TechTreeBtn.bmp");
 	LoadTexture(L"WeaponBtn", L"Texture\\Menu\\WeaponBtn.bmp");
 
-	LoadTexture(L"ExitBtn", L"Texture\\ExitBtn.bmp");
+	LoadTexture(L"RangeCircle", L"Texture\\range_circle.bmp");
+	LoadTexture(L"Slime", L"Texture\\slime.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)
