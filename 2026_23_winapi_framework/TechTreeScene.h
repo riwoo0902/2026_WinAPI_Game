@@ -19,6 +19,8 @@ private:
 	void InitNodes();
 	void InitGDI();
 private:
+	void TechTreeUpdate();
+private:
 	void DrawBackground(HDC hdc);
 	void DrawLinks(HDC hdc);
 	void DrawNodes(HDC hdc);
@@ -35,4 +37,6 @@ private:
 	HPEN m_nodePen = nullptr;
 	HPEN m_activeLinkPen = nullptr;
 	HPEN m_lockLinkPen = nullptr;
+
+	Vector2 cameraPos;
 };

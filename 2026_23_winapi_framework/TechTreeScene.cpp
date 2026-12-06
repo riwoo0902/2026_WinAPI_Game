@@ -9,14 +9,25 @@ void TechTreeScene::Init()
 
 void TechTreeScene::OnUpdate()
 {
-
+	TechTreeUpdate();
 }
 
 void TechTreeScene::OnRender(HDC hdc)
 {
+	XFORM transform = {};
+
+	transform.eM11 = 1.f;
+	transform.eM22 = 1.f;
+
+	transform.eDx = cameraPos.x;
+	transform.eDy = cameraPos.y;
+
+	::SetGraphicsMode(hdc, GM_ADVANCED);
+	::SetWorldTransform(hdc, &transform);
 	DrawBackground(hdc);
 	DrawLinks(hdc);
 	DrawNodes(hdc);
+	::ModifyWorldTransform(hdc, nullptr, MWT_IDENTITY);
 }
 
 void TechTreeScene::OnRelease()
@@ -74,6 +85,18 @@ void TechTreeScene::InitGDI()
 	m_nodePen       = ::CreatePen(PS_SOLID, 3, RGB(220, 225, 235));
 	m_activeLinkPen = ::CreatePen(PS_SOLID, 5, RGB(120, 190, 255));
 	m_lockLinkPen   = ::CreatePen(PS_SOLID, 3, RGB(100, 105, 120));
+}
+
+void TechTreeScene::TechTreeUpdate()
+{
+	Vector2 dir;
+
+	if (Input::GetKey(Key::LEFT))  dir.x += 1;
+	if (Input::GetKey(Key::RIGHT)) dir.x += -1;
+	if (Input::GetKey(Key::DOWN))  dir.y += -1;
+	if (Input::GetKey(Key::UP))    dir.y += 1;
+
+	cameraPos += dir * fDT * 300;
 }
 
 #pragma endregion

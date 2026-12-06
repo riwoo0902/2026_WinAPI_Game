@@ -235,9 +235,6 @@
     <ClInclude Include="Test.h">
       <Filter>Engine\99. Headers</Filter>
     </ClInclude>
-    <ClInclude Include="TexhTreeNode.h">
-      <Filter>Game\Menu</Filter>
-    </ClInclude>
     <ClInclude Include="MenuScene.h">
       <Filter>Game\Menu</Filter>
     </ClInclude>
@@ -254,6 +251,9 @@
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
     <ClInclude Include="TechTreeScene.h">
+      <Filter>Game\TechTree</Filter>
+    </ClInclude>
+    <ClInclude Include="TechTreeNode.h">
       <Filter>Game\TechTree</Filter>
     </ClInclude>
   </ItemGroup>
@@ -400,9 +400,6 @@
     <ClCompile Include="Test.cpp">
       <Filter>Engine\99. Headers</Filter>
     </ClCompile>
-    <ClCompile Include="TexhTreeNode.cpp">
-      <Filter>Game\Menu</Filter>
-    </ClCompile>
     <ClCompile Include="MenuScene.cpp">
       <Filter>Game\Menu</Filter>
     </ClCompile>
@@ -419,6 +416,9 @@
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="TechTreeScene.cpp">
+      <Filter>Game\TechTree</Filter>
+    </ClCompile>
+    <ClCompile Include="TechTreeNode.cpp">
       <Filter>Game\TechTree</Filter>
     </ClCompile>
   </ItemGroup>
