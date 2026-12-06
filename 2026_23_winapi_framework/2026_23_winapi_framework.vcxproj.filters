@@ -190,6 +190,9 @@
     <ClInclude Include="TestEnemy.h">
       <Filter>Engine\03. Object</Filter>
     </ClInclude>
+    <ClInclude Include="Slime.h">
+      <Filter>Engine\03. Object</Filter>
+    </ClInclude>
     <ClInclude Include="StatManager.h">
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
@@ -362,6 +365,9 @@
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="TestEnemy.cpp">
+      <Filter>Engine\03. Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Slime.cpp">
       <Filter>Engine\03. Object</Filter>
     </ClCompile>
     <ClCompile Include="StatManager.cpp">
