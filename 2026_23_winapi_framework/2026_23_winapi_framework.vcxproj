@@ -165,6 +165,7 @@
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="TechTreeScene.h" />
     <ClInclude Include="TestEnemy.h" />
+    <ClInclude Include="Slime.h" />
     <ClInclude Include="StatManager.h" />
     <ClInclude Include="Defines.h" />
     <ClInclude Include="EventBus.h" />
@@ -225,6 +226,7 @@
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="TechTreeScene.cpp" />
     <ClCompile Include="TestEnemy.cpp" />
+    <ClCompile Include="Slime.cpp" />
     <ClCompile Include="StatManager.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EventBus.cpp" />
