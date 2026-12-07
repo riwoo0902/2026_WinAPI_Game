@@ -41,4 +41,5 @@ void TechTreeNode::ClickBtn()
 {
 	if (CanUpgrade())
 		Upgrade();
+
 }
