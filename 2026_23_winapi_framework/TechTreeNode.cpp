@@ -14,7 +14,12 @@ void TechTreeNode::Update()
 
 void TechTreeNode::Render(HDC hdc)
 {
+	Utils::DrawTextBox(hdc, GetPos(), GetSize(), m_name);
+}
 
+void TechTreeNode::SetData(wstring name)
+{
+	m_name = name;
 }
 
 bool TechTreeNode::CanUpgrade()

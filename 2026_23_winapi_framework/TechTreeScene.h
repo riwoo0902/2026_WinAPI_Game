@@ -26,6 +26,6 @@ private:
 private:
 	Vector2 WINDOW_CENTER = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
 
-	const float DrawSpeed = 300;
+	const float DrawSpeed = 50;
 	const Vector2 CameraWorldSize = { 2000, 1500 };
 };

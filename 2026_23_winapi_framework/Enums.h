@@ -24,6 +24,7 @@ enum class PenType
 {
 	Green,
 	Red,
+	TreeLine,
 	END
 };
 

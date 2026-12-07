@@ -26,6 +26,7 @@ void ResourceManager::RegisterPens()
 {
 	m_pens[(int)PenType::Green] = ::CreatePen(PS_SOLID, 1, RGB(0, 255, 0));
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
+	m_pens[(int)PenType::TreeLine] = ::CreatePen(PS_SOLID, 10, RGB(0, 0, 0));
 }
 
 void ResourceManager::Release()

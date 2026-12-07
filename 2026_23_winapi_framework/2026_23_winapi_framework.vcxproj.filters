@@ -83,6 +83,9 @@
     <Filter Include="Game\Tree">
       <UniqueIdentifier>{82f2f398-1d86-464f-ab7c-56c4cfc22f5c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Resource">
+      <UniqueIdentifier>{64a5051f-5dc6-46f9-9acd-bc7fe0dd8e0e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_C++_WinAPI_Game.h">
@@ -271,6 +274,18 @@
     <ClInclude Include="NodeInits.h">
       <Filter>Game\Tree</Filter>
     </ClInclude>
+    <ClInclude Include="LrwResource.h">
+      <Filter>Game\Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="YKJResource.h">
+      <Filter>Game\Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="TextComponent.h">
+      <Filter>Game\Tree</Filter>
+    </ClInclude>
+    <ClInclude Include="LineObject.h">
+      <Filter>Game\Tree</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -443,6 +458,18 @@
       <Filter>Engine\System</Filter>
     </ClCompile>
     <ClCompile Include="NodeInits.cpp">
+      <Filter>Game\Tree</Filter>
+    </ClCompile>
+    <ClCompile Include="LrwResource.cpp">
+      <Filter>Game\Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="YKJResource.cpp">
+      <Filter>Game\Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="TextComponent.cpp">
+      <Filter>Game\Tree</Filter>
+    </ClCompile>
+    <ClCompile Include="LineObject.cpp">
       <Filter>Game\Tree</Filter>
     </ClCompile>
   </ItemGroup>

@@ -7,4 +7,6 @@ void LrwResource::LoadResource()
 	GET_SINGLE(ResourceManager)->LoadTexture(L"TechTreeBackGround", L"Texture\\TechTree\\TechTreeBackGround.bmp");
 
 	GET_SINGLE(ResourceManager)->LoadTexture(L"TreeNodeFrame", L"Texture\\Tree\\TreeNodeFrame.bmp");
+
+
 }
