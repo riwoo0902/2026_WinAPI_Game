@@ -77,6 +77,15 @@
     <Filter Include="Game\WeaponTree">
       <UniqueIdentifier>{22604a19-be6b-4a68-bf84-1e3e2f2f16bb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\System">
+      <UniqueIdentifier>{ee2ea962-5f74-41a5-942c-aaa53d7f14b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Tree">
+      <UniqueIdentifier>{82f2f398-1d86-464f-ab7c-56c4cfc22f5c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Resource">
+      <UniqueIdentifier>{64a5051f-5dc6-46f9-9acd-bc7fe0dd8e0e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_C++_WinAPI_Game.h">
@@ -129,9 +138,6 @@
     </ClInclude>
     <ClInclude Include="Player.h">
       <Filter>Engine\03. Object</Filter>
-    </ClInclude>
-    <ClInclude Include="TitleScene.h">
-      <Filter>Engine\04. Scene</Filter>
     </ClInclude>
     <ClInclude Include="YKJScene.h">
       <Filter>Engine\04. Scene</Filter>
@@ -259,6 +265,27 @@
     <ClInclude Include="TechTreeNode.h">
       <Filter>Game\TechTree</Filter>
     </ClInclude>
+    <ClInclude Include="TitleScene.h">
+      <Filter>Game\Title</Filter>
+    </ClInclude>
+    <ClInclude Include="BoolSystem.h">
+      <Filter>Engine\System</Filter>
+    </ClInclude>
+    <ClInclude Include="NodeInits.h">
+      <Filter>Game\Tree</Filter>
+    </ClInclude>
+    <ClInclude Include="LrwResource.h">
+      <Filter>Game\Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="YKJResource.h">
+      <Filter>Game\Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="TextComponent.h">
+      <Filter>Game\Tree</Filter>
+    </ClInclude>
+    <ClInclude Include="LineObject.h">
+      <Filter>Game\Tree</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -306,9 +333,6 @@
     </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>Engine\03. Object</Filter>
-    </ClCompile>
-    <ClCompile Include="TitleScene.cpp">
-      <Filter>Engine\04. Scene</Filter>
     </ClCompile>
     <ClCompile Include="YKJScene.cpp">
       <Filter>Engine\04. Scene</Filter>
@@ -426,6 +450,27 @@
     </ClCompile>
     <ClCompile Include="TechTreeNode.cpp">
       <Filter>Game\TechTree</Filter>
+    </ClCompile>
+    <ClCompile Include="TitleScene.cpp">
+      <Filter>Game\Title</Filter>
+    </ClCompile>
+    <ClCompile Include="BoolSystem.cpp">
+      <Filter>Engine\System</Filter>
+    </ClCompile>
+    <ClCompile Include="NodeInits.cpp">
+      <Filter>Game\Tree</Filter>
+    </ClCompile>
+    <ClCompile Include="LrwResource.cpp">
+      <Filter>Game\Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="YKJResource.cpp">
+      <Filter>Game\Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="TextComponent.cpp">
+      <Filter>Game\Tree</Filter>
+    </ClCompile>
+    <ClCompile Include="LineObject.cpp">
+      <Filter>Game\Tree</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

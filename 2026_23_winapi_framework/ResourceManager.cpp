@@ -1,5 +1,7 @@
 #include "pch.h"
 #include "ResourceManager.h"
+#include "LrwResource.h"
+#include "YKJResource.h"
 
 bool ResourceManager::Init()
 {
@@ -24,6 +26,7 @@ void ResourceManager::RegisterPens()
 {
 	m_pens[(int)PenType::Green] = ::CreatePen(PS_SOLID, 1, RGB(0, 255, 0));
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
+	m_pens[(int)PenType::TreeLine] = ::CreatePen(PS_SOLID, 10, RGB(0, 0, 0));
 }
 
 void ResourceManager::Release()
@@ -63,6 +66,11 @@ void ResourceManager::RegisterTextures()
 
 	LoadTexture(L"RangeCircle", L"Texture\\range_circle.bmp");
 	LoadTexture(L"Slime", L"Texture\\slime.bmp");
+
+	LoadTexture(L"ExitBtn", L"Texture\\ExitBtn.bmp");
+
+	GET_SINGLE(LrwResource)->LoadResource();
+	GET_SINGLE(YKJResource)->LoadResource();
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)

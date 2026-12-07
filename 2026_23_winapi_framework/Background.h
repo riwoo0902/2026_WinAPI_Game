@@ -1,7 +1,9 @@
 #pragma once
 #include "Object.h"
+#include "IUIObject.h"
+
 class Background :
-    public Object
+    public Object, public IUIObject
 {
 public:
     void Render(HDC hdc) override;

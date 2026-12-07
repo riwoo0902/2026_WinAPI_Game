@@ -25,6 +25,7 @@ void Input::Update()
 	::GetCursorPos(&pt);
 	::ScreenToClient(hwnd, &pt);
 
+	m_preMousePos = m_mousePos;
 	m_mousePos = Vector2(pt.x, pt.y);
 
 	m_wheel = Window::ConsumeWheel() / WHEEL_DELTA;

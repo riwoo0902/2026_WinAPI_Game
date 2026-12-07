@@ -17,7 +17,7 @@ Player::Player()
     AddComponent<BoxCollider>();
     m_animator = AddComponent<Animator>();
     m_animator->AddAnimation(L"Walk", L"Player_walk",
-        { 0, 0, }, { 32, 32 }, { 32,0 }, 6, 0.1);
+        { 0, 0, }, { 32, 32 }, { 32,0 }, 6, 0.1f);
     m_animator->Play(L"Walk");
     SetSize(m_animator->GetFrameSize());
 

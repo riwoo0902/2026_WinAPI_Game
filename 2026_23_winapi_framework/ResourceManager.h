@@ -11,9 +11,9 @@ public:
 	Texture* GetTexture(const wstring& key) const;
 	HBRUSH GetBrush(BrushType type) const { return m_brushes[(int)type]; }
 	HPEN GetPen(PenType type) const { return m_pens[(int)type]; }
+	void LoadTexture(const wstring& key, const wstring& path);
 private:
 	void RegisterTextures();
-	void LoadTexture(const wstring& key, const wstring& path);
 	void RegisterBrushes();
 	void RegisterPens();
 private:

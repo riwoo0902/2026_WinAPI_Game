@@ -11,6 +11,7 @@ void Time::Init()
 void Time::Update()
 {
 	::QueryPerformanceCounter(&m_curCount);
+	m_time = m_curCount.QuadPart;
 	m_dt = (float)(m_curCount.QuadPart - m_prevCount.QuadPart) 
 		/ (float)(m_frequency.QuadPart);
 	if (m_dt > m_maxdT)

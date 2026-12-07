@@ -32,13 +32,15 @@ struct Vec2
     Vec2& operator +=(const Vec2& other) { x += other.x; y += other.y; return *this; }
     Vec2& operator -=(const Vec2& other) { x -= other.x; y -= other.y; return *this; }
     Vec2& operator *=(const Vec2& other) { x *= other.x; y *= other.y; return *this; }
-    Vec2& operator*=(float val) { x *= val; y *= val; return *this; }
+    Vec2& operator *=(float val) { x *= val; y *= val; return *this; }
     // ³ª´°¼À Ãß°¡
     Vec2& operator/=(float val)
     {
         *this = *this / val;
         return *this;
     }
+    bool operator==(const Vec2& other) { return x == other.x && y == other.y; };
+    bool operator!=(const Vec2& other) { return !(*this == other); };
     float LengthSquared() const { return x * x + y * y; }
     float Length() const { return std::sqrt(LengthSquared()); }
     Vec2 Normalized() const

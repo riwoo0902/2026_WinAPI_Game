@@ -10,8 +10,8 @@
 
 void TitleScene::Init()
 {
+	InitGameTitleImage();
 	InitStartButton();
-	m_titleTexture = GET_SINGLE(ResourceManager)->GetTexture(L"GameName");
 }
 
 void TitleScene::OnUpdate()
@@ -21,9 +21,18 @@ void TitleScene::OnUpdate()
 
 void TitleScene::OnRender(HDC hdc)
 {
-	Vector2 textPos = { WINDOW_CENTER.x, WINDOW_CENTER.y - 200};
+	
+}
 
-	Utils::DrawTexture(hdc, m_titleTexture, textPos, {500, 200});
+void TitleScene::InitGameTitleImage()
+{
+	UIObject* gameTitle = AddObject<UIObject>(Layer::Default);
+	gameTitle->SetSize({ 500, 200 });
+	gameTitle->SetPos({ WINDOW_CENTER.x, WINDOW_CENTER.y - 200 });
+
+	Renderer* titleRender = gameTitle->AddComponent<Renderer>();
+	Texture* m_titleTexture = GET_SINGLE(ResourceManager)->GetTexture(L"GameName");
+	titleRender->SetTexture(m_titleTexture);
 }
 
 void TitleScene::InitStartButton()
@@ -50,6 +59,5 @@ void TitleScene::TestUpdate()
 
 void TitleScene::GameStart()
 {
-	cout << "Game Start" << '\n';
 	GET_SINGLE(SceneManager)->LoadScene(L"Menu");
 }

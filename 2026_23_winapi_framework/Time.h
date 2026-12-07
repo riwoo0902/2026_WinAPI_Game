@@ -10,7 +10,7 @@ private:
 	static void UpdateTitle();
 public:
 	static float GetDT() { return m_dt; }
-	static float GetFPS() { return m_fps; }
+	static UINT GetFPS() { return m_fps; }
 
 	static float GetUnscaledDT() { return m_unscaledDT; }
 	static void  SetScale(float scale) { m_scale = std::max(scale, 0.f); }
@@ -25,7 +25,7 @@ public:
 		m_scale = 1.f;
 		m_hitStopRemain = 0.f;
 	}
-
+	static ULONGLONG GetTime() { return m_time; };
 private:
 	inline static float m_dt = 0.f;
 	inline static const float m_maxdT = 0.1f;
@@ -40,5 +40,5 @@ private:
 	inline static UINT m_frameCount = 0;
 	inline static float m_fpsTimer = 0.f;
 
-	
+	inline static ULONGLONG m_time = 0;
 };

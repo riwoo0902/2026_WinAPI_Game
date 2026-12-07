@@ -38,7 +38,7 @@ namespace Utils
 	{
 		::SetTextColor(hdc, color);
 		::SetBkMode(hdc, TRANSPARENT);
-		::TextOut(hdc, (int)pos.x, (int)pos.y, text.c_str(), text.length());
+		::TextOut(hdc, (int)pos.x, (int)pos.y, text.c_str(), static_cast<int>(text.length()));
 	}
 
 	inline void DrawTextBox(HDC hdc, Vec2 pos, Vec2 size,
@@ -48,7 +48,7 @@ namespace Utils
 		RECT rt = MakeRect(pos, size);
 		::SetTextColor(hdc, color);
 		::SetBkMode(hdc, TRANSPARENT);
-		::DrawText(hdc, text.c_str(), text.length(), &rt, format);
+		::DrawText(hdc, text.c_str(), static_cast<int>(text.length()), &rt, format);
 	}
 
 	void DrawTexture(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size);

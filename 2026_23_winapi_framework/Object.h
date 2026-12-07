@@ -83,5 +83,10 @@ private:
 	bool m_active;
 	Vec2 m_pos;
 	Vec2 m_size;
+public:
+	bool IsUIObject();
+private:
+	bool isUIObject = false;
+	bool isCheckUIObject = false;
 };
 

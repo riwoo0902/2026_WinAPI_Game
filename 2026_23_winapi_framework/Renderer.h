@@ -7,8 +7,9 @@ class Renderer : public Component
 public:
 	Renderer();
 public:
-	void SetTexture(Texture* texture);
 	void Render(HDC hdc) override;
+public:
+	void SetTexture(Texture* texture);
 private:
 	Texture* m_curTexture;
 };

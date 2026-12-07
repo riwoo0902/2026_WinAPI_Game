@@ -17,8 +17,8 @@ public:							                          \
 
 #define CopySealed(ClassName)                             \
 public:							                          \
-	ClassName(const ClassName&) = delete;                 \
-	ClassName& operator=(const ClassName&) = delete
+	ClassName(const ClassName&) = default;                 \
+	ClassName& operator=(const ClassName&) = default
 
 #define GET_SINGLE(className) className::GetInst()
 #define fDT Time::GetDT()
@@ -42,5 +42,5 @@ constexpr float FIXED_DT = 1.f / 60.f;
 
 constexpr int SUB_WIDTH = 300;
 constexpr int SUB_GAP = 100;
-constexpr int MAIN_OFFSET = SUB_WIDTH + SUB_GAP;;
+constexpr int MAIN_OFFSET = SUB_WIDTH + SUB_GAP;
 
