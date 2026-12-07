@@ -45,9 +45,14 @@ public:
 		return raw;
 	}
 private:
+	void UseTransform(HDC hdc, XFORM& transform, bool value);
+public:
+	Vector2 cameraPos;
+
+private:
 	//vector<Object*> m_objects[(UINT)Layer::END];
 	vector<std::unique_ptr<Object>> m_objects[(UINT)Layer::END];
-	vector<std::unique_ptr<Object>> m_uiObjects[(UINT)Layer::END];
+	//vector<std::unique_ptr<Object>> m_uiObjects[(UINT)Layer::END];
 	vector<PendingObject> m_pendingObjs;
 };
 

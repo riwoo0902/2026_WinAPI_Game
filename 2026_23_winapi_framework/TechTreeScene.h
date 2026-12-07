@@ -42,7 +42,6 @@ private:
 	HPEN m_activeLinkPen = nullptr;
 	HPEN m_lockLinkPen = nullptr;
 
-	Vector2 cameraPos;
-	float DrawSpeed = 300;
+	const float DrawSpeed = 300;
 	const Vector2 CameraWorldSize = { 2000, 1500 };
 };

@@ -11,6 +11,7 @@ public:
     void OnRender(HDC hdc) override;
 
 private:
+    void InitGameTitleImage();
     void InitStartButton();
 private:
     void TestUpdate();

@@ -10,7 +10,7 @@ private:
 	static void UpdateTitle();
 public:
 	static float GetDT() { return m_dt; }
-	static float GetFPS() { return m_fps; }
+	static UINT GetFPS() { return m_fps; }
 
 	static float GetUnscaledDT() { return m_unscaledDT; }
 	static void  SetScale(float scale) { m_scale = std::max(scale, 0.f); }

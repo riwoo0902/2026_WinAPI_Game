@@ -130,9 +130,6 @@
     <ClInclude Include="Player.h">
       <Filter>Engine\03. Object</Filter>
     </ClInclude>
-    <ClInclude Include="TitleScene.h">
-      <Filter>Engine\04. Scene</Filter>
-    </ClInclude>
     <ClInclude Include="YKJScene.h">
       <Filter>Engine\04. Scene</Filter>
     </ClInclude>
@@ -259,6 +256,10 @@
     <ClInclude Include="TechTreeNode.h">
       <Filter>Game\TechTree</Filter>
     </ClInclude>
+    <ClInclude Include="BoolManager.h" />
+    <ClInclude Include="TitleScene.h">
+      <Filter>Game\Title</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -306,9 +307,6 @@
     </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>Engine\03. Object</Filter>
-    </ClCompile>
-    <ClCompile Include="TitleScene.cpp">
-      <Filter>Engine\04. Scene</Filter>
     </ClCompile>
     <ClCompile Include="YKJScene.cpp">
       <Filter>Engine\04. Scene</Filter>
@@ -426,6 +424,10 @@
     </ClCompile>
     <ClCompile Include="TechTreeNode.cpp">
       <Filter>Game\TechTree</Filter>
+    </ClCompile>
+    <ClCompile Include="BoolManager.cpp" />
+    <ClCompile Include="TitleScene.cpp">
+      <Filter>Game\Title</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

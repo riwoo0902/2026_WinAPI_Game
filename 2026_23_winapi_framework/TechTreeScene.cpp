@@ -20,24 +20,10 @@ void TechTreeScene::OnUpdate()
 }
 
 void TechTreeScene::OnRender(HDC hdc)
-{
-	XFORM transform = {};
-
-	transform.eM11 = 1.f;
-	transform.eM22 = 1.f;
-
-	transform.eDx = cameraPos.x;
-	transform.eDy = cameraPos.y;
-
-	int savedDC = ::SaveDC(hdc);// 현재 DC 상태 저장
-
-	::SetGraphicsMode(hdc, GM_ADVANCED); // Transform에 영향을 받도록 모드 변경(안하면 적용 안됨)
-	::SetWorldTransform(hdc, &transform); // 모든 그리기에 XFORM(행렬 연산)을 추가 해서 그려지는 위치나 방향을 변경
-	DrawBackground(hdc);
+{ 
+	/*DrawBackground(hdc);
 	DrawLinks(hdc);
-	DrawNodes(hdc);
-
-	::RestoreDC(hdc, savedDC); // 저장된 DC장태로 변경
+	DrawNodes(hdc);*/
 }
 
 void TechTreeScene::OnRelease()
@@ -59,7 +45,7 @@ void TechTreeScene::InitBackGround()
 {
 	Object* backGround = AddObject<Object>(Layer::BackGround);
 	backGround->SetPos(WINDOW_CENTER);
-	backGround->SetSize({ 100, 100 });
+	backGround->SetSize({ WINDOW_WIDTH, WINDOW_HEIGHT });
 
 	Renderer* renderer = backGround->AddComponent<Renderer>();
 	Texture* backGroundTexture = GET_SINGLE(ResourceManager)
@@ -69,7 +55,8 @@ void TechTreeScene::InitBackGround()
 
 void TechTreeScene::InitExitBtn()
 {
-	UIObject* techTreBtn = AddObject<UIObject>(Layer::Default);
+	UIObject* techTreBtn = AddObject<UIObject>(Layer::UI);
+	//techTreBtn->isUIObject = true;
 	techTreBtn->SetPos({ WINDOW_WIDTH - 75,  75 });
 	techTreBtn->SetSize({ 100, 100 });
 
@@ -127,7 +114,7 @@ void TechTreeScene::TechTreeDragUpdate()
 {
 	if (Input::GetKey(Key::LBUTTON))
 	{
-		cameraPos += Input::GetMouseDelta() * fDT * DrawSpeed;
+		cameraPos -= Input::GetMouseDelta() * fDT * DrawSpeed;
 
 		cameraPos = Math::BoxClamp({ 0, 0 }, CameraWorldSize, cameraPos);
 	}

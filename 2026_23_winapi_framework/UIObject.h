@@ -4,6 +4,8 @@
 
 class UIObject : public Object, public IUIObject
 {
-
+public:
+	UIObject();
+	~UIObject() override;
 };
 
