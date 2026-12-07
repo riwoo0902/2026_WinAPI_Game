@@ -54,6 +54,7 @@ using std::wstring;
 #include "EventBus.h"
 #include "Math.h"
 #include "Test.h"
+#include "BoolSystem.h"
 
 // 정적 라이브러리
 #pragma comment(lib, "winmm.lib")

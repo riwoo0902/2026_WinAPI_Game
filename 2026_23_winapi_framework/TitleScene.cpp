@@ -10,6 +10,7 @@
 
 void TitleScene::Init()
 {
+	InitGameTitleImage();
 	InitStartButton();
 }
 
@@ -20,34 +21,32 @@ void TitleScene::OnUpdate()
 
 void TitleScene::OnRender(HDC hdc)
 {
-	Vector2 textPos = ;
-
-	Utils::DrawTexture(hdc, m_titleTexture, textPos, );
+	
 }
 
 void TitleScene::InitGameTitleImage()
 {
-	UIObject* startBtn = AddObject<UIObject>(Layer::Default);
-	startBtn->SetPos({ WINDOW_CENTER.x, WINDOW_CENTER.y - 200 });
-	startBtn->SetSize({ 500, 200 });
+	UIObject* gameTitle = AddObject<UIObject>(Layer::Default);
+	gameTitle->SetSize({ 500, 200 });
+	gameTitle->SetPos({ WINDOW_CENTER.x, WINDOW_CENTER.y - 200 });
 
-	Renderer* render = startBtn->AddComponent<Renderer>();
-	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"GameName");
-	render->SetTexture(testBtnTexture);
+	Renderer* titleRender = gameTitle->AddComponent<Renderer>();
+	Texture* m_titleTexture = GET_SINGLE(ResourceManager)->GetTexture(L"GameName");
+	titleRender->SetTexture(m_titleTexture);
 }
 
 void TitleScene::InitStartButton()
 {
 	UIObject* startBtn = AddObject<UIObject>(Layer::Default);
-	startBtn->SetPos({ WINDOW_CENTER.x, WINDOW_CENTER.y + 200 });
 	startBtn->SetSize({ 200,100 });
+	startBtn->SetPos({ WINDOW_CENTER.x, WINDOW_CENTER.y + 200 });
 
 	Button* btn = startBtn->AddComponent<Button>();
 	btn->OnEvent.Subscribe([this]() { GameStart(); });
 
 	Renderer* btnRender = startBtn->AddComponent<Renderer>();
-	Texture* m_titleTexture = GET_SINGLE(ResourceManager)->GetTexture(L"StartBtn");
-	btnRender->SetTexture(m_titleTexture);
+	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"StartBtn");
+	btnRender->SetTexture(testBtnTexture);
 }
 
 void TitleScene::TestUpdate()

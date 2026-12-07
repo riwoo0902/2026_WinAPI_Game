@@ -18,7 +18,6 @@ private:
 private:
     void GameStart();
 private:
-    Texture* m_titleTexture;
     Vector2 WINDOW_CENTER = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
 };
 

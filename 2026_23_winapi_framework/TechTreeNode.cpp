@@ -8,3 +8,13 @@ TechTreeNode::TechTreeNode()
 
 
 }
+
+void TechTreeNode::Update()
+{
+
+}
+
+void TechTreeNode::Render(HDC hdc)
+{
+
+}

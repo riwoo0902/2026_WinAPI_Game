@@ -13,11 +13,16 @@ void Renderer::SetTexture(Texture* texture)
 	m_curTexture = texture;
 }
 
+void Renderer::SetAlpha(float alpha)
+{
+	m_alpha = alpha;
+}
+
 void Renderer::Render(HDC hdc)
 {
 	if (m_curTexture == nullptr) return;
 	Object* obj = GetOwner();
 	Vector2 pos = obj->GetPos();
 	Vector2 size = obj->GetSize();
-	Utils::DrawTexture(hdc, m_curTexture, pos, size);
+	Utils::DrawTextureAlpha(hdc, m_curTexture, pos, size);
 }
