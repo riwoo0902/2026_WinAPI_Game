@@ -9,12 +9,13 @@
 void NodeInits::InitTechTreeNodes(TechTreeScene* scene)
 {
 	TechTreeNode* node = CreateNode(scene);
-
+	node->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
 }
 
 TechTreeNode* NodeInits::CreateNode(TechTreeScene* scene)
 {
 	TechTreeNode* node = scene->AddObject<TechTreeNode>(Layer::Default);
+	node->SetSize({ 100, 100 });
 	Button* btn = node->AddComponent<Button>();
 	btn->OnEvent.Subscribe([node]() { node->ClickBtn();});
 	Renderer* renderer = node->AddComponent<Renderer>();

@@ -80,6 +80,9 @@
     <Filter Include="Engine\System">
       <UniqueIdentifier>{ee2ea962-5f74-41a5-942c-aaa53d7f14b1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Tree">
+      <UniqueIdentifier>{82f2f398-1d86-464f-ab7c-56c4cfc22f5c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_C++_WinAPI_Game.h">
@@ -262,11 +265,11 @@
     <ClInclude Include="TitleScene.h">
       <Filter>Game\Title</Filter>
     </ClInclude>
-    <ClInclude Include="NodeInits.h">
-      <Filter>Game</Filter>
-    </ClInclude>
     <ClInclude Include="BoolSystem.h">
       <Filter>Engine\System</Filter>
+    </ClInclude>
+    <ClInclude Include="NodeInits.h">
+      <Filter>Game\Tree</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -436,11 +439,11 @@
     <ClCompile Include="TitleScene.cpp">
       <Filter>Game\Title</Filter>
     </ClCompile>
-    <ClCompile Include="NodeInits.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
     <ClCompile Include="BoolSystem.cpp">
       <Filter>Engine\System</Filter>
+    </ClCompile>
+    <ClCompile Include="NodeInits.cpp">
+      <Filter>Game\Tree</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

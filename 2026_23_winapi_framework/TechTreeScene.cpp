@@ -12,6 +12,7 @@ void TechTreeScene::Init()
 {
 	InitBackGround();
 	InitExitBtn();
+	InitNodes();
 }
 
 void TechTreeScene::OnUpdate()

@@ -1,5 +1,7 @@
 #include "pch.h"
 #include "ResourceManager.h"
+#include "LrwResource.h"
+#include "YKJResource.h"
 
 bool ResourceManager::Init()
 {
@@ -66,7 +68,8 @@ void ResourceManager::RegisterTextures()
 
 	LoadTexture(L"ExitBtn", L"Texture\\ExitBtn.bmp");
 
-	LoadTexture(L"TechTreeBackGround", L"Texture\\TechTree\\TechTreeBackGround.bmp");
+	GET_SINGLE(LrwResource)->LoadResource();
+	GET_SINGLE(YKJResource)->LoadResource();
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)
