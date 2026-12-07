@@ -9,6 +9,7 @@ enum class Layer
 	PlayerBullet,
 	EnemyBullet,
 	Effect,
+	UI,
 	END
 };
 

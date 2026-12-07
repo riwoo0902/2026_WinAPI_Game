@@ -63,6 +63,8 @@ void ResourceManager::RegisterTextures()
 
 	LoadTexture(L"RangeCircle", L"Texture\\range_circle.bmp");
 	LoadTexture(L"Slime", L"Texture\\slime.bmp");
+
+	LoadTexture(L"TechTreeBackGround", L"Texture\\TechTree\\TechTreeBackGround.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)

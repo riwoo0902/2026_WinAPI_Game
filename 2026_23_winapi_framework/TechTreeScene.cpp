@@ -8,9 +8,10 @@
 
 void TechTreeScene::Init()
 {
+	InitBackGround();
+	InitExitBtn();
 	InitNodes();
 	InitGDI();
-	InitExitBtn();
 }
 
 void TechTreeScene::OnUpdate()
@@ -54,11 +55,23 @@ void TechTreeScene::OnRelease()
 
 #pragma region Init
 
+void TechTreeScene::InitBackGround()
+{
+	Object* backGround = AddObject<Object>(Layer::BackGround);
+	backGround->SetPos(WINDOW_CENTER);
+	backGround->SetSize({ 100, 100 });
+
+	Renderer* renderer = backGround->AddComponent<Renderer>();
+	Texture* backGroundTexture = GET_SINGLE(ResourceManager)
+		->GetTexture(L"TechTreeBackGround");
+	renderer->SetTexture(backGroundTexture);
+}
+
 void TechTreeScene::InitExitBtn()
 {
 	UIObject* techTreBtn = AddObject<UIObject>(Layer::Default);
-	techTreBtn->SetSize({ 100, 100 });
 	techTreBtn->SetPos({ WINDOW_WIDTH - 75,  75 });
+	techTreBtn->SetSize({ 100, 100 });
 
 	Button* btn = techTreBtn->AddComponent<Button>();
 	btn->OnEvent.Subscribe([this]() { TechTreeExit(); });

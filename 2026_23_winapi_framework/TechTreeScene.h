@@ -16,6 +16,7 @@ public:
 	void OnRender(HDC hdc) override;
 	void OnRelease() override;
 private:
+	void InitBackGround();
 	void InitExitBtn();
 	void InitNodes();
 	void InitGDI();
