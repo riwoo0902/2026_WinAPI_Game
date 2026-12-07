@@ -4,9 +4,7 @@
 
 TechTreeNode::TechTreeNode()
 {
-	Button* btn = AddComponent<Button>();
-
-
+	
 }
 
 void TechTreeNode::Update()
@@ -17,4 +15,25 @@ void TechTreeNode::Update()
 void TechTreeNode::Render(HDC hdc)
 {
 
+}
+
+bool TechTreeNode::CanUpgrade()
+{
+	return false;
+}
+
+void TechTreeNode::Upgrade()
+{
+	m_isUpgrade = true;
+}
+
+bool TechTreeNode::IsUpgrade()
+{
+	return m_isUpgrade;
+}
+
+void TechTreeNode::ClickBtn()
+{
+	if (CanUpgrade())
+		Upgrade();
 }

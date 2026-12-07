@@ -24,5 +24,5 @@ void Renderer::Render(HDC hdc)
 	Object* obj = GetOwner();
 	Vector2 pos = obj->GetPos();
 	Vector2 size = obj->GetSize();
-	Utils::DrawTextureAlpha(hdc, m_curTexture, pos, size);
+	Utils::DrawTextureAlpha(hdc, m_curTexture, pos, size, m_alpha);
 }

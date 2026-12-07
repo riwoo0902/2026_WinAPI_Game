@@ -77,6 +77,9 @@
     <Filter Include="Game\WeaponTree">
       <UniqueIdentifier>{22604a19-be6b-4a68-bf84-1e3e2f2f16bb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\System">
+      <UniqueIdentifier>{ee2ea962-5f74-41a5-942c-aaa53d7f14b1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_C++_WinAPI_Game.h">
@@ -256,9 +259,14 @@
     <ClInclude Include="TechTreeNode.h">
       <Filter>Game\TechTree</Filter>
     </ClInclude>
-    <ClInclude Include="BoolManager.h" />
     <ClInclude Include="TitleScene.h">
       <Filter>Game\Title</Filter>
+    </ClInclude>
+    <ClInclude Include="NodeInits.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="BoolSystem.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -425,9 +433,14 @@
     <ClCompile Include="TechTreeNode.cpp">
       <Filter>Game\TechTree</Filter>
     </ClCompile>
-    <ClCompile Include="BoolManager.cpp" />
     <ClCompile Include="TitleScene.cpp">
       <Filter>Game\Title</Filter>
+    </ClCompile>
+    <ClCompile Include="NodeInits.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="BoolSystem.cpp">
+      <Filter>Engine\System</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

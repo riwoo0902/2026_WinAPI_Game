@@ -8,7 +8,13 @@ public:
 public:
 	void Update() override;
 	void Render(HDC hdc) override;
+public:
+	void Upgrade();
+	bool CanUpgrade();
+	bool IsUpgrade();
+public:
+	void ClickBtn();
 private:
-	TechTreeState m_state;
+	bool m_isUpgrade;
 };
 

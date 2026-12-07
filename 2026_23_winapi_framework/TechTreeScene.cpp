@@ -6,6 +6,7 @@
 #include "ResourceManager.h"
 #include "SceneManager.h"
 #include "Background.h"
+#include "NodeInits.h"
 
 void TechTreeScene::Init()
 {
@@ -60,8 +61,7 @@ void TechTreeScene::InitExitBtn()
 
 void TechTreeScene::InitNodes()
 {
-
-
+	NodeInits::InitTechTreeNodes(this);
 }
 
 #pragma endregion
