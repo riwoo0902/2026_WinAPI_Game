@@ -113,8 +113,8 @@ LRESULT CALLBACK Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM 
 {
     switch (message)
     {
-    case WM_MOUSEHWHEEL:
-        m_wheelDelta += GET_WHEEL_DELTA_WPARAM(lParam);
+    case WM_MOUSEWHEEL: // 기존 프레임 워크는 메시지가 틀렸다
+        m_wheelDelta += GET_WHEEL_DELTA_WPARAM(wParam);
         break;
     case WM_DESTROY:
         ::PostQuitMessage(0);
