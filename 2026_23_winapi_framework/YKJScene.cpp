@@ -5,7 +5,6 @@
 #include "Background.h"
 #include "AttackRange.h"
 #include "Slime.h"
-#include "StatManager.h"
 
 constexpr float ROUND_TIME = 30.f;
 
@@ -21,6 +20,7 @@ void YKJScene::Init()
 	m_spawnCount = 0;
 	m_remainTime = ROUND_TIME;
 	m_isGameEnd = false;
+	m_endTimer = 0.f;
 }
 
 void YKJScene::OnUpdate()
@@ -43,16 +43,18 @@ void YKJScene::OnUpdate()
 
 	if (GET_KEYDOWN(Key::NUM6))
 		SpawnEnemie();
-	if (GET_KEYDOWN(Key::NUM7))
-		GET_SINGLE(StatManager)->Add(StatType::Damage, 1.f);
-	if (GET_KEYDOWN(Key::NUM8))
-		GET_SINGLE(StatManager)->Add(StatType::Range, 8.f);
 
 	if (GET_KEYDOWN(Key::ESC))
 		GET_SINGLE(SceneManager)->LoadScene(L"Title");
 
 	if (m_isGameEnd)
+	{
+		constexpr float END_TIME = 2.f;
+		m_endTimer += fDT;
+		if (m_endTimer >= END_TIME)
+			GET_SINGLE(SceneManager)->LoadScene(L"TechTreeScene");
 		return;
+	}
 
 	m_remainTime -= fDT;
 	if (m_remainTime <= 0.f)

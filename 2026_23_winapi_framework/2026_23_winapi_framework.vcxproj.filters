@@ -77,6 +77,9 @@
     <Filter Include="Game\WeaponTree">
       <UniqueIdentifier>{22604a19-be6b-4a68-bf84-1e3e2f2f16bb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="YANG">
+      <UniqueIdentifier>{38e124c0-2559-4f5d-b9e6-173c7dbc399c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_C++_WinAPI_Game.h">
@@ -134,7 +137,7 @@
       <Filter>Engine\04. Scene</Filter>
     </ClInclude>
     <ClInclude Include="YKJScene.h">
-      <Filter>Engine\04. Scene</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="Enemy.h">
       <Filter>Engine\03. Object</Filter>
@@ -143,10 +146,19 @@
       <Filter>Engine\03. Object</Filter>
     </ClInclude>
     <ClInclude Include="Background.h">
-      <Filter>Engine\03. Object</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="AttackRange.h">
-      <Filter>Engine\03. Object</Filter>
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="Weapon.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="Sword.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="SpinEffect.h">
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="Bullet.h">
       <Filter>Engine\03. Object</Filter>
@@ -173,28 +185,28 @@
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
     <ClInclude Include="CurrencyManager.h">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="DamageSystem.h">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="CircleDamageSystem.h">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="BoxDamageSystem.h">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="EnemyManager.h">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="TestEnemy.h">
-      <Filter>Engine\03. Object</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="Slime.h">
-      <Filter>Engine\03. Object</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="StatManager.h">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="Utils.h">
       <Filter>Engine\08. Module</Filter>
@@ -206,7 +218,7 @@
       <Filter>Engine\06. Component\Animation</Filter>
     </ClInclude>
     <ClInclude Include="Health.h">
-      <Filter>Engine\06. Component</Filter>
+      <Filter>YANG</Filter>
     </ClInclude>
     <ClInclude Include="Animation.h">
       <Filter>Engine\06. Component\Animation</Filter>
@@ -311,7 +323,7 @@
       <Filter>Engine\04. Scene</Filter>
     </ClCompile>
     <ClCompile Include="YKJScene.cpp">
-      <Filter>Engine\04. Scene</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="Enemy.cpp">
       <Filter>Engine\03. Object</Filter>
@@ -320,10 +332,16 @@
       <Filter>Engine\03. Object</Filter>
     </ClCompile>
     <ClCompile Include="Background.cpp">
-      <Filter>Engine\03. Object</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="AttackRange.cpp">
-      <Filter>Engine\03. Object</Filter>
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="Sword.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="SpinEffect.cpp">
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="Bullet.cpp">
       <Filter>Engine\03. Object</Filter>
@@ -350,28 +368,28 @@
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="CurrencyManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="DamageSystem.cpp">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="CircleDamageSystem.cpp">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="BoxDamageSystem.cpp">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="EnemyManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="TestEnemy.cpp">
-      <Filter>Engine\03. Object</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="Slime.cpp">
-      <Filter>Engine\03. Object</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="StatManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="Utils.cpp">
       <Filter>Engine\08. Module</Filter>
@@ -383,7 +401,7 @@
       <Filter>Engine\06. Component\Animation</Filter>
     </ClCompile>
     <ClCompile Include="Health.cpp">
-      <Filter>Engine\06. Component</Filter>
+      <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="Animation.cpp">
       <Filter>Engine\06. Component\Animation</Filter>

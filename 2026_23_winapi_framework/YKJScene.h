@@ -14,5 +14,6 @@ private:
     int m_spawnCount = 0;
     float m_remainTime = 0.f;
     bool m_isGameEnd = false;
+    float m_endTimer = 0.f;
     Object* m_range = nullptr;
 };

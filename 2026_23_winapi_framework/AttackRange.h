@@ -1,6 +1,6 @@
 #pragma once
 #include "Object.h"
-#include "CircleDamageSystem.h"
+#include "Weapon.h"
 
 class Animator;
 class AttackRange :
@@ -10,10 +10,9 @@ public:
     AttackRange();
     void Update() override;
 private:
-    void Attack();
-private:
     Animator* m_animator;
-    CircleDamageSystem m_damageSystem;
+    std::unique_ptr<Weapon> m_weapon;
     Vec2 m_baseSize;
     float m_pulseTimer = 0.f;
+    float m_coolTimer = 0.f;
 };

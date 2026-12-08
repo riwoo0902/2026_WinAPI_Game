@@ -179,6 +179,9 @@
     <ClInclude Include="Formation.h" />
     <ClInclude Include="Background.h" />
     <ClInclude Include="AttackRange.h" />
+    <ClInclude Include="Weapon.h" />
+    <ClInclude Include="Sword.h" />
+    <ClInclude Include="SpinEffect.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="GDISelector.h" />
@@ -234,6 +237,8 @@
     <ClCompile Include="Formation.cpp" />
     <ClCompile Include="Background.cpp" />
     <ClCompile Include="AttackRange.cpp" />
+    <ClCompile Include="Sword.cpp" />
+    <ClCompile Include="SpinEffect.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="GDISelector.cpp" />
     <ClCompile Include="Input.cpp" />
