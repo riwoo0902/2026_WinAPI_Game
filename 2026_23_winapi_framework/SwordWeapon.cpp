@@ -9,6 +9,7 @@ void SwordWeapon::Init()
     attackSpeed = 1000;
     radius = 32;
     Damage = 1;
+    AdditionalAttack = 3;
 }
 
 bool SwordWeapon::CanAttack()
@@ -20,8 +21,24 @@ void SwordWeapon::Attack(Vector2 pos)
 {
     m_lastAttackTime = Time::GetTime();
 
-    // 도는 중에 명단이 바뀔 수 있어서 복사본으로
     vector<Object*> enemies = GET_SINGLE(EnemyManager)->GetEnemies();
+    SwordAttack(enemies, pos);
+    
+    if (AdditionalAttack <= 0) return;
+
+    int enemieCount = enemies.size();
+
+    if (enemieCount <= 0) return;
+
+    for (int i = 0; i < AdditionalAttack; ++i)
+    {
+        int j = rand() % enemieCount;
+        SwordAttack(enemies, enemies[j]->GetPos());
+    }
+}
+
+void SwordWeapon::SwordAttack(vector<Object*>& enemies, Vector2 pos)
+{
     for (Object* enemy : enemies)
     {
         if (enemy->IsDead() || !enemy->IsActive())

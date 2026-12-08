@@ -27,7 +27,7 @@ Weapon* WeaponManager::GetCurWeapon()
 
 Weapon* WeaponManager::GetWeapon(WeaponType type)
 {
-	return weapons[curWeapon].get();
+	return weapons[type].get();
 }
 
 void WeaponManager::SetWeapon(WeaponType type)
