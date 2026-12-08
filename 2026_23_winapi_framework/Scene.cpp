@@ -3,6 +3,12 @@
 #include "Object.h"
 #include "IUIObject.h"
 
+Scene::Scene()
+	: cameraZoom({ 1, 1 })
+{
+
+}
+
 Scene::~Scene()
 {
 
@@ -85,8 +91,8 @@ void Scene::Render(HDC hdc)
 {
 	XFORM transform = {}; // 모든 그리기에 XFORM(행렬 연산)을 추가 해서 그려지는 위치나 방향을 변경
 
-	transform.eM11 = 1.f; // 확대 배율x (scale)
-	transform.eM22 = 1.f; // 확대 배율y (scale)
+	transform.eM11 = cameraZoom.x; // 확대 배율x (scale)
+	transform.eM22 = cameraZoom.y; // 확대 배율y (scale)
 
 	transform.eDx = -cameraPos.x; // offset.x (pos)
 	transform.eDy = -cameraPos.y; // offset.y (pos)

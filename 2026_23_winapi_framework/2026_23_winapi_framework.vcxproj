@@ -147,6 +147,7 @@
     <ClInclude Include="Animation.h" />
     <ClInclude Include="Animator.h" />
     <ClInclude Include="BoolSystem.h" />
+    <ClInclude Include="DefaultWeapon.h" />
     <ClInclude Include="Health.h" />
     <ClInclude Include="BoxCollider.h" />
     <ClInclude Include="Bullet.h" />
@@ -167,6 +168,7 @@
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="Rigidbody.h" />
     <ClInclude Include="SoundManager.h" />
+    <ClInclude Include="SwordWeapon.h" />
     <ClInclude Include="TechTreeNode.h" />
     <ClInclude Include="TechTreeScene.h" />
     <ClInclude Include="TestEnemy.h" />
@@ -203,6 +205,8 @@
     <ClInclude Include="Time.h" />
     <ClInclude Include="TitleScene.h" />
     <ClInclude Include="UIObject.h" />
+    <ClInclude Include="Weapon.h" />
+    <ClInclude Include="WeaponManager.h" />
     <ClInclude Include="YKJResource.h" />
     <ClInclude Include="YKJScene.h" />
     <ClInclude Include="Utils.h" />
@@ -214,6 +218,7 @@
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="Animator.cpp" />
     <ClCompile Include="BoolSystem.cpp" />
+    <ClCompile Include="DefaultWeapon.cpp" />
     <ClCompile Include="Health.cpp" />
     <ClCompile Include="BoxCollider.cpp" />
     <ClCompile Include="Bullet.cpp" />
@@ -234,6 +239,7 @@
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="Rigidbody.cpp" />
     <ClCompile Include="SoundManager.cpp" />
+    <ClCompile Include="SwordWeapon.cpp" />
     <ClCompile Include="TechTreeNode.cpp" />
     <ClCompile Include="TechTreeScene.cpp" />
     <ClCompile Include="TestEnemy.cpp" />
@@ -266,6 +272,7 @@
     <ClCompile Include="Time.cpp" />
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="UIObject.cpp" />
+    <ClCompile Include="WeaponManager.cpp" />
     <ClCompile Include="YKJResource.cpp" />
     <ClCompile Include="YKJScene.cpp" />
     <ClCompile Include="Utils.cpp" />

@@ -32,3 +32,8 @@ enum class FontType
 {
 	TITLE, INGAME, END
 };
+
+enum class WeaponType
+{
+	Default, Sword, Lightning, Gas, Turret
+};

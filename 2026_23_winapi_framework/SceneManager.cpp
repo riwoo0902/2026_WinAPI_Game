@@ -63,7 +63,6 @@ void SceneManager::Update()
 	//}
 	//if (m_curScene != nullptr)
 	//	m_curScene->Update();
-
 }
 
 void SceneManager::Render(HDC hdc)

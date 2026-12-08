@@ -14,7 +14,7 @@ struct PendingObject
 class Scene
 {
 public:
-	Scene() = default;
+	Scene();
 	virtual ~Scene();
 	Scene(const Scene&) = default;
 	Scene& operator = (const Scene&) = default;
@@ -48,7 +48,7 @@ private:
 	void UseTransform(HDC hdc, XFORM& transform, bool value);
 public:
 	Vector2 cameraPos;
-
+	Vector2 cameraZoom;
 private:
 	//vector<Object*> m_objects[(UINT)Layer::END];
 	vector<std::unique_ptr<Object>> m_objects[(UINT)Layer::END];

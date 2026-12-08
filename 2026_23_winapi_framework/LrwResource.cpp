@@ -8,5 +8,5 @@ void LrwResource::LoadResource()
 
 	GET_SINGLE(ResourceManager)->LoadTexture(L"TreeNodeFrame", L"Texture\\Tree\\TreeNodeFrame.bmp");
 
-
+	GET_SINGLE(ResourceManager)->LoadTexture(L"SwordSpin", L"Texture\\SwordSpin.bmp");
 }

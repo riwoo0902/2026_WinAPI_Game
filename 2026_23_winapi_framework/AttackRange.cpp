@@ -2,6 +2,7 @@
 #include "AttackRange.h"
 #include "Animator.h"
 #include "StatManager.h"
+#include "WeaponManager.h"
 
 AttackRange::AttackRange()
 {
@@ -17,15 +18,17 @@ void AttackRange::Update()
 {
 	SetPos(GET_MOUSEPOS / (float)SCALE);
 
-	float range = GET_SINGLE(StatManager)->Get(StatType::Range);
-	m_baseSize = { range * 2.f, range * 2.f };
+	//float range = GET_SINGLE(StatManager)->Get(StatType::Range);
+	float weaponRadius = GET_SINGLE(WeaponManager)->GetCurWeapon()->radius;
+	m_baseSize = { weaponRadius * 2, weaponRadius * 2 };
 
 	constexpr float PULSE_TIME = 0.05f;
 	constexpr float PULSE_SCALE = 0.1f;
 	if (GET_KEYDOWN(Key::LBUTTON))
 	{
 		m_pulseTimer = PULSE_TIME;
-		Attack();
+		GET_SINGLE(WeaponManager)->
+			TryAttack(Input::GetMousePos());
 	}
 	if (m_pulseTimer > 0.f)
 		m_pulseTimer = std::max(0.f, m_pulseTimer - fDT);
@@ -36,8 +39,8 @@ void AttackRange::Update()
 
 void AttackRange::Attack()
 {
-	auto* stat = GET_SINGLE(StatManager);
+	/*auto* stat = GET_SINGLE(StatManager);
 	m_damageSystem.SetCenter(GetPos());
 	m_damageSystem.SetRadius(stat->Get(StatType::Range));
-	m_damageSystem.Attack((long long)stat->Get(StatType::Damage));
+	m_damageSystem.Attack((long long)stat->Get(StatType::Damage));*/
 }
