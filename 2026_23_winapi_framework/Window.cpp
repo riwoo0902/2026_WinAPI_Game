@@ -114,7 +114,7 @@ LRESULT CALLBACK Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM 
     switch (message)
     {
     case WM_MOUSEHWHEEL:
-        m_wheelDelta += GET_WHEEL_DELTA_WPARAM(wParam);
+        m_wheelDelta += GET_WHEEL_DELTA_WPARAM(lParam);
         break;
     case WM_DESTROY:
         ::PostQuitMessage(0);

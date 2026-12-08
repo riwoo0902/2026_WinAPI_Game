@@ -21,6 +21,7 @@ private:
 	void InitNodes();
 private:
 	void TechTreeDragUpdate();
+	void CameraZoomUpdate();
 private:
 	void TechTreeExitBtn();
 private:
