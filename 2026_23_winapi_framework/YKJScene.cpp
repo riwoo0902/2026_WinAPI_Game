@@ -7,6 +7,7 @@
 #include "Slime.h"
 #include "StatManager.h"
 #include "WeaponManager.h"
+#include "Animator.h"
 
 constexpr float ROUND_TIME = 30.f;
 
@@ -23,6 +24,8 @@ void YKJScene::Init()
 	m_remainTime = ROUND_TIME;
 	m_isGameEnd = false;
 
+	EventBus::Subscribe(L"Sword Weapon Attack", 
+		[this]() {SwordEffect(Input::GetMousePos());});
 }
 
 void YKJScene::OnUpdate()
@@ -97,4 +100,22 @@ void YKJScene::SpawnEnemie()
 {
 	Object* enemy = AddObject<Slime>(Layer::Enemy);
 	enemy->SetPos(Vector2(rand() % WINDOW_WIDTH, rand() % WINDOW_HEIGHT));
+}
+
+void YKJScene::SwordEffect(Vector2 pos)
+{
+	Object* effect = AddObject<Object>(Layer::Effect);
+	effect->SetPos(pos);
+
+	Animator* animator = effect->AddComponent<Animator>();
+	Animation* anim = animator->AddAnimation(L"SwordAttack", L"SwordSpin",
+		{ 0, 0 }, { 150, 150 }, { 150, 0 }, 10, 0.03f, false);
+	if (anim == nullptr)
+	{
+		effect->Destroy();
+		return;
+	}
+	anim->SetEndEvent([effect]() { effect->Destroy(); });
+	animator->Play(L"SwordAttack");
+	effect->SetSize(animator->GetFrameSize());
 }

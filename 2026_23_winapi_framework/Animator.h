@@ -29,5 +29,4 @@ private:
     bool m_flipX = false;
     std::unordered_map<wstring, std::unique_ptr<Animation>> m_anims;
     Animation* m_cur = nullptr;   // 지금 클립
-    
 };

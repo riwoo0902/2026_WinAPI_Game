@@ -9,6 +9,7 @@ public:
     void OnRender(HDC hdc) override;
 private:
     void SpawnEnemie();
+    void SwordEffect(Vector2 pos);
 private:
     float m_spawnTimer = 0.f;
     int m_spawnCount = 0;

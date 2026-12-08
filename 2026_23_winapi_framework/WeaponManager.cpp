@@ -12,7 +12,7 @@ void WeaponManager::Init()
 	weapons[WeaponType::Sword] = std::make_unique<SwordWeapon>();
 	GetWeapon(WeaponType::Sword)->Init();
 
-	curWeapon = WeaponType::Default;
+	curWeapon = WeaponType::Sword;
 }
 
 void WeaponManager::Release()
