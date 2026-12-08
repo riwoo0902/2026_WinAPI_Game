@@ -18,6 +18,7 @@ public:
 public:
 	void LoadScene(const wstring& sceneName);
 	Scene* GetCurScene() const { return m_curScene; }
+	Scene* GetScene(wstring sceneName) { return m_scenes[sceneName].get(); }
 private:
 	template<SceneType T>
 	void RegisterScene(const wstring& sceneName)

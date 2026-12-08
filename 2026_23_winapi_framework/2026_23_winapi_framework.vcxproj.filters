@@ -86,6 +86,9 @@
     <Filter Include="Game\Resource">
       <UniqueIdentifier>{64a5051f-5dc6-46f9-9acd-bc7fe0dd8e0e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Weapon">
+      <UniqueIdentifier>{3f429b40-3f6a-4c61-9528-d5b036d10f88}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_C++_WinAPI_Game.h">
@@ -286,6 +289,18 @@
     <ClInclude Include="LineObject.h">
       <Filter>Game\Tree</Filter>
     </ClInclude>
+    <ClInclude Include="WeaponManager.h">
+      <Filter>Engine\02. Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Weapon.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="SwordWeapon.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="DefaultWeapon.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -471,6 +486,15 @@
     </ClCompile>
     <ClCompile Include="LineObject.cpp">
       <Filter>Game\Tree</Filter>
+    </ClCompile>
+    <ClCompile Include="WeaponManager.cpp">
+      <Filter>Engine\02. Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="SwordWeapon.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="DefaultWeapon.cpp">
+      <Filter>Game\Weapon</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

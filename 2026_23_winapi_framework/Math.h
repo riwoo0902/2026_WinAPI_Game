@@ -15,6 +15,13 @@ public:
 		float circleDistance = radius * radius;
 		return distance <= circleDistance;
 	}
+	static bool InCircle(Vector2 center, float radius, Vector2 target, float targetradius)
+	{
+		float r = (center - target).LengthSquared();
+		float r2 = radius + targetradius;
+		return r <= (r2 * r2);
+	}
+
 	static Vector2 BoxClamp(Vector2 center, Vector2 size, Vector2 value)
 	{
 		Vector2 half = size / 2;

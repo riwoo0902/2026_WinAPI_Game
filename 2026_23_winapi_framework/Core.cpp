@@ -4,6 +4,7 @@
 #include "ResourceManager.h"
 #include "CollisionManager.h"
 #include "SoundManager.h"
+#include "WeaponManager.h"
 
 void Core::MainUpdate()
 {
@@ -42,12 +43,14 @@ bool Core::Init(HWND hWnd)
 	Time::Init();
 	GET_SINGLE(ResourceManager)->Init();
 	GET_SINGLE(SceneManager)->Init();
+	GET_SINGLE(WeaponManager)->Init();
 	CreateBackBuffer();
 	return true;
 }
 void Core::CleanUp()
 {
 	//m_gameScene.Release();
+	GET_SINGLE(WeaponManager)->Release();
 	GET_SINGLE(SceneManager)->Release();
 	GET_SINGLE(ResourceManager)->Release();
 	ReleaseBackBuffer();

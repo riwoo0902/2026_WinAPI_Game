@@ -18,7 +18,8 @@ public:
 private:
 	void InitBackGround();
 	void InitExitBtn();
-	void InitNodes();
+ 	void InitNodes();
+
 private:
 	void TechTreeDragUpdate();
 	void CameraZoomUpdate();

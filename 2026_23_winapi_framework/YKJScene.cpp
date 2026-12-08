@@ -6,6 +6,7 @@
 #include "AttackRange.h"
 #include "Slime.h"
 #include "StatManager.h"
+#include "WeaponManager.h"
 
 constexpr float ROUND_TIME = 30.f;
 
@@ -21,6 +22,7 @@ void YKJScene::Init()
 	m_spawnCount = 0;
 	m_remainTime = ROUND_TIME;
 	m_isGameEnd = false;
+
 }
 
 void YKJScene::OnUpdate()

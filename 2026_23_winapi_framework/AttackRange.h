@@ -13,7 +13,7 @@ private:
     void Attack();
 private:
     Animator* m_animator;
-    CircleDamageSystem m_damageSystem;
+    //CircleDamageSystem m_damageSystem;
     Vec2 m_baseSize;
     float m_pulseTimer = 0.f;
 };
