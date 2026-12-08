@@ -122,6 +122,3 @@ void Core::GameLoop()
 	//
 	MainRender();
 }
-
-
-
