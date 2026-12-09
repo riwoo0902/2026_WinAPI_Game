@@ -5,10 +5,19 @@ void WeaponTreeScene::Init()
 {
 
 
+
 }
 
 void WeaponTreeScene::OnUpdate()
 {
+
+
+
+}
+
+void WeaponTreeScene::OnRelease()
+{
+
 
 
 }
