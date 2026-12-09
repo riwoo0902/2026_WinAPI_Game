@@ -399,3 +399,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Build output executable
+Output/build_debug/2026_C++_WinAPI_Game.exe
