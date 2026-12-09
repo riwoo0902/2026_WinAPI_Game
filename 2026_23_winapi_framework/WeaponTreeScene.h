@@ -3,6 +3,7 @@
 
 class Texture;
 class Renderer;
+class UIObject;
 
 class WeaponTreeScene : public Scene
 {
@@ -15,6 +16,7 @@ private:
 	void InitExitBtn();
 	void InitWeaponImage();
 	void InitWeaponSelectBtn();
+	void InitWeaponDeSelectBtn();
 	void InitWeaponTreeOpenBtn();
 private:
 	void WeaponImageUpdate();
@@ -23,11 +25,14 @@ private:
 	WeaponType GetCurrentWeapon();
 	void WeaponTreeExit_Btn();
 	void SelectWeapon();
+	void WeaponTreeOpen();
+	void SetActiveSelectBtn(bool active);
 private:
 	int weaponIndex = 1;
 	map<WeaponType, Texture*> _weaponTextures;
 	Renderer* weaponImageRender;
-
+	UIObject* selectBtn;
+	UIObject* deselectBtn;
 private:
 	const Vector2 WINDOW_CENTER = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
 	const int weaponMoveBtnDistance = 400;

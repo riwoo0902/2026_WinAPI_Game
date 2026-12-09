@@ -13,12 +13,16 @@ void WeaponTreeScene::Init()
 	InitWeaponMoveBtns();
 	InitWeaponImage();
 	InitWeaponSelectBtn();
+	InitWeaponDeSelectBtn();
 	InitWeaponTreeOpenBtn();
+
+	
 }
 
 void WeaponTreeScene::OnUpdate()
 {
-	WeaponImageUpdate();;
+	MoveWeapon(0);
+	WeaponImageUpdate();
 
 
 }
@@ -27,7 +31,8 @@ void WeaponTreeScene::OnRelease()
 {
 	_weaponTextures.clear();
 	weaponImageRender = nullptr;
-
+	selectBtn = nullptr;
+	deselectBtn = nullptr;
 }
 
 #pragma region Init
@@ -101,21 +106,38 @@ void WeaponTreeScene::InitWeaponImage()
 
 void WeaponTreeScene::InitWeaponSelectBtn()
 {
-	UIObject* WeaponSelectBtnObject = AddObject<UIObject>(Layer::Default);
-	WeaponSelectBtnObject->SetSize({ 300, 150 });
-	WeaponSelectBtnObject->SetPos(WINDOW_CENTER + Vector2{ -300, 250 });
-	Button* WeaponSelectBtn = WeaponSelectBtnObject->AddComponent<Button>();
+	selectBtn = AddObject<UIObject>(Layer::Default);
+	selectBtn->SetSize({ 300, 150 });
+	selectBtn->SetPos(WINDOW_CENTER + Vector2{ -300, 250 });
+	Button* WeaponSelectBtn = selectBtn->AddComponent<Button>();
 	WeaponSelectBtn->OnEvent.Subscribe(
 		[this](ButtonEvt evt) { SelectWeapon(); });
-	Renderer* WeaponSelectRenderer = WeaponSelectBtnObject->AddComponent<Renderer>();
+	Renderer* WeaponSelectRenderer = selectBtn->AddComponent<Renderer>();
 	Texture* WeaponSelectBtnTex = GET_SINGLE(ResourceManager)->GetTexture(L"WeaponSelectBtn");
 	WeaponSelectRenderer->SetTexture(WeaponSelectBtnTex);
+}
 
+void WeaponTreeScene::InitWeaponDeSelectBtn()
+{
+	deselectBtn = AddObject<UIObject>(Layer::Default);
+	deselectBtn->SetSize({ 300, 150 });
+	deselectBtn->SetPos(WINDOW_CENTER + Vector2{ -300, 250 });
+	Renderer* WeaponDeselectRenderer = deselectBtn->AddComponent<Renderer>();
+	Texture* WeaponDeselectBtnTex = GET_SINGLE(ResourceManager)->GetTexture(L"WeaponDeselectBtn");
+	WeaponDeselectRenderer->SetTexture(WeaponDeselectBtnTex);
 }
 
 void WeaponTreeScene::InitWeaponTreeOpenBtn()
 {
-
+	UIObject* WeaponTreeBtnObject = AddObject<UIObject>(Layer::Default);
+	WeaponTreeBtnObject->SetSize({ 300, 150 });
+	WeaponTreeBtnObject->SetPos(WINDOW_CENTER + Vector2{ 300, 250 });
+	Button* WeaponTreeBtn = WeaponTreeBtnObject->AddComponent<Button>();
+	WeaponTreeBtn->OnEvent.Subscribe(
+		[this](ButtonEvt evt) { WeaponTreeOpen(); });
+	Renderer* WeaponTreeBtnRenderer = WeaponTreeBtnObject->AddComponent<Renderer>();
+	Texture* WeaponTreeBtnTex = GET_SINGLE(ResourceManager)->GetTexture(L"WeaponTreeOpenBtn");
+	WeaponTreeBtnRenderer->SetTexture(WeaponTreeBtnTex);
 }
 
 #pragma endregion
@@ -144,7 +166,10 @@ void WeaponTreeScene::MoveWeapon(int dir)
 	{
 		weaponIndex -= maxWeaponNumber;
 	}
-	cout << weaponIndex << endl;
+
+	WeaponType weaponType = GetCurrentWeapon();
+
+	SetActiveSelectBtn(weaponType != GET_SINGLE(WeaponManager)->GetCurWeaponType());
 }
 
 WeaponType WeaponTreeScene::GetCurrentWeapon()
@@ -160,6 +185,19 @@ void WeaponTreeScene::WeaponTreeExit_Btn()
 void WeaponTreeScene::SelectWeapon()
 {
 	GET_SINGLE(WeaponManager)->SetWeapon(GetCurrentWeapon());
+}
+
+void WeaponTreeScene::WeaponTreeOpen()
+{
+
+}
+
+void WeaponTreeScene::SetActiveSelectBtn(bool active)
+{
+	if (selectBtn != nullptr)
+		selectBtn->SetActive(active);
+	if (deselectBtn != nullptr)
+		deselectBtn->SetActive(!active);
 }
 
 
