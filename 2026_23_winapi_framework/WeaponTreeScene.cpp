@@ -103,7 +103,7 @@ void WeaponTreeScene::InitWeaponSelectBtn()
 {
 	UIObject* WeaponSelectBtnObject = AddObject<UIObject>(Layer::Default);
 	WeaponSelectBtnObject->SetSize({ 300, 150 });
-	WeaponSelectBtnObject->SetPos(WINDOW_CENTER + Vector2{ -300, 100 });
+	WeaponSelectBtnObject->SetPos(WINDOW_CENTER + Vector2{ -300, 250 });
 	Button* WeaponSelectBtn = WeaponSelectBtnObject->AddComponent<Button>();
 	WeaponSelectBtn->OnEvent.Subscribe(
 		[this](ButtonEvt evt) { SelectWeapon(); });
