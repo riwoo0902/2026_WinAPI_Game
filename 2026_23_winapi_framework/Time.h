@@ -1,6 +1,6 @@
 #pragma once
 
-LONGLONG _lastTime;
+
 class Time
 {
 public:

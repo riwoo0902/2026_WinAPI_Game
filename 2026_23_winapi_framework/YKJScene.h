@@ -7,6 +7,7 @@ public:
     void Init() override;
     void OnUpdate() override;
     void OnRender(HDC hdc) override;
+    void OnRelease() override;
 private:
     void SpawnEnemie();
     void SwordEffect(Vector2 pos);
@@ -17,4 +18,6 @@ private:
     bool m_isGameEnd = false;
     float m_endTimer = 0.f;
     Object* m_range = nullptr;
+private:
+    EventHandle m_swordEffectHandle;
 };

@@ -291,6 +291,9 @@
     <ClInclude Include="Events.h">
       <Filter>Engine\09.Event</Filter>
     </ClInclude>
+    <ClInclude Include="WeaponTreeScene.h">
+      <Filter>Game\WeaponTree</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -470,5 +473,8 @@
     </ClCompile>
     <ClCompile Include="Sword.cpp" />
     <ClCompile Include="SpinEffect.cpp" />
+    <ClCompile Include="WeaponTreeScene.cpp">
+      <Filter>Game\WeaponTree</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

@@ -205,6 +205,7 @@
     <ClInclude Include="TitleScene.h" />
     <ClInclude Include="UIObject.h" />
     <ClInclude Include="WeaponManager.h" />
+    <ClInclude Include="WeaponTreeScene.h" />
     <ClInclude Include="YKJResource.h" />
     <ClInclude Include="YKJScene.h" />
     <ClInclude Include="Utils.h" />
@@ -267,6 +268,7 @@
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="UIObject.cpp" />
     <ClCompile Include="WeaponManager.cpp" />
+    <ClCompile Include="WeaponTreeScene.cpp" />
     <ClCompile Include="YKJResource.cpp" />
     <ClCompile Include="YKJScene.cpp" />
     <ClCompile Include="Utils.cpp" />

@@ -24,7 +24,7 @@ void YKJScene::Init()
 	m_remainTime = ROUND_TIME;
 	m_isGameEnd = false;
 
-	EventBus<SwordAttackEffectEvt>::Subscribe(
+	m_swordEffectHandle = EventBus<SwordAttackEffectEvt>::Subscribe(
 		[this](SwordAttackEffectEvt evt) {SwordEffect(evt.pos);});
 }
 
@@ -94,6 +94,11 @@ void YKJScene::OnRender(HDC hdc)
 			RGB(0, 0, 0), 180);
 		Utils::DrawTextColor(hdc, { WINDOW_WIDTH / 2 - 30, WINDOW_HEIGHT / 2 - 8 }, L"GameEnd", color);
 	}
+}
+
+void YKJScene::OnRelease()
+{
+	EventBus<SwordAttackEffectEvt>::UnSubscribe(m_swordEffectHandle);
 }
 
 void YKJScene::SpawnEnemie()
