@@ -26,6 +26,9 @@ void LrwResource::LoadResource()
 	GET_SINGLE(ResourceManager)->LoadTexture(L"LeftBtn", L"Texture\\WeaponTree\\LeftBtn.bmp");
 	GET_SINGLE(ResourceManager)->LoadTexture(L"RightBtn", L"Texture\\WeaponTree\\RightBtn.bmp");
 
+	GET_SINGLE(ResourceManager)->LoadTexture(L"WeaponSelectBtn", L"Texture\\WeaponTree\\WeaponSelectBtn.bmp");
+	GET_SINGLE(ResourceManager)->LoadTexture(L"WeaponTreeOpenBtn", L"Texture\\WeaponTree\\WeaponTreeOpenBtn.bmp");
+
 #pragma endregion
 
 
