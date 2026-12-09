@@ -54,5 +54,5 @@ void SwordWeapon::SwordAttack(vector<Object*>& enemies, Vector2 pos)
         health->TakeDamage(Damage);
     }
 
-    EventBus::Raise(L"Sword Weapon Attack");
+    EventBus<SwordAttackEffectEvt>::Raise({ pos });
 }

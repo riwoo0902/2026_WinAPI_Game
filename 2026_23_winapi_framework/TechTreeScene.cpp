@@ -18,7 +18,6 @@ void TechTreeScene::Init()
 void TechTreeScene::OnUpdate()
 {
 	TechTreeDragUpdate();
-	CameraZoomUpdate();
 }
 
 void TechTreeScene::OnRender(HDC hdc)
@@ -54,7 +53,7 @@ void TechTreeScene::InitExitBtn()
 	techTreBtn->SetSize({ 100, 100 });
 
 	Button* btn = techTreBtn->AddComponent<Button>();
-	btn->OnEvent.Subscribe([this]() { TechTreeExitBtn(); });
+	btn->OnEvent.Subscribe([this](ButtonEvt evt) { TechTreeExitBtn(); });
 
 	Renderer* btnRender = techTreBtn->AddComponent<Renderer>();
 	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"ExitBtn");
@@ -78,13 +77,6 @@ void TechTreeScene::TechTreeDragUpdate()
 
 		cameraPos = Math::BoxClamp({ 0, 0 }, CameraWorldSize, cameraPos);
 	}
-}
-
-void TechTreeScene::CameraZoomUpdate()
-{
-	if (Input::GetWheel() == 0) return;
-
-	cameraZoom *= std::pow(2.f, fDT * Input::GetWheel());
 }
 
 #pragma endregion

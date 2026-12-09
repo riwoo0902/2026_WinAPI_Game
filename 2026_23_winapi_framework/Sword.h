@@ -5,7 +5,7 @@
 class Sword : public Weapon
 {
 public:
-    void Update() override;
+    void Update(); //override;
     void Attack(Vec2 pos) override;
 private:
     void Spin(Vec2 pos, bool effect);

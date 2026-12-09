@@ -21,6 +21,5 @@ private:
 	std::unordered_map<WeaponType, std::unique_ptr<Weapon>> weapons;
 	WeaponType curWeapon = WeaponType::Default;
 
-
 };
 

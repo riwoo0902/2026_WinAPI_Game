@@ -39,7 +39,7 @@ TechTreeNode* NodeInits::CreateNode(TechTreeScene* scene, Vector2 pos, wstring d
 	node->SetSize({ 100, 100 });
 	node->SetPos(pos);
 	Button* btn = node->AddComponent<Button>();
-	btn->OnEvent.Subscribe([node]() { node->ClickBtn();});
+	btn->OnEvent.Subscribe([node](ButtonEvt evt) { node->ClickBtn();});
 	Renderer* renderer = node->AddComponent<Renderer>();
 	Texture* texture = GET_SINGLE(ResourceManager)->GetTexture(L"TreeNodeFrame");
 	renderer->SetTexture(texture);

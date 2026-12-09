@@ -52,6 +52,7 @@ using std::wstring;
 #include "Enums.h"
 #include "GDISelector.h"
 #include "EventBus.h"
+#include "Events.h"
 #include "Math.h"
 #include "Test.h"
 #include "BoolSystem.h"

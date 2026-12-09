@@ -12,9 +12,11 @@ public:
 private:
 	void OnButtonClick();
 public:
-	Action OnEvent;
+	Action<ButtonEvt> OnEvent;
 	bool isHover = false;
 private:
 	bool isClick = false; 
 };
+
+
 

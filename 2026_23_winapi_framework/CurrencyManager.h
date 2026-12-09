@@ -21,7 +21,7 @@ public:
     void SetBonus(CurrencyType type, float bonus) { m_bonus[(int)type] = bonus; }
     float GetBonus(CurrencyType type) const { return m_bonus[(int)type]; }
 public:
-    static const wchar_t* GetEventName(CurrencyType type);
+    static void SendEvent(CurrencyType type);
 private:
     long long m_amounts[(int)CurrencyType::END] = {};
     long long m_totals[(int)CurrencyType::END] = {};   // ´©Àû
