@@ -27,13 +27,10 @@ void NodeInits::InitTechTreeNodes(TechTreeScene* scene)
 	TechTreeNode* node5 = CreateNode(scene,
 		center + Vector2{ 600, 0 }, L"Å×½ºÆ® 5");
 
-	LineObject* line1 = CreateLine(scene, node, node2);
-
-	LineObject* line2 = CreateLine(scene, node, node3);
-
-	LineObject* line3 = CreateLine(scene, node2, node4);
-
-	LineObject* line4 = CreateLine(scene, node4, node5);
+	CreateLine(scene, node, node2);
+	CreateLine(scene, node, node3);
+	CreateLine(scene, node2, node4);
+	CreateLine(scene, node4, node5);
 }
 
 TechTreeNode* NodeInits::CreateNode(TechTreeScene* scene, Vector2 pos, wstring data)
