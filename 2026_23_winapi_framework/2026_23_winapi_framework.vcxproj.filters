@@ -136,17 +136,8 @@
     <ClInclude Include="SceneManager.h">
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
-    <ClInclude Include="GameScene.h">
-      <Filter>Engine\04. Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="Player.h">
-      <Filter>Engine\03. Object</Filter>
-    </ClInclude>
     <ClInclude Include="YKJScene.h">
       <Filter>Engine\04. Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="Enemy.h">
-      <Filter>Engine\03. Object</Filter>
     </ClInclude>
     <ClInclude Include="Formation.h">
       <Filter>Engine\03. Object</Filter>
@@ -155,9 +146,6 @@
       <Filter>Engine\03. Object</Filter>
     </ClInclude>
     <ClInclude Include="AttackRange.h">
-      <Filter>Engine\03. Object</Filter>
-    </ClInclude>
-    <ClInclude Include="Bullet.h">
       <Filter>Engine\03. Object</Filter>
     </ClInclude>
     <ClInclude Include="Texture.h">
@@ -292,14 +280,16 @@
     <ClInclude Include="WeaponManager.h">
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
-    <ClInclude Include="Weapon.h">
-      <Filter>Game\Weapon</Filter>
-    </ClInclude>
     <ClInclude Include="SwordWeapon.h">
       <Filter>Game\Weapon</Filter>
     </ClInclude>
     <ClInclude Include="DefaultWeapon.h">
       <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="Sword.h" />
+    <ClInclude Include="SpinEffect.h" />
+    <ClInclude Include="Events.h">
+      <Filter>Engine\09.Event</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -343,17 +333,8 @@
     <ClCompile Include="SceneManager.cpp">
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
-    <ClCompile Include="GameScene.cpp">
-      <Filter>Engine\04. Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Player.cpp">
-      <Filter>Engine\03. Object</Filter>
-    </ClCompile>
     <ClCompile Include="YKJScene.cpp">
       <Filter>Engine\04. Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>Engine\03. Object</Filter>
     </ClCompile>
     <ClCompile Include="Formation.cpp">
       <Filter>Engine\03. Object</Filter>
@@ -362,9 +343,6 @@
       <Filter>Engine\03. Object</Filter>
     </ClCompile>
     <ClCompile Include="AttackRange.cpp">
-      <Filter>Engine\03. Object</Filter>
-    </ClCompile>
-    <ClCompile Include="Bullet.cpp">
       <Filter>Engine\03. Object</Filter>
     </ClCompile>
     <ClCompile Include="Texture.cpp">
@@ -430,12 +408,6 @@
     <ClCompile Include="Splash.cpp">
       <Filter>Engine\03. Object\Effect</Filter>
     </ClCompile>
-    <ClCompile Include="Action.cpp">
-      <Filter>Engine\09.Event</Filter>
-    </ClCompile>
-    <ClCompile Include="EventBus.cpp">
-      <Filter>Engine\09.Event</Filter>
-    </ClCompile>
     <ClCompile Include="Button.cpp">
       <Filter>Engine\07. UI</Filter>
     </ClCompile>
@@ -496,5 +468,7 @@
     <ClCompile Include="DefaultWeapon.cpp">
       <Filter>Game\Weapon</Filter>
     </ClCompile>
+    <ClCompile Include="Sword.cpp" />
+    <ClCompile Include="SpinEffect.cpp" />
   </ItemGroup>
 </Project>

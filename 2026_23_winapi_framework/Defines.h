@@ -22,6 +22,7 @@ public:							                          \
 
 #define GET_SINGLE(className) className::GetInst()
 #define fDT Time::GetDT()
+#define fUNDT Time::GetUnscaledDT();
 #define GET_KEY(key) Input::GetKey(key)
 #define GET_KEYUP(key) Input::GetKeyUp(key)
 #define GET_KEYDOWN(key) Input::GetKeyDown(key)

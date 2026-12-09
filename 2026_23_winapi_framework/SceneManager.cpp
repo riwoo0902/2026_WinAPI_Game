@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "SceneManager.h"
-#include "GameScene.h"
 #include "TitleScene.h"
 #include "MenuScene.h"
 #include "YKJScene.h"
@@ -13,10 +12,8 @@ void SceneManager::Init()
 	RegisterScene<TitleScene>(L"Title");
 	RegisterScene<MenuScene>(L"Menu");
 	RegisterScene<TechTreeScene>(L"TechTreeScene");
-	RegisterScene<GameScene>(L"Game");
 	RegisterScene<YKJScene>(L"YKJ");
 	RegisterScene<LrwScene>(L"LRW");
-
 
 	LoadScene(L"Title");
 }

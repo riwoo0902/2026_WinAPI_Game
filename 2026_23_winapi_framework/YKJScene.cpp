@@ -24,8 +24,8 @@ void YKJScene::Init()
 	m_remainTime = ROUND_TIME;
 	m_isGameEnd = false;
 
-	EventBus::Subscribe(L"Sword Weapon Attack", 
-		[this]() {SwordEffect(Input::GetMousePos());});
+	EventBus<SwordAttackEffectEvt>::Subscribe(
+		[this](SwordAttackEffectEvt evt) {SwordEffect(evt.pos);});
 }
 
 void YKJScene::OnUpdate()

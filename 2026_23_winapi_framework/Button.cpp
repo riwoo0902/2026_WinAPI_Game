@@ -25,5 +25,5 @@ void Button::Update()
 
 void Button::OnButtonClick()
 {
-	OnEvent.Raise();
+	OnEvent.Raise({});
 }
