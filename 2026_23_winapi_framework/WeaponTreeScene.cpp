@@ -15,16 +15,12 @@ void WeaponTreeScene::Init()
 	InitWeaponSelectBtn();
 	InitWeaponDeSelectBtn();
 	InitWeaponTreeOpenBtn();
-
-	
 }
 
 void WeaponTreeScene::OnUpdate()
 {
 	MoveWeapon(0);
 	WeaponImageUpdate();
-
-
 }
 
 void WeaponTreeScene::OnRelease()
@@ -39,6 +35,7 @@ void WeaponTreeScene::OnRelease()
 
 void WeaponTreeScene::InitWeaponMoveBtns()
 {
+
 #pragma region LeftBtn
 
 	UIObject* leftBtnObject = AddObject<UIObject>(Layer::Default);

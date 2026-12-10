@@ -34,7 +34,6 @@ void LrwResource::LoadResource()
 
 #pragma endregion
 
-
 #pragma endregion
 
 
