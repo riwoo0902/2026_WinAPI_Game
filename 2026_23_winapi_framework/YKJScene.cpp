@@ -138,7 +138,7 @@ void YKJScene::LightningEffect(Vector2 pos)
 	effect->SetPos(pos);
 
 	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(L"LightningEffect");
-	effect->SetSize({ tex->GetWidth(), tex->GetHeight() });
+	effect->SetSize({ 50, 50 });
 
 	Renderer* render = effect->AddComponent<Renderer>();
 	render->SetTexture(tex);

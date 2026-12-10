@@ -291,9 +291,15 @@
     <ClInclude Include="LightningWeapon.h">
       <Filter>Game\Weapon</Filter>
     </ClInclude>
-    <ClInclude Include="DeadFlag.h" />
-    <ClInclude Include="GasWeapon.h" />
-    <ClInclude Include="TurretWeapon.h" />
+    <ClInclude Include="DeadFlag.h">
+      <Filter>Engine\06. Component</Filter>
+    </ClInclude>
+    <ClInclude Include="TurretWeapon.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="GasWeapon.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -476,8 +482,14 @@
     <ClCompile Include="LightningWeapon.cpp">
       <Filter>Game\Weapon</Filter>
     </ClCompile>
-    <ClCompile Include="DeadFlag.cpp" />
-    <ClCompile Include="GasWeapon.cpp" />
-    <ClCompile Include="TurretWeapon.cpp" />
+    <ClCompile Include="DeadFlag.cpp">
+      <Filter>Engine\06. Component</Filter>
+    </ClCompile>
+    <ClCompile Include="TurretWeapon.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="GasWeapon.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
