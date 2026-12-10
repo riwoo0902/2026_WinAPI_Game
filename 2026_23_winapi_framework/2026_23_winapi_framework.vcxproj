@@ -147,6 +147,7 @@
     <ClInclude Include="Animation.h" />
     <ClInclude Include="Animator.h" />
     <ClInclude Include="BoolSystem.h" />
+    <ClInclude Include="DeadFlag.h" />
     <ClInclude Include="DefaultWeapon.h" />
     <ClInclude Include="Events.h" />
     <ClInclude Include="Health.h" />
@@ -162,6 +163,7 @@
     <ClInclude Include="CircleDamageSystem.h" />
     <ClInclude Include="BoxDamageSystem.h" />
     <ClInclude Include="EnemyManager.h" />
+    <ClInclude Include="LightningWeapon.h" />
     <ClInclude Include="LineObject.h" />
     <ClInclude Include="LrwResource.h" />
     <ClInclude Include="NodeInits.h" />
@@ -215,6 +217,7 @@
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="Animator.cpp" />
     <ClCompile Include="BoolSystem.cpp" />
+    <ClCompile Include="DeadFlag.cpp" />
     <ClCompile Include="DefaultWeapon.cpp" />
     <ClCompile Include="Health.cpp" />
     <ClCompile Include="BoxCollider.cpp" />
@@ -229,6 +232,7 @@
     <ClCompile Include="CircleDamageSystem.cpp" />
     <ClCompile Include="BoxDamageSystem.cpp" />
     <ClCompile Include="EnemyManager.cpp" />
+    <ClCompile Include="LightningWeapon.cpp" />
     <ClCompile Include="LineObject.cpp" />
     <ClCompile Include="LrwResource.cpp" />
     <ClCompile Include="NodeInits.cpp" />

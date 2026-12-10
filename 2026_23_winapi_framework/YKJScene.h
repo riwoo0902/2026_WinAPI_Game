@@ -11,6 +11,7 @@ public:
 private:
     void SpawnEnemie();
     void SwordEffect(Vector2 pos);
+    void LightningEffect(Vector2 pos);
 private:
     float m_spawnTimer = 0.f;
     int m_spawnCount = 0;
@@ -20,4 +21,5 @@ private:
     Object* m_range = nullptr;
 private:
     EventHandle m_swordEffectHandle;
+    EventHandle m_LightningEffectHandle;
 };

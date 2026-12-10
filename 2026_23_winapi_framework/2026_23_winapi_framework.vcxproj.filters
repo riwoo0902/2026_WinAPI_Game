@@ -288,6 +288,10 @@
     <ClInclude Include="WeaponTreeScene.h">
       <Filter>Game\WeaponTree</Filter>
     </ClInclude>
+    <ClInclude Include="LightningWeapon.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="DeadFlag.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -467,5 +471,9 @@
     <ClCompile Include="WeaponTreeScene.cpp">
       <Filter>Game\WeaponTree</Filter>
     </ClCompile>
+    <ClCompile Include="LightningWeapon.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="DeadFlag.cpp" />
   </ItemGroup>
 </Project>

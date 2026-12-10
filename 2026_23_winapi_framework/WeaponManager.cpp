@@ -2,6 +2,7 @@
 #include "WeaponManager.h"
 #include "DefaultWeapon.h"
 #include "SwordWeapon.h"
+#include "LightningWeapon.h"
 #include "Scene.h"
 
 void WeaponManager::Init()
@@ -11,6 +12,9 @@ void WeaponManager::Init()
 
 	weapons[WeaponType::Sword] = std::make_unique<SwordWeapon>();
 	GetWeapon(WeaponType::Sword)->Init();
+
+	weapons[WeaponType::Lightning] = std::make_unique<LightningWeapon>();
+	GetWeapon(WeaponType::Lightning)->Init();
 
 	curWeapon = WeaponType::Sword;
 }

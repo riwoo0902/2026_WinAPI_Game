@@ -187,6 +187,8 @@ void WeaponTreeScene::SelectWeapon()
 void WeaponTreeScene::WeaponTreeOpen()
 {
 
+
+
 }
 
 void WeaponTreeScene::SetActiveSelectBtn(bool active)

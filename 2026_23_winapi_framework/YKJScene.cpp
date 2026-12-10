@@ -8,6 +8,9 @@
 #include "StatManager.h"
 #include "WeaponManager.h"
 #include "Animator.h"
+#include "Renderer.h"
+#include "DeadFlag.h"
+#include "ResourceManager.h"
 
 constexpr float ROUND_TIME = 30.f;
 
@@ -26,6 +29,9 @@ void YKJScene::Init()
 
 	m_swordEffectHandle = EventBus<SwordAttackEffectEvt>::Subscribe(
 		[this](SwordAttackEffectEvt evt) {SwordEffect(evt.pos);});
+
+	m_LightningEffectHandle = EventBus<LightningAttackEffectEvt>::Subscribe(
+		[this](LightningAttackEffectEvt evt) {LightningEffect(evt.pos);});
 }
 
 void YKJScene::OnUpdate()
@@ -99,6 +105,7 @@ void YKJScene::OnRender(HDC hdc)
 void YKJScene::OnRelease()
 {
 	EventBus<SwordAttackEffectEvt>::UnSubscribe(m_swordEffectHandle);
+	EventBus<LightningAttackEffectEvt>::UnSubscribe(m_LightningEffectHandle);
 }
 
 void YKJScene::SpawnEnemie()
@@ -123,4 +130,19 @@ void YKJScene::SwordEffect(Vector2 pos)
 	anim->SetEndEvent([effect]() { effect->Destroy(); });
 	animator->Play(L"SwordAttack");
 	effect->SetSize(animator->GetFrameSize());
+}
+
+void YKJScene::LightningEffect(Vector2 pos)
+{
+	Object* effect = AddObject<Object>(Layer::Effect);
+	effect->SetPos(pos);
+
+	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(L"LightningEffect");
+	effect->SetSize({ tex->GetWidth(), tex->GetHeight() });
+
+	Renderer* render = effect->AddComponent<Renderer>();
+	render->SetTexture(tex);
+
+	DeadFlag* flag = effect->AddComponent<DeadFlag>();
+	flag->SetLifeTime(0.5f);
 }

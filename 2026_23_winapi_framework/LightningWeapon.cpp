@@ -6,7 +6,7 @@
 
 void LightningWeapon::Init()
 {
-    attackSpeed = 1000;
+    attackSpeed = 1;
     radius = 32;
     Damage = 3;
 }
