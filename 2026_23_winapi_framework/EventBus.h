@@ -27,8 +27,7 @@ private:
 template<class T>
 EventHandle EventBus<T>::Subscribe(Event callback)
 {
-	EventHandle handle = Events().Subscribe(callback);
-	return handle;
+	return Events().Subscribe(callback);
 }
 
 template<class T>
