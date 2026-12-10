@@ -292,6 +292,8 @@
       <Filter>Game\Weapon</Filter>
     </ClInclude>
     <ClInclude Include="DeadFlag.h" />
+    <ClInclude Include="GasWeapon.h" />
+    <ClInclude Include="TurretWeapon.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -475,5 +477,7 @@
       <Filter>Game\Weapon</Filter>
     </ClCompile>
     <ClCompile Include="DeadFlag.cpp" />
+    <ClCompile Include="GasWeapon.cpp" />
+    <ClCompile Include="TurretWeapon.cpp" />
   </ItemGroup>
 </Project>

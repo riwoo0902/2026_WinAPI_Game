@@ -150,6 +150,7 @@
     <ClInclude Include="DeadFlag.h" />
     <ClInclude Include="DefaultWeapon.h" />
     <ClInclude Include="Events.h" />
+    <ClInclude Include="GasWeapon.h" />
     <ClInclude Include="Health.h" />
     <ClInclude Include="BoxCollider.h" />
     <ClInclude Include="Button.h" />
@@ -204,6 +205,7 @@
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Time.h" />
     <ClInclude Include="TitleScene.h" />
+    <ClInclude Include="TurretWeapon.h" />
     <ClInclude Include="UIObject.h" />
     <ClInclude Include="WeaponManager.h" />
     <ClInclude Include="WeaponTreeScene.h" />
@@ -219,6 +221,7 @@
     <ClCompile Include="BoolSystem.cpp" />
     <ClCompile Include="DeadFlag.cpp" />
     <ClCompile Include="DefaultWeapon.cpp" />
+    <ClCompile Include="GasWeapon.cpp" />
     <ClCompile Include="Health.cpp" />
     <ClCompile Include="BoxCollider.cpp" />
     <ClCompile Include="Button.cpp" />
@@ -268,6 +271,7 @@
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Time.cpp" />
     <ClCompile Include="TitleScene.cpp" />
+    <ClCompile Include="TurretWeapon.cpp" />
     <ClCompile Include="UIObject.cpp" />
     <ClCompile Include="WeaponManager.cpp" />
     <ClCompile Include="WeaponTreeScene.cpp" />
