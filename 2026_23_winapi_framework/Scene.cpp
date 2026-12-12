@@ -85,6 +85,39 @@ void Scene::Update()
 	}*/
 
 	OnUpdate();
+	UpdateShake();
+}
+
+void Scene::CameraShake(Vector2 power, float duration)
+{
+	if (duration <= 0.f)
+		return;
+	if (m_shakeRemain > 0.f)
+	{
+		Vector2 cur = m_shakePower * (m_shakeRemain / m_shakeDuration);
+		if (power.LengthSquared() < cur.LengthSquared())
+			return;
+	}
+	m_shakePower = power;
+	m_shakeDuration = duration;
+	m_shakeRemain = duration;
+}
+
+void Scene::UpdateShake()
+{
+	if (m_shakeRemain <= 0.f)
+	{
+		m_shakeOffset = {};
+		return;
+	}
+
+	m_shakeRemain -= Time::GetUnscaledDT();
+	float t = std::max(m_shakeRemain / m_shakeDuration, 0.f);
+	Vector2 power = m_shakePower * t;
+
+	float rx = (float)rand() / RAND_MAX * 2.f - 1.f;
+	float ry = (float)rand() / RAND_MAX * 2.f - 1.f;
+	m_shakeOffset = Vector2(rx * power.x, ry * power.y);
 }
 
 void Scene::Render(HDC hdc)
@@ -94,8 +127,8 @@ void Scene::Render(HDC hdc)
 	transform.eM11 = cameraZoom.x; // 확대 배율x (scale)
 	transform.eM22 = cameraZoom.y; // 확대 배율y (scale)
 
-	transform.eDx = -cameraPos.x; // offset.x (pos)
-	transform.eDy = -cameraPos.y; // offset.y (pos)
+	transform.eDx = -cameraPos.x + m_shakeOffset.x; // offset.x (pos)
+	transform.eDy = -cameraPos.y + m_shakeOffset.y; // offset.y (pos)
 
 	UseTransform(hdc, transform, true);
 
@@ -177,6 +210,8 @@ void Scene::Release()
 		layer.clear();
 	}*/
 	
+	m_shakeRemain = 0.f;
+	m_shakeOffset = {};
 	OnRelease();
 }
 
