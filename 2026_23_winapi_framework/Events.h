@@ -11,6 +11,12 @@ public:
 	Vector2 pos;
 };
 
+struct LightningAttackEffectEvt
+{
+public:
+	Vector2 pos;
+};
+
 struct GoldChangedEvt
 {
 

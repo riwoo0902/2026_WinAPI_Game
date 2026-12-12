@@ -82,7 +82,7 @@ void MenuScene::TechTreeBtn()
 
 void MenuScene::WeaponBtn()
 {
-	cout << "¹«±â" << '\n';
+	GET_SINGLE(SceneManager)->LoadScene(L"WeaponTreeScene");
 }
 
 void MenuScene::BattleBtn()

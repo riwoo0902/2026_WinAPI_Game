@@ -11,9 +11,9 @@ void Time::Init()
 void Time::Update()
 {
 	::QueryPerformanceCounter(&m_curCount);
-	m_time = m_curCount.QuadPart;
 	m_dt = (float)(m_curCount.QuadPart - m_prevCount.QuadPart) 
 		/ (float)(m_frequency.QuadPart);
+
 	if (m_dt > m_maxdT)
 		m_dt = m_maxdT;
 
@@ -35,6 +35,7 @@ void Time::Update()
 	if(m_hitStopRemain > 0.f)
 		m_hitStopRemain -= m_unscaledDT;
 	m_dt = (m_hitStopRemain > 0.f) ? 0.f : m_unscaledDT * m_scale;
+	m_time += m_dt;
 }
 
 void Time::UpdateTitle()
