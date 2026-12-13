@@ -84,6 +84,8 @@ void LrwScene::OnUpdate()
 		++m_spawnCount;
 	}
 
+	if (GET_KEYDOWN(Key::SPACE))
+		CameraShake({200, 0}, 1);
 }
 
 void LrwScene::OnRender(HDC hdc)

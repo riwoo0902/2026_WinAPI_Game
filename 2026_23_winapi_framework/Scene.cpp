@@ -115,9 +115,7 @@ void Scene::UpdateShake()
 	float t = std::max(m_shakeRemain / m_shakeDuration, 0.f);
 	Vector2 power = m_shakePower * t;
 
-	float rx = (float)rand() / RAND_MAX * 2.f - 1.f;
-	float ry = (float)rand() / RAND_MAX * 2.f - 1.f;
-	m_shakeOffset = Vector2(rx * power.x, ry * power.y);
+	m_shakeOffset = power;
 }
 
 void Scene::Render(HDC hdc)

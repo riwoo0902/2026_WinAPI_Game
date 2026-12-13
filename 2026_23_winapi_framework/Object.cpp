@@ -25,6 +25,15 @@ void Object::ComponentUpdate()
 
 void Object::ComponentRender(HDC hdc)
 {
+	auto byz = [](const std::unique_ptr<Component>& first,
+		const std::unique_ptr<Component>& second)
+		{
+			return first->GetZOrder() < second->GetZOrder();
+		};
+
+	if (!std::is_sorted(m_components.begin(), m_components.end(), byz))
+		std::stable_sort(m_components.begin(), m_components.end(), byz);
+
 	for (auto& com : m_components)
 		com->Render(hdc);
 }
