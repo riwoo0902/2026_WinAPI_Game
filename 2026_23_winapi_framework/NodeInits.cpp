@@ -18,7 +18,10 @@ void NodeInits::InitTechTreeNodes(TechTreeScene* scene)
 
 		});
 
-	TechTreeNode* node2 = CreateNode(scene, 
+	node->SetCost(CurrencyType::Gold, 10);
+
+
+	TechTreeNode* node2 = CreateNode(scene,
 		center + Vector2{ 200, 0 }, L"공격력 증가", []()
 		{
 		
@@ -59,7 +62,7 @@ TechTreeNode* NodeInits::CreateNode(TechTreeScene* scene, Vector2 pos, wstring d
 	return node;
 }
 
-LineObject* NodeInits::CreateLine(TechTreeScene* scene, TechTreeNode* start, TechTreeNode* end)
+LineObject* NodeInits::CreateLine(Scene* scene, Object* start, Object* end)
 {
 	LineObject* line = scene->AddObject<LineObject>(Layer::Default);
 	line->SetZOrder(-1);
