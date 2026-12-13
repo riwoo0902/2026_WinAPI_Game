@@ -119,6 +119,9 @@ void WeaponTreeScene::InitWeaponDeSelectBtn()
 	deselectBtn = AddObject<UIObject>(Layer::Default);
 	deselectBtn->SetSize({ 300, 150 });
 	deselectBtn->SetPos(WINDOW_CENTER + Vector2{ -300, 250 });
+	Button* WeaponSelectBtn = deselectBtn->AddComponent<Button>();
+	WeaponSelectBtn->OnEvent.Subscribe(
+		[this](ButtonEvt evt) { SelectWeapon(); });
 	Renderer* WeaponDeselectRenderer = deselectBtn->AddComponent<Renderer>();
 	Texture* WeaponDeselectBtnTex = GET_SINGLE(ResourceManager)->GetTexture(L"WeaponDeselectBtn");
 	WeaponDeselectRenderer->SetTexture(WeaponDeselectBtnTex);
@@ -181,7 +184,9 @@ void WeaponTreeScene::WeaponTreeExit_Btn()
 
 void WeaponTreeScene::SelectWeapon()
 {
-	GET_SINGLE(WeaponManager)->SetWeapon(GetCurrentWeapon());
+	WeaponType curType = GET_SINGLE(WeaponManager)->GetCurWeaponType();
+	WeaponType newType = GetCurrentWeapon();
+	GET_SINGLE(WeaponManager)->SetWeapon(curType != newType ? newType : WeaponType::Default);
 }
 
 void WeaponTreeScene::WeaponTreeOpen()

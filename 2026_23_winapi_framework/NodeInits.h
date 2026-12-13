@@ -1,5 +1,6 @@
 #pragma once
 
+class TechTreeScene;
 class TechTreeNode;
 class LineObject;
 
