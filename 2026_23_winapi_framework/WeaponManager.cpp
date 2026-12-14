@@ -11,6 +11,7 @@ void WeaponManager::Init()
 {
 	weapons[WeaponType::Default] = std::make_unique<DefaultWeapon>();
 	GetWeapon(WeaponType::Default)->Init();
+	GetWeapon(WeaponType::Default)->canUse = true;
 
 	weapons[WeaponType::Sword] = std::make_unique<SwordWeapon>();
 	GetWeapon(WeaponType::Sword)->Init();

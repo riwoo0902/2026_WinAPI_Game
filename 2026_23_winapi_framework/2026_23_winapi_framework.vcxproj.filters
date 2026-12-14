@@ -351,6 +351,15 @@
     <ClInclude Include="Weapon.h">
       <Filter>Game\Weapon</Filter>
     </ClInclude>
+    <ClInclude Include="Turret.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="TurretMine.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="TurretBullet.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -586,6 +595,15 @@
     </ClCompile>
     <ClCompile Include="TextureRenderer.cpp">
       <Filter>Engine\06. Component\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Turret.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="TurretMine.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="TurretBullet.cpp">
+      <Filter>Game\Weapon</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

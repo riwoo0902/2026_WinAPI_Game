@@ -222,6 +222,9 @@
     <ClInclude Include="PerfProbe.h" />
     <ClInclude Include="TextureRenderer.h" />
     <ClInclude Include="TurretWeapon.h" />
+    <ClInclude Include="Turret.h" />
+    <ClInclude Include="TurretMine.h" />
+    <ClInclude Include="TurretBullet.h" />
     <ClInclude Include="PoisonArea.h" />
     <ClInclude Include="Slow.h" />
     <ClInclude Include="WeaponTreeScene.h" />
@@ -304,6 +307,9 @@
     <ClCompile Include="Slow.cpp" />
     <ClCompile Include="TextureRenderer.cpp" />
     <ClCompile Include="TurretWeapon.cpp" />
+    <ClCompile Include="Turret.cpp" />
+    <ClCompile Include="TurretMine.cpp" />
+    <ClCompile Include="TurretBullet.cpp" />
     <ClCompile Include="Weapon.cpp" />
     <ClCompile Include="WeaponTreeScene.cpp" />
     <ClCompile Include="YKJResource.cpp" />

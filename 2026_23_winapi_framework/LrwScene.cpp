@@ -15,6 +15,7 @@
 #include "SwordWeapon.h"
 #include "LightningWeapon.h"
 #include "GasWeapon.h"
+#include "TurretWeapon.h"
 
 constexpr float ROUND_TIME = 30.f;
 
@@ -198,6 +199,12 @@ void LrwScene::UnlockAllWeapons()
 	{
 		gas->isDeathPool = true;
 		gas->isPoolSlow = true;
+	}
+
+	TurretWeapon* turret = wm->GetWeapon<TurretWeapon>(WeaponType::Turret);
+	if (turret != nullptr)
+	{
+		turret->isGun = true;
 	}
 }
 
