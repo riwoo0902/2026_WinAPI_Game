@@ -9,23 +9,16 @@
 
 void WeaponManager::Init()
 {
-	weapons[WeaponType::Default] = std::make_unique<DefaultWeapon>();
-	GetWeapon(WeaponType::Default)->Init();
-	GetWeapon(WeaponType::Default)->canUse = true;
+	defaultWeapon = AddWeapon<DefaultWeapon>(WeaponType::Default);
+	sword = AddWeapon<SwordWeapon>(WeaponType::Sword);
+	lightning = AddWeapon<LightningWeapon>(WeaponType::Lightning);
+	gas = AddWeapon<GasWeapon>(WeaponType::Gas);
+	turret = AddWeapon<TurretWeapon>(WeaponType::Turret);
 
-	weapons[WeaponType::Sword] = std::make_unique<SwordWeapon>();
-	GetWeapon(WeaponType::Sword)->Init();
+	// 기본 무기만 처음부터 쓸 수 있다. 나머지는 canUse를 켜 줘야 장착된다
+	defaultWeapon->canUse = true;
 
-	weapons[WeaponType::Lightning] = std::make_unique<LightningWeapon>();
-	GetWeapon(WeaponType::Lightning)->Init();
-
-	weapons[WeaponType::Gas] = std::make_unique<GasWeapon>();
-	GetWeapon(WeaponType::Gas)->Init();
-
-	weapons[WeaponType::Turret] = std::make_unique<TurretWeapon>();
-	GetWeapon(WeaponType::Turret)->Init();
-
-	curWeapon = WeaponType::Sword;
+	curWeapon = WeaponType::Default;
 }
 
 void WeaponManager::Update()
@@ -44,6 +37,11 @@ void WeaponManager::Reset()
 void WeaponManager::Release()
 {
 	weapons.clear();
+	defaultWeapon = nullptr;
+	sword = nullptr;
+	lightning = nullptr;
+	gas = nullptr;
+	turret = nullptr;
 }
 
 Weapon* WeaponManager::GetCurWeapon()
@@ -53,12 +51,24 @@ Weapon* WeaponManager::GetCurWeapon()
 
 Weapon* WeaponManager::GetWeapon(WeaponType type)
 {
-	return weapons[type].get();
+	auto iter = weapons.find(type);
+	if (iter == weapons.end())
+		return nullptr;
+	return iter->second.get();
 }
 
-void WeaponManager::SetWeapon(WeaponType type)
+bool WeaponManager::CanUse(WeaponType type)
 {
+	Weapon* weapon = GetWeapon(type);
+	return weapon != nullptr && weapon->canUse;
+}
+
+bool WeaponManager::SetWeapon(WeaponType type)
+{
+	if (!CanUse(type))
+		return false;
 	curWeapon = type;
+	return true;
 }
 
 bool WeaponManager::TryAttack(Vector2 pos)
@@ -69,5 +79,3 @@ bool WeaponManager::TryAttack(Vector2 pos)
 	currentWeapon->Attack(pos);
 	return true;
 }
-
-

@@ -37,7 +37,7 @@ void TurretMine::Explode()
 {
 	Destroy();
 
-	TurretWeapon* weapon = GET_SINGLE(WeaponManager)->GetWeapon<TurretWeapon>(WeaponType::Turret);
+	TurretWeapon* weapon = GET_SINGLE(WeaponManager)->turret;
 	if (weapon == nullptr)
 		return;
 

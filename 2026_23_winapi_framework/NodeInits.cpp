@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "NodeInits.h"
-#include "TechTreeScene.h"
+#include "Scene.h"
 #include "TechTreeNode.h"
 #include "Button.h"
 #include "Renderer.h"
@@ -8,11 +8,12 @@
 #include "TextComponent.h"
 #include "LineObject.h"
 
-void NodeInits::InitTechTreeNodes(TechTreeScene* scene)
+vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 {
 	Vector2 center = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
 
-	TechTreeNode* node = CreateNode(scene, 
+	// key는 업그레이드 기록에 쓰이니 한 번 정하면 바꾸지 않는다
+	TechTreeNode* node = CreateNode(scene, L"Start",
 		center, L"시작", []()
 		{
 
@@ -21,49 +22,64 @@ void NodeInits::InitTechTreeNodes(TechTreeScene* scene)
 	node->SetCost(CurrencyType::Gold, 10);
 
 
-	TechTreeNode* node2 = CreateNode(scene,
+	TechTreeNode* node2 = CreateNode(scene, L"AttackUp",
 		center + Vector2{ 200, 0 }, L"공격력 증가", []()
 		{
 
 
 		});
 
-	TechTreeNode* node3 = CreateNode(scene,
+	TechTreeNode* node3 = CreateNode(scene, L"RangeUp",
 		center + Vector2{ 0, 200 }, L"범위 증가", []()
 		{
 
 
 		});
 
-	TechTreeNode* node4 = CreateNode(scene,
+	TechTreeNode* node4 = CreateNode(scene, L"Test4",
 		center + Vector2{ 400, 0 }, L"뭐하지", []()
 		{
 
 
 		});
 
-	TechTreeNode* node5 = CreateNode(scene,
+	TechTreeNode* node5 = CreateNode(scene, L"Test5",
 		center + Vector2{ 600, 0 }, L"테스트 5", []()
 		{
 
 
 		});
 
-	CreateLine(scene, node, node2);
-	CreateLine(scene, node, node3);
-	CreateLine(scene, node2, node4);
-	CreateLine(scene, node4, node5);
+	Connect(scene, node, node2);
+	Connect(scene, node, node3);
+	Connect(scene, node2, node4);
+	Connect(scene, node4, node5);
+
+	vector<TechTreeNode*> nodes = { node, node2, node3, node4, node5 };
+
+	// 이전 노드를 다 업그레이드한 노드만 보이게 한다
+	for (TechTreeNode* n : nodes)
+		n->RefreshVisible();
+
+	return nodes;
 }
 
-TechTreeNode* NodeInits::CreateNode(TechTreeScene* scene, Vector2 pos, wstring data, std::function<void()> upgradeEvt)
+TechTreeNode* NodeInits::CreateNode(Scene* scene, const wstring& key, Vector2 pos, wstring data, std::function<void()> upgradeEvt)
 {
 	TechTreeNode* node = scene->AddObject<TechTreeNode>(Layer::Default);
 
 	node->SetPos(pos);
+	node->SetKey(key);
 	node->SetData(data);
 	node->SetUpgradeEvt(upgradeEvt);
 
 	return node;
+}
+
+void NodeInits::Connect(Scene* scene, TechTreeNode* prev, TechTreeNode* next)
+{
+	LineObject* line = CreateLine(scene, prev, next);
+	next->AddPrevNode(prev, line);
 }
 
 LineObject* NodeInits::CreateLine(Scene* scene, Object* start, Object* end)

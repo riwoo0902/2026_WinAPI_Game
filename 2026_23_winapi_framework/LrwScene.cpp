@@ -179,33 +179,21 @@ void LrwScene::UnlockAllWeapons()
 {
 	auto* wm = GET_SINGLE(WeaponManager);
 
-	SwordWeapon* sword = wm->GetWeapon<SwordWeapon>(WeaponType::Sword);
-	if (sword != nullptr)
-	{
-		sword->isAdditionalAttack = true;
-		sword->isExtraSpin = true;
-	}
+	wm->sword->canUse = true;
+	wm->sword->isAdditionalAttack = true;
+	wm->sword->isExtraSpin = true;
 
-	LightningWeapon* lightning = wm->GetWeapon<LightningWeapon>(WeaponType::Lightning);
-	if (lightning != nullptr)
-	{
-		lightning->isChain = true;
-		lightning->isAutoStrike = true;
-		lightning->isStackDamage = true;
-	}
+	wm->lightning->canUse = true;
+	wm->lightning->isChain = true;
+	wm->lightning->isAutoStrike = true;
+	wm->lightning->isStackDamage = true;
 
-	GasWeapon* gas = wm->GetWeapon<GasWeapon>(WeaponType::Gas);
-	if (gas != nullptr)
-	{
-		gas->isDeathPool = true;
-		gas->isPoolSlow = true;
-	}
+	wm->gas->canUse = true;
+	wm->gas->isDeathPool = true;
+	wm->gas->isPoolSlow = true;
 
-	TurretWeapon* turret = wm->GetWeapon<TurretWeapon>(WeaponType::Turret);
-	if (turret != nullptr)
-	{
-		turret->isGun = true;
-	}
+	wm->turret->canUse = true;
+	wm->turret->isGun = true;
 }
 
 // 테스트용 : 모든 무기 데미지 3배, 공격 속도 5배

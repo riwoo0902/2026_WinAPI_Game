@@ -29,7 +29,7 @@ void Turret::Update()
 		return;
 	}
 
-	TurretWeapon* weapon = GET_SINGLE(WeaponManager)->GetWeapon<TurretWeapon>(WeaponType::Turret);
+	TurretWeapon* weapon = GET_SINGLE(WeaponManager)->turret;
 	if (weapon == nullptr || weapon->turretAttackSpeed <= 0.f)
 		return;
 

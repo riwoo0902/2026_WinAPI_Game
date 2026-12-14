@@ -39,7 +39,7 @@ void TurretBullet::Update()
 
 		Destroy();
 
-		TurretWeapon* weapon = GET_SINGLE(WeaponManager)->GetWeapon<TurretWeapon>(WeaponType::Turret);
+		TurretWeapon* weapon = GET_SINGLE(WeaponManager)->turret;
 		Health* health = enemy->GetComponent<Health>();
 		if (weapon != nullptr && health != nullptr)
 			health->TakeDamage((long long)std::round(weapon->Damage));

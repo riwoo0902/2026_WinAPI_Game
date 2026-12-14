@@ -4,6 +4,9 @@
 #include "Renderer.h"
 #include "ResourceManager.h"
 #include "TextComponent.h"
+#include "LineObject.h"
+
+std::unordered_set<wstring> TechTreeNode::s_upgradedKeys;
 
 TechTreeNode::TechTreeNode()
 	: m_evt(nullptr)
@@ -36,6 +39,12 @@ void TechTreeNode::Render(HDC hdc)
 	
 }
 
+void TechTreeNode::SetKey(const wstring& key)
+{
+	m_key = key;
+	m_isUpgrade = s_upgradedKeys.contains(key);
+}
+
 void TechTreeNode::SetUpgradeEvt(Event evt)
 {
 	m_evt = evt;
@@ -51,9 +60,12 @@ void TechTreeNode::SetTexture(Texture* texture)
 	m_texture = texture;
 }
 
-void TechTreeNode::SetPrevNodes(vector<TechTreeNode*> prevNodes)
+void TechTreeNode::AddPrevNode(TechTreeNode* prev, LineObject* line)
 {
-	m_prevNodes = prevNodes;
+	m_prevNodes.push_back(prev);
+	prev->m_nextNodes.push_back(this);
+	if (line != nullptr)
+		m_inLines.push_back(line);
 }
 
 void TechTreeNode::SetCost(CurrencyType type, long long cost)
@@ -63,6 +75,10 @@ void TechTreeNode::SetCost(CurrencyType type, long long cost)
 
 bool TechTreeNode::CanUpgrade()
 {
+	// 한 번 업그레이드한 노드는 다시 못 한다
+	if (m_isUpgrade)
+		return false;
+
 	if (!PrevComplete())
 		return false;
 
@@ -82,26 +98,35 @@ bool TechTreeNode::CanUpgrade()
 
 void TechTreeNode::Upgrade()
 {
+	// CanUpgrade에서 모든 재화가 충분한지 먼저 봤으니 여기서는 빼기만 한다
+	int endCurrency = static_cast<int>(CurrencyType::END);
+	for (int i = 0; i < endCurrency; ++i)
+	{
+		if (m_costs[i] > 0)
+			GET_SINGLE(CurrencyManager)->Spend(static_cast<CurrencyType>(i), m_costs[i]);
+	}
+
 	m_isUpgrade = true;
+	if (!m_key.empty())
+		s_upgradedKeys.insert(m_key);
+
 	if (m_evt)
 		m_evt();
 	m_evt = nullptr;
+
+	// 이 노드가 열어 주는 다음 노드들을 다시 확인한다
+	for (TechTreeNode* next : m_nextNodes)
+		next->RefreshVisible();
 }
 
 bool TechTreeNode::PrevComplete()
 {
-	bool a = true;
-
-	for (auto i : m_prevNodes)
+	for (TechTreeNode* prev : m_prevNodes)
 	{
-		if (!i->IsUpgrade())
-		{
-			a = false;
-			break;
-		}
+		if (!prev->IsUpgrade())
+			return false;
 	}
-
-	return a;
+	return true;
 }
 
 bool TechTreeNode::IsUpgrade()
@@ -109,9 +134,16 @@ bool TechTreeNode::IsUpgrade()
 	return m_isUpgrade;
 }
 
+void TechTreeNode::RefreshVisible()
+{
+	bool visible = PrevComplete();
+	SetActive(visible);
+	for (LineObject* line : m_inLines)
+		line->SetActive(visible);
+}
+
 void TechTreeNode::ClickBtn()
 {
 	if (CanUpgrade())
 		Upgrade();
-
 }
