@@ -26,6 +26,8 @@ public:
 	void Release();
 	void RemoveDeadObjects();
 	void Flush();
+	void CameraShake(Vector2 power, float duration);
+	void CameraShake(float power, float duration) { CameraShake(Vector2(power, power), duration); }
 
 protected:
 	virtual void OnUpdate() {}
@@ -46,6 +48,7 @@ public:
 	}
 private:
 	void UseTransform(HDC hdc, XFORM& transform, bool value);
+	void UpdateShake();
 public:
 	Vector2 cameraPos;
 	Vector2 cameraZoom;
@@ -54,5 +57,10 @@ private:
 	vector<std::unique_ptr<Object>> m_objects[(UINT)Layer::END];
 	//vector<std::unique_ptr<Object>> m_uiObjects[(UINT)Layer::END];
 	vector<PendingObject> m_pendingObjs;
+
+	Vector2 m_shakePower;
+	float m_shakeDuration = 0.f;
+	float m_shakeRemain = 0.f;
+	Vector2 m_shakeOffset;
 };
 

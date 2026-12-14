@@ -22,7 +22,6 @@ private:
 
 private:
 	void TechTreeDragUpdate();
-	void CameraZoomUpdate();
 private:
 	void TechTreeExitBtn();
 private:

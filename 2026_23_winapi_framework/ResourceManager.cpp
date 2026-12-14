@@ -53,10 +53,6 @@ Texture* ResourceManager::GetTexture(const wstring& key) const
 
 void ResourceManager::RegisterTextures()
 {
-	LoadTexture(L"Player", L"Texture\\water_player.bmp");
-	LoadTexture(L"Player_m", L"Texture\\water_player_m.bmp");
-	LoadTexture(L"Player_walk", L"Texture\\water_walk_sheet.bmp");
-	LoadTexture(L"Player_splash", L"Texture\\water_splash_sheet.bmp");
 
 	LoadTexture(L"StartBtn", L"Texture\\Title\\StartBtn.bmp");
 	LoadTexture(L"GameName", L"Texture\\Title\\GameName.bmp");

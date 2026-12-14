@@ -6,7 +6,7 @@
 
 void SwordWeapon::Init()
 {
-    attackSpeed = 1000;
+    attackSpeed = 1;
     radius = 32;
     Damage = 1;
     AdditionalAttack = 0;
@@ -54,5 +54,5 @@ void SwordWeapon::SwordAttack(vector<Object*>& enemies, Vector2 pos)
         health->TakeDamage(Damage);
     }
 
-    EventBus::Raise(L"Sword Weapon Attack");
+    EventBus<SwordAttackEffectEvt>::Raise({ pos });
 }

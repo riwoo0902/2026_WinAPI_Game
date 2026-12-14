@@ -1,6 +1,6 @@
 #pragma once
 
-LONGLONG _lastTime;
+
 class Time
 {
 public:
@@ -25,7 +25,7 @@ public:
 		m_scale = 1.f;
 		m_hitStopRemain = 0.f;
 	}
-	static ULONGLONG GetTime() { return m_time; };
+	static float GetTime() { return m_time; };
 private:
 	inline static float m_dt = 0.f;
 	inline static const float m_maxdT = 0.1f;
@@ -40,5 +40,5 @@ private:
 	inline static UINT m_frameCount = 0;
 	inline static float m_fpsTimer = 0.f;
 
-	inline static ULONGLONG m_time = 0;
+	inline static float m_time = 0;
 };

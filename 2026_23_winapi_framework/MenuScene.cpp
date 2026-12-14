@@ -37,7 +37,7 @@ void MenuScene::InitTechTreBtn()
 	techTreBtn->SetPos({ WINDOW_CENTER.x - 400, WINDOW_CENTER.y - 100 });
 
 	Button* btn = techTreBtn->AddComponent<Button>();
-	btn->OnEvent.Subscribe([this]() { TechTreeBtn(); });
+	btn->OnEvent.Subscribe([this](ButtonEvt evt) { TechTreeBtn(); });
 
 	Renderer* btnRender = techTreBtn->AddComponent<Renderer>();
 	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"TechTreeBtn");
@@ -51,7 +51,7 @@ void MenuScene::InitWeaponBtn()
 	weaponBtn->SetPos({ WINDOW_CENTER.x + 400, WINDOW_CENTER.y - 100 });
 
 	Button* btn = weaponBtn->AddComponent<Button>();
-	btn->OnEvent.Subscribe([this]() { WeaponBtn(); });
+	btn->OnEvent.Subscribe([this](ButtonEvt evt) { WeaponBtn(); });
 
 	Renderer* btnRender = weaponBtn->AddComponent<Renderer>();
 	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"WeaponBtn");
@@ -65,7 +65,7 @@ void MenuScene::InitBattleBtn()
 	startBtn->SetPos({ WINDOW_CENTER.x , WINDOW_CENTER.y + 200 });
 
 	Button* btn = startBtn->AddComponent<Button>();
-	btn->OnEvent.Subscribe([this]() { BattleBtn(); });
+	btn->OnEvent.Subscribe([this](ButtonEvt evt) { BattleBtn(); });
 
 	Renderer* btnRender = startBtn->AddComponent<Renderer>();
 	Texture* testBtnTexture = GET_SINGLE(ResourceManager)->GetTexture(L"StartBtn");
@@ -82,7 +82,7 @@ void MenuScene::TechTreeBtn()
 
 void MenuScene::WeaponBtn()
 {
-	cout << "¹«±â" << '\n';
+	GET_SINGLE(SceneManager)->LoadScene(L"WeaponTreeScene");
 }
 
 void MenuScene::BattleBtn()

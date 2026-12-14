@@ -85,6 +85,39 @@ void Scene::Update()
 	}*/
 
 	OnUpdate();
+	UpdateShake();
+}
+
+void Scene::CameraShake(Vector2 power, float duration)
+{
+	if (duration <= 0.f)
+		return;
+	if (m_shakeRemain > 0.f)
+	{
+		Vector2 cur = m_shakePower * (m_shakeRemain / m_shakeDuration);
+		if (power.LengthSquared() < cur.LengthSquared())
+			return;
+	}
+	m_shakePower = power;
+	m_shakeDuration = duration;
+	m_shakeRemain = duration;
+}
+
+void Scene::UpdateShake()
+{
+	if (m_shakeRemain <= 0.f)
+	{
+		m_shakeOffset = {};
+		return;
+	}
+
+	m_shakeRemain -= Time::GetUnscaledDT();
+	float t = std::max(m_shakeRemain / m_shakeDuration, 0.f);
+	Vector2 power = m_shakePower * t;
+
+	float rx = (float)rand() / RAND_MAX * 2.f - 1.f;
+	float ry = (float)rand() / RAND_MAX * 2.f - 1.f;
+	m_shakeOffset = Vector2(rx * power.x, ry * power.y);
 }
 
 void Scene::Render(HDC hdc)
@@ -94,8 +127,8 @@ void Scene::Render(HDC hdc)
 	transform.eM11 = cameraZoom.x; // 확대 배율x (scale)
 	transform.eM22 = cameraZoom.y; // 확대 배율y (scale)
 
-	transform.eDx = -cameraPos.x; // offset.x (pos)
-	transform.eDy = -cameraPos.y; // offset.y (pos)
+	transform.eDx = -cameraPos.x + m_shakeOffset.x; // offset.x (pos)
+	transform.eDy = -cameraPos.y + m_shakeOffset.y; // offset.y (pos)
 
 	UseTransform(hdc, transform, true);
 
@@ -177,6 +210,8 @@ void Scene::Release()
 		layer.clear();
 	}*/
 	
+	m_shakeRemain = 0.f;
+	m_shakeOffset = {};
 	OnRelease();
 }
 
@@ -185,11 +220,19 @@ void Scene::UseTransform(HDC hdc, XFORM& transform, bool use)
 	if (use)
 	{
 		::SetGraphicsMode(hdc, GM_ADVANCED); // Transform이 적용 가능하도록 모드 변경
-		::SetWorldTransform(hdc, &transform); // 실제 Transform 적용
+		// GM_ADVANCED는 월드 변환 가능한 모드
+		::SetWorldTransform(hdc, &transform); // 실제 XFORM(행렬) 적용
 	}
 	else
 	{
 		::ModifyWorldTransform(hdc, nullptr, MWT_IDENTITY);// 실제 Transform 적용 해제
+		//ModifyWorldTransform는 변환(XFORM)을 수정하는 함수(모드는 총 3개 있음)
+		//MWT_IDENTITY(변환 제거, 제거하는 거라 XFORM이 필요없어서 nullptr 넣음)
+		// 아래 2개는 변환을 추가하는거
+		// (실제로는 행렬(XFORM)을 곱해서 하나의 새로운 행렬로 만듬)
+		// MWT_LEFTMULTIPLY: 새 변환이 먼저, 그다음 기존 변환
+		// MWT_RIGHTMULTIPLY: 기존 변환이 먼저, 새 변환이 나중
 		::SetGraphicsMode(hdc, GM_COMPATIBLE); // Transform적용을 비활성화 하도록 모드 변경
+		//기본값 GM_COMPATIBLE는 옛날 Windows 호환 모드라 월드 변환 불가능
 	}
 }

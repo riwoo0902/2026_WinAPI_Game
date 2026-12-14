@@ -8,7 +8,7 @@ void CurrencyManager::Add(CurrencyType type, long long amount)
     long long value = (long long)(amount * (1.0 + m_bonus[(int)type]));
     m_amounts[(int)type] += value;
     m_totals[(int)type] += value;
-    EventBus::Raise(GetEventName(type));
+    SendEvent(type);
 }
 
 bool CurrencyManager::Spend(CurrencyType type, long long cost)
@@ -16,7 +16,7 @@ bool CurrencyManager::Spend(CurrencyType type, long long cost)
     if (!CanBuy(type, cost))
         return false;
     m_amounts[(int)type] -= cost;
-    EventBus::Raise(GetEventName(type));
+    SendEvent(type);
     return true;
 }
 
@@ -24,17 +24,18 @@ void CurrencyManager::Reset(CurrencyType type)
 {
     m_amounts[(int)type] = 0;
     m_totals[(int)type] = 0;
-    EventBus::Raise(GetEventName(type));
+    SendEvent(type);
 }
 
-const wchar_t* CurrencyManager::GetEventName(CurrencyType type)
+void CurrencyManager::SendEvent(CurrencyType type)
 {
     switch (type)
     {
     case CurrencyType::Gold:
-        return L"GoldChanged";
+        EventBus<GoldChangedEvt>::Raise({});
+        break;
     case CurrencyType::Dia:
-        return L"DiaChanged";
+        EventBus<DiaChangedEvt>::Raise({});
+        break;
     }
-    return L"";
 }
