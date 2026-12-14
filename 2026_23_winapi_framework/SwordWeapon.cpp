@@ -9,7 +9,7 @@ void SwordWeapon::Init()
     attackSpeed = 1000;
     radius = 32;
     Damage = 1;
-    AdditionalAttack = 3;
+    AdditionalAttack = 0;
 }
 
 bool SwordWeapon::CanAttack()

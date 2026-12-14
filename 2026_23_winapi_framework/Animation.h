@@ -21,6 +21,7 @@ public:
     void SetStartEvent(std::function<void()> fn) { m_startEvent = std::move(fn); }
     void SetEndEvent(std::function<void()> fn) { m_endEvent = std::move(fn); }
     void AddFrameEvent(int frame, std::function<void()> fn);
+    void SetLeftTop(Vec2 lt) { m_lt = lt; }   // 시트에서 읽는 줄만 바꾼다 (프레임 번호는 그대로)
 private:
     void EnterFrame(int frame);
     bool IsCurrent() const;

@@ -8,6 +8,9 @@
     <Filter Include="Defualt">
       <UniqueIdentifier>{cc4eb340-6a56-45e7-955c-afe00844cf2a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="YANG">
+      <UniqueIdentifier>{7c1d2e4a-9b3f-4a6d-8e21-5f0c3b7a9d14}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Engine">
       <UniqueIdentifier>{0c6e636b-5459-4745-8023-72760403d725}</UniqueIdentifier>
     </Filter>
@@ -153,6 +156,36 @@
     </ClInclude>
     <ClInclude Include="Background.h">
       <Filter>Engine\03. Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Cloud.h">
+      <Filter>Engine\03. Object</Filter>
+    </ClInclude>
+    <ClInclude Include="HitParticle.h">
+      <Filter>Engine\03. Object\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="DemoTitleScene.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="SlimeDrop.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="HoverButton.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="RoundIntro.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="IrisEffect.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="AutoAttackRange.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="GoldUI.h">
+      <Filter>Game\Battle</Filter>
+    </ClInclude>
+    <ClInclude Include="BattleArea.h">
+      <Filter>Game\Battle</Filter>
     </ClInclude>
     <ClInclude Include="AttackRange.h">
       <Filter>Engine\03. Object</Filter>
@@ -360,6 +393,36 @@
     </ClCompile>
     <ClCompile Include="Background.cpp">
       <Filter>Engine\03. Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Cloud.cpp">
+      <Filter>Engine\03. Object</Filter>
+    </ClCompile>
+    <ClCompile Include="HitParticle.cpp">
+      <Filter>Engine\03. Object\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="DemoTitleScene.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="SlimeDrop.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="HoverButton.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="RoundIntro.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="IrisEffect.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="AutoAttackRange.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="GoldUI.cpp">
+      <Filter>Game\Battle</Filter>
+    </ClCompile>
+    <ClCompile Include="BattleArea.cpp">
+      <Filter>Game\Battle</Filter>
     </ClCompile>
     <ClCompile Include="AttackRange.cpp">
       <Filter>Engine\03. Object</Filter>
