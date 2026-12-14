@@ -339,6 +339,18 @@
     <ClInclude Include="Slow.h">
       <Filter>Game\Weapon</Filter>
     </ClInclude>
+    <ClInclude Include="CoinPop.h">
+      <Filter>Game\Battle</Filter>
+    </ClInclude>
+    <ClInclude Include="PerfProbe.h">
+      <Filter>Engine\99. Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="TextureRenderer.h">
+      <Filter>Engine\06. Component\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Weapon.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -568,6 +580,12 @@
     </ClCompile>
     <ClCompile Include="Slow.cpp">
       <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="CoinPop.cpp">
+      <Filter>Game\Battle</Filter>
+    </ClCompile>
+    <ClCompile Include="TextureRenderer.cpp">
+      <Filter>Engine\06. Component\Renderer</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

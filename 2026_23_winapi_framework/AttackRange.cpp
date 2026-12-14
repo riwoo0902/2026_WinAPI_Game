@@ -6,9 +6,9 @@
 #include "WeaponManager.h"
 #include "Animator.h"
 
-// �׸�(32ĭ) �ȿ��� ���� 28ĭ�� �����ؼ�, �� �ٱ����� ���� ������ �µ��� Ű��� ����
+// 그림(32칸) 안에서 원이 28칸만 차지해서, 원 바깥선이 실제 범위와 맞도록 키우는 배율
 constexpr float RING_SCALE = 32.f / 28.f;
-// ������ �� ���� ��� Ŀ���� ���ƿ��� �ð��� Ŀ���� ����
+// 공격할 때 원이 잠깐 커졌다 돌아오는 시간과 커지는 정도
 constexpr float PULSE_TIME = 0.05f;
 constexpr float PULSE_SCALE = 0.1f;
 
@@ -60,7 +60,7 @@ void AttackRange::UpdateSize()
 
 void AttackRange::Render(HDC hdc)
 {
-	// �� ������ ���� ä��� (���� ���� �׵θ��� Animator�� �� ���� �׸���)
+	// 원 안쪽을 옅게 채운다 (도는 점선 테두리는 Animator가 그 위에 그린다)
 	constexpr BYTE FILL_ALPHA = 38;
 	Utils::DrawTextureAlpha(hdc, m_fillTex, GetPos(), GetSize(), FILL_ALPHA);
 }

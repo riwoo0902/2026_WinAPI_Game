@@ -22,7 +22,7 @@ void SwordWeapon::Attack(Vector2 pos)
 
     SwordAttack(pos);
 
-    // �ٸ� �������� ȸ��
+    // 다른 곳에서도 회전
     if (isAdditionalAttack)
     {
         vector<Object*> enemies = GET_SINGLE(EnemyManager)->GetAliveEnemies();
@@ -34,7 +34,7 @@ void SwordWeapon::Attack(Vector2 pos)
         }
     }
 
-    // Ȯ�������� �߰� ȸ��
+    // 확률적으로 추가 회전
     if (isExtraSpin && rand() % 100 < (int)(extraSpinChance * 100.f))
     {
         m_extraSpins.push_back({ pos, Time::GetTime() + extraSpinDelay });
@@ -45,7 +45,7 @@ void SwordWeapon::Update()
 {
     float now = Time::GetTime();
 
-    // �ð��� �� �߰� ȸ���� �̾Ƽ� ����
+    // 시간이 된 추가 회전만 뽑아서 실행
     vector<Vector2> spinPos;
     for (const ExtraSpin& spin : m_extraSpins)
     {
