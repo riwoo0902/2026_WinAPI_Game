@@ -298,9 +298,6 @@
     <ClInclude Include="YKJResource.h">
       <Filter>Game\Resource</Filter>
     </ClInclude>
-    <ClInclude Include="TextComponent.h">
-      <Filter>Game\Tree</Filter>
-    </ClInclude>
     <ClInclude Include="LineObject.h">
       <Filter>Game\Tree</Filter>
     </ClInclude>
@@ -331,6 +328,27 @@
       <Filter>Game\Weapon</Filter>
     </ClInclude>
     <ClInclude Include="GasWeapon.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="TextComponent.h">
+      <Filter>Engine\06. Component\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="PoisonArea.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="Slow.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="CoinPop.h">
+      <Filter>Game\Battle</Filter>
+    </ClInclude>
+    <ClInclude Include="PerfProbe.h">
+      <Filter>Engine\99. Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="TextureRenderer.h">
+      <Filter>Engine\06. Component\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Weapon.h">
       <Filter>Game\Weapon</Filter>
     </ClInclude>
   </ItemGroup>
@@ -522,9 +540,6 @@
     <ClCompile Include="YKJResource.cpp">
       <Filter>Game\Resource</Filter>
     </ClCompile>
-    <ClCompile Include="TextComponent.cpp">
-      <Filter>Game\Tree</Filter>
-    </ClCompile>
     <ClCompile Include="LineObject.cpp">
       <Filter>Game\Tree</Filter>
     </ClCompile>
@@ -553,6 +568,24 @@
     </ClCompile>
     <ClCompile Include="GasWeapon.cpp">
       <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="TextComponent.cpp">
+      <Filter>Engine\06. Component\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Weapon.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="PoisonArea.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="Slow.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="CoinPop.cpp">
+      <Filter>Game\Battle</Filter>
+    </ClCompile>
+    <ClCompile Include="TextureRenderer.cpp">
+      <Filter>Engine\06. Component\Renderer</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

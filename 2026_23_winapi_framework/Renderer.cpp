@@ -19,5 +19,8 @@ void Renderer::Render(HDC hdc)
 	Object* obj = GetOwner();
 	Vector2 pos = obj->GetPos();
 	Vector2 size = obj->GetSize();
-	Utils::DrawTexture(hdc, m_curTexture, pos, size);
+	if (m_alpha >= 255)
+		Utils::DrawTexture(hdc, m_curTexture, pos, size);
+	else
+		Utils::DrawTextureAlpha(hdc, m_curTexture, pos, size, m_alpha);
 }

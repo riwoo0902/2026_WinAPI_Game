@@ -31,6 +31,7 @@ void LrwResource::LoadResource()
 
 	GET_SINGLE(ResourceManager)->LoadTexture(L"SwordSpin", L"Texture\\SwordSpin.bmp");
 	GET_SINGLE(ResourceManager)->LoadTexture(L"LightningEffect", L"Texture\\Weapons\\Effect\\LightningEffect.bmp");
+	GET_SINGLE(ResourceManager)->LoadTexture(L"GasCloud", L"Texture\\Weapons\\Effect\\GasCloud.bmp");
 
 #pragma endregion
 

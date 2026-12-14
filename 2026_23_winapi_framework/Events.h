@@ -17,6 +17,13 @@ public:
 	Vector2 pos;
 };
 
+struct LightningChainEffectEvt
+{
+public:
+	Vector2 start;
+	Vector2 end;
+};
+
 struct GoldChangedEvt
 {
 

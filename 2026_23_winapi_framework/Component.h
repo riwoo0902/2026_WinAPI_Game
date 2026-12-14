@@ -17,7 +17,10 @@ public:
 public:
 	Object* GetOwner() const { return m_owner; }
 	void SetOwner(Object* owner) { m_owner = owner; }
+	int GetZOrder() { return m_zOrder; };
+	void SetZOrder(int zOrder) { m_zOrder = zOrder; };
 private:
 	Object* m_owner = nullptr;
+	int m_zOrder = 0;
 };
 

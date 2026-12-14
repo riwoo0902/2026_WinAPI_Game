@@ -13,7 +13,7 @@ void DefaultWeapon::Init()
 
 bool DefaultWeapon::CanAttack()
 {
-	return m_lastAttackTime + attackSpeed <= Time::GetTime();
+	return IsCoolTimeEnd();
 }
 
 void DefaultWeapon::Attack(Vector2 pos)

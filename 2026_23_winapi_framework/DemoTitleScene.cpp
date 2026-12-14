@@ -152,7 +152,7 @@ void DemoTitleScene::InitStartButton()
 
 	// 버튼은 눌렸을 때 실행할 함수를 등록받는 방식이라, GameStart를 부르는 함수를 만들어 넘긴다
 	Button* btn = startBtn->AddComponent<Button>();
-	btn->OnEvent.Subscribe([this]() { GameStart(); });
+	btn->OnEvent.Subscribe([this](ButtonEvt evt) { GameStart(); });
 
 	Texture* normalTex = GET_SINGLE(ResourceManager)->GetTexture(L"SignStartNormal");
 	Texture* hoverTex = GET_SINGLE(ResourceManager)->GetTexture(L"SignStartHover");
@@ -171,7 +171,7 @@ void DemoTitleScene::InitQuitButton()
 	quitBtn->SetPos({ 200, 456 });
 
 	Button* btn = quitBtn->AddComponent<Button>();
-	btn->OnEvent.Subscribe([this]() { GameQuit(); });
+	btn->OnEvent.Subscribe([this](ButtonEvt evt) { GameQuit(); });
 
 	Texture* normalTex = GET_SINGLE(ResourceManager)->GetTexture(L"SignQuitNormal");
 	Texture* hoverTex = GET_SINGLE(ResourceManager)->GetTexture(L"SignQuitHover");

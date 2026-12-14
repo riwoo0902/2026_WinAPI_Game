@@ -11,9 +11,12 @@ LineObject::LineObject()
 
 void LineObject::Render(HDC hdc)
 {
+	HPEN oldPen = nullptr;
 	if (m_usePen)
-		SelectObject(hdc, m_pen);
+		oldPen = (HPEN)SelectObject(hdc, m_pen);
 	Utils::DrawLine(hdc, m_start, m_end);
+	if (oldPen != nullptr)
+		SelectObject(hdc, oldPen);
 }
 
 void LineObject::SetLine(Vector2 start, Vector2 end)

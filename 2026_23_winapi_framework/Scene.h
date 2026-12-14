@@ -27,7 +27,6 @@ public:
 	void RemoveDeadObjects();
 	void Flush();
 	void CameraShake(Vector2 power, float duration);
-	void CameraShake(float power, float duration) { CameraShake(Vector2(power, power), duration); }
 
 protected:
 	virtual void OnUpdate() {}

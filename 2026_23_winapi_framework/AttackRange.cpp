@@ -6,9 +6,9 @@
 #include "WeaponManager.h"
 #include "Animator.h"
 
-// ±×¸²(32Ä­) ¾È¿¡¼­ ¿øÀÌ 28Ä­¸¸ Â÷ÁöÇØ¼­, ¿ø ¹Ù±ù¼±ÀÌ ½ÇÁ¦ ¹üÀ§¿Í ¸Âµµ·Ï Å°¿ì´Â ¹èÀ²
+// ê·¸ë¦¼(32ì¹¸) ì•ˆì—ì„œ ì›ì´ 28ì¹¸ë§Œ ì°¨ì§€í•´ì„œ, ì› ë°”ê¹¥ì„ ì´ ì‹¤ì œ ë²”ìœ„ì™€ ë§ë„ë¡ í‚¤ìš°ëŠ” ë°°ìœ¨
 constexpr float RING_SCALE = 32.f / 28.f;
-// °ø°İÇÒ ¶§ ¿øÀÌ Àá±ñ Ä¿Á³´Ù µ¹¾Æ¿À´Â ½Ã°£°ú Ä¿Áö´Â Á¤µµ
+// ê³µê²©í•  ë•Œ ì›ì´ ì ê¹ ì»¤ì¡Œë‹¤ ëŒì•„ì˜¤ëŠ” ì‹œê°„ê³¼ ì»¤ì§€ëŠ” ì •ë„
 constexpr float PULSE_TIME = 0.05f;
 constexpr float PULSE_SCALE = 0.1f;
 
@@ -27,6 +27,8 @@ AttackRange::AttackRange()
 void AttackRange::Update()
 {
 	SetPos(GET_MOUSEPOS / (float)SCALE);
+
+	GET_SINGLE(WeaponManager)->Update();
 
 	if (GET_KEYDOWN(Key::LBUTTON))
 	{
@@ -58,7 +60,7 @@ void AttackRange::UpdateSize()
 
 void AttackRange::Render(HDC hdc)
 {
-	// ¿ø ¾ÈÂÊÀ» ¿¶°Ô Ã¤¿î´Ù (µµ´Â Á¡¼± Å×µÎ¸®´Â Animator°¡ ±× À§¿¡ ±×¸°´Ù)
+	// ì› ì•ˆìª½ì„ ì˜…ê²Œ ì±„ìš´ë‹¤ (ë„ëŠ” ì ì„  í…Œë‘ë¦¬ëŠ” Animatorê°€ ê·¸ ìœ„ì— ê·¸ë¦°ë‹¤)
 	constexpr BYTE FILL_ALPHA = 38;
 	Utils::DrawTextureAlpha(hdc, m_fillTex, GetPos(), GetSize(), FILL_ALPHA);
 }
