@@ -8,6 +8,7 @@ void SwordWeapon::Init()
     attackSpeed = 1;
     radius = 32;
     Damage = 1;
+    AdditionalAttack = 0;
 }
 
 bool SwordWeapon::CanAttack()
@@ -21,7 +22,7 @@ void SwordWeapon::Attack(Vector2 pos)
 
     SwordAttack(pos);
 
-    // ´Ù¸¥ °÷¿¡¼­µµ È¸Àü
+    // ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È¸ï¿½ï¿½
     if (isAdditionalAttack)
     {
         vector<Object*> enemies = GET_SINGLE(EnemyManager)->GetAliveEnemies();
@@ -33,7 +34,7 @@ void SwordWeapon::Attack(Vector2 pos)
         }
     }
 
-    // È®·üÀûÀ¸·Î Ãß°¡ È¸Àü
+    // È®ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½ È¸ï¿½ï¿½
     if (isExtraSpin && rand() % 100 < (int)(extraSpinChance * 100.f))
     {
         m_extraSpins.push_back({ pos, Time::GetTime() + extraSpinDelay });
@@ -44,7 +45,7 @@ void SwordWeapon::Update()
 {
     float now = Time::GetTime();
 
-    // ½Ã°£ÀÌ µÈ Ãß°¡ È¸Àü¸¸ »Ì¾Æ¼­ ½ÇÇà
+    // ï¿½Ã°ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ß°ï¿½ È¸ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¾Æ¼ï¿½ ï¿½ï¿½ï¿½ï¿½
     vector<Vector2> spinPos;
     for (const ExtraSpin& spin : m_extraSpins)
     {

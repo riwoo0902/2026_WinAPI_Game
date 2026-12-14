@@ -3,35 +3,62 @@
 #include "SceneManager.h"
 #include "CurrencyManager.h"
 #include "Background.h"
+#include "Cloud.h"
+#include "BattleArea.h"
 #include "AttackRange.h"
 #include "Slime.h"
 #include "StatManager.h"
 #include "WeaponManager.h"
-#include "Animator.h"
-#include "Renderer.h"
-#include "DeadFlag.h"
 #include "ResourceManager.h"
+#include "EnemyManager.h"
+#include "GoldUI.h"
+#include "IrisEffect.h"
+#include "RoundIntro.h"
 
 constexpr float ROUND_TIME = 30.f;
+constexpr int MAX_ENEMY = 30;           // 화면에 동시에 있을 수 있는 슬라임 수
+const float END_WAIT_TIME = 2.f;        // GameEnd를 보여 준 뒤 메뉴로 넘어가기까지의 시간
 
 void YKJScene::Init()
 {
-	Object* bg = AddObject<Background>(Layer::BackGround);
+	Background* bg = AddObject<Background>(Layer::BackGround);
 	bg->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
 	bg->SetSize({ WINDOW_WIDTH, WINDOW_HEIGHT });
+	bg->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"BattleBackGround"));
+
+	constexpr int CLOUD_COUNT = 3;
+	for (int i = 0; i < CLOUD_COUNT; ++i)
+	{
+		Cloud* cloud = AddObject<Cloud>(Layer::BackGround);
+		cloud->SetPos(Vec2(rand() % WINDOW_WIDTH, rand() % WINDOW_HEIGHT));
+		cloud->SetSpeed(15.f + i * 5.f);
+	}
+
+	// 화면 오른쪽 위에 지금 가진 골드 표시
+	GoldUI* goldUI = AddObject<GoldUI>(Layer::UI);
+	goldUI->SetPos({ WINDOW_WIDTH - 140, 30 });
 
 	m_range = AddObject<AttackRange>(Layer::Player);
+	m_range->SetActive(false);   // 라운드 시작 연출 동안은 공격 못 하게
+
+	// 까만 화면에서 원 모양으로 열리면서 시작한다
+	// 다른 UI까지 전부 가려야 해서 같은 층에서 순서(ZOrder)를 가장 높게 준다
+	m_iris = AddObject<IrisEffect>(Layer::UI);
+	m_iris->SetZOrder(100);
+	m_iris->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
+	m_iris->Open();
+
+	// 라운드 시작 연출. 이 오브젝트가 그려지는 순간까지의 게임 화면을 확대하기 때문에
+	// 골드 표시보다는 뒤에, 화면을 여는 효과(m_iris)보다는 앞에 그려지도록 순서를 그 사이로 준다
+	m_intro = AddObject<RoundIntro>(Layer::UI);
+	m_intro->SetZOrder(50);
+	m_intro->Play(m_round);
 
 	m_spawnTimer = 0.f;
 	m_spawnCount = 0;
 	m_remainTime = ROUND_TIME;
-	m_isGameEnd = false;
-
-	m_swordEffectHandle = EventBus<SwordAttackEffectEvt>::Subscribe(
-		[this](SwordAttackEffectEvt evt) {SwordEffect(evt.pos);});
-
-	m_LightningEffectHandle = EventBus<LightningAttackEffectEvt>::Subscribe(
-		[this](LightningAttackEffectEvt evt) {LightningEffect(evt.pos);});
+	m_state = BattleState::Intro;
+	m_stateTimer = 0.f;
 }
 
 void YKJScene::OnUpdate()
@@ -62,87 +89,93 @@ void YKJScene::OnUpdate()
 	if (GET_KEYDOWN(Key::ESC))
 		GET_SINGLE(SceneManager)->LoadScene(L"Title");
 
-	if (m_isGameEnd)
+	m_stateTimer += fDT;
+
+	if (m_state == BattleState::End)
+	{
+		// 끝난 화면을 잠깐 보여 준 뒤 메뉴로 넘어간다
+		if (m_stateTimer >= END_WAIT_TIME)
+			GET_SINGLE(SceneManager)->LoadScene(L"Menu");
 		return;
+	}
+
+	if (m_state == BattleState::Intro)
+	{
+		IntroUpdate();
+		return;
+	}
 
 	m_remainTime -= fDT;
 	if (m_remainTime <= 0.f)
 	{
 		m_remainTime = 0.f;
-		m_isGameEnd = true;
+		m_state = BattleState::End;
+		m_stateTimer = 0.f;
 		m_range->SetActive(false);
 		return;
 	}
 
-	constexpr float SPAWN_TIME = 0.3f;   // 0.3초마다
+	// 잡혀서 자리가 비면 0.3초마다 하나씩 다시 채운다
+	constexpr float SPAWN_TIME = 0.3f;
 
 	m_spawnTimer += fDT;
 	if (m_spawnTimer >= SPAWN_TIME)
 	{
 		m_spawnTimer -= SPAWN_TIME;
-		SpawnEnemie();
-		++m_spawnCount;
+		if ((int)GET_SINGLE(EnemyManager)->GetEnemies().size() < MAX_ENEMY)
+			SpawnEnemie();
+	}
+}
+
+void YKJScene::IntroUpdate()
+{
+	// 화면이 멀어지기 시작할 때(연출 시작 0.3초 뒤)부터, 어두운 동안 슬라임이 따다닥 나온다
+	const float SPAWN_START_TIME = 0.3f;
+	const float BURST_SPAWN_TIME = 0.05f;   // 따다닥 나오는 간격
+
+	if (m_stateTimer >= SPAWN_START_TIME && m_spawnCount < MAX_ENEMY)
+	{
+		m_spawnTimer += fDT;
+		while (m_spawnTimer >= BURST_SPAWN_TIME && m_spawnCount < MAX_ENEMY)
+		{
+			m_spawnTimer -= BURST_SPAWN_TIME;
+			SpawnEnemie();
+			++m_spawnCount;
+		}
 	}
 
+	// 연출이 끝나서 화면이 밝아지면 그때부터 공격할 수 있고 시간이 흐른다
+	if (!m_intro->IsPlaying())
+	{
+		m_state = BattleState::Play;
+		m_stateTimer = 0.f;
+		m_spawnTimer = 0.f;
+		m_range->SetActive(true);
+	}
 }
 
 void YKJScene::OnRender(HDC hdc)
 {
 	COLORREF color = RGB(255, 255, 255);
+	Vec2 center = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
+	Vec2 screen = { WINDOW_WIDTH, WINDOW_HEIGHT };
+
+	// 라운드 시작 연출 중에는 어두운 판과 글씨를 연출이 직접 그리니까 여기서는 아무것도 쓰지 않는다
+	if (m_state == BattleState::Intro)
+		return;
+
 	Utils::DrawTextColor(hdc, { WINDOW_WIDTH / 2 - 30, 20 },
 		std::format(L"Time : {:.1f}", m_remainTime), color);
 
-	if (m_isGameEnd)
+	if (m_state == BattleState::End)
 	{
-		Utils::DrawAlpha(hdc,
-			{ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 },
-			{ WINDOW_WIDTH , WINDOW_HEIGHT },
-			RGB(0, 0, 0), 180);
-		Utils::DrawTextColor(hdc, { WINDOW_WIDTH / 2 - 30, WINDOW_HEIGHT / 2 - 8 }, L"GameEnd", color);
+		Utils::DrawAlpha(hdc, center, screen, RGB(0, 0, 0), 180);
+		Utils::DrawTextBox(hdc, center, screen, L"GameEnd", color);
 	}
-}
-
-void YKJScene::OnRelease()
-{
-	EventBus<SwordAttackEffectEvt>::UnSubscribe(m_swordEffectHandle);
-	EventBus<LightningAttackEffectEvt>::UnSubscribe(m_LightningEffectHandle);
 }
 
 void YKJScene::SpawnEnemie()
 {
 	Object* enemy = AddObject<Slime>(Layer::Enemy);
-	enemy->SetPos(Vector2(rand() % WINDOW_WIDTH, rand() % WINDOW_HEIGHT));
-}
-
-void YKJScene::SwordEffect(Vector2 pos)
-{
-	Object* effect = AddObject<Object>(Layer::Effect);
-	effect->SetPos(pos);
-
-	Animator* animator = effect->AddComponent<Animator>();
-	Animation* anim = animator->AddAnimation(L"SwordAttack", L"SwordSpin",
-		{ 0, 0 }, { 150, 150 }, { 150, 0 }, 10, 0.03f, false);
-	if (anim == nullptr)
-	{
-		effect->Destroy();
-		return;
-	}
-	anim->SetEndEvent([effect]() { effect->Destroy(); });
-	animator->Play(L"SwordAttack");
-	effect->SetSize(animator->GetFrameSize());
-}
-
-void YKJScene::LightningEffect(Vector2 pos)
-{
-	Object* effect = AddObject<Object>(Layer::Effect);
-	effect->SetPos(pos);
-
-	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(L"LightningEffect");
-	effect->SetSize({ 50, 50 });
-
-	Renderer* render = effect->AddComponent<Renderer>();
-	render->SetTexture(tex);
-
-	DeadFlag* flag = effect->AddComponent<DeadFlag>();
-	flag->SetLifeTime(0.5f);
+	enemy->SetPos(BattleArea::GetRandomPos());
 }
