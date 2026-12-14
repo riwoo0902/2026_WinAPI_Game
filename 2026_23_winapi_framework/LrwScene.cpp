@@ -11,6 +11,10 @@
 #include "Renderer.h"
 #include "DeadFlag.h"
 #include "ResourceManager.h"
+#include "LineObject.h"
+#include "SwordWeapon.h"
+#include "LightningWeapon.h"
+#include "GasWeapon.h"
 
 constexpr float ROUND_TIME = 30.f;
 
@@ -32,6 +36,17 @@ void LrwScene::Init()
 
 	m_LightningEffectHandle = EventBus<LightningAttackEffectEvt>::Subscribe(
 		[this](LightningAttackEffectEvt evt) {LightningEffect(evt.pos);});
+
+	m_LightningChainEffectHandle = EventBus<LightningChainEffectEvt>::Subscribe(
+		[this](LightningChainEffectEvt evt) {LightningChainEffect(evt.start, evt.end);});
+
+	GET_SINGLE(WeaponManager)->Reset();
+	UnlockAllWeapons();
+	BuffAllWeapons();
+
+	constexpr int START_ENEMY_COUNT = 300;
+	for (int i = 0; i < START_ENEMY_COUNT; ++i)
+		SpawnEnemie();
 }
 
 void LrwScene::OnUpdate()
@@ -74,7 +89,7 @@ void LrwScene::OnUpdate()
 		return;
 	}
 
-	constexpr float SPAWN_TIME = 0.3f;   // 0.3초마다
+	constexpr float SPAWN_TIME = 0.1f;   // 0.3초마다
 
 	m_spawnTimer += fDT;
 	if (m_spawnTimer >= SPAWN_TIME)
@@ -84,8 +99,6 @@ void LrwScene::OnUpdate()
 		++m_spawnCount;
 	}
 
-	if (GET_KEYDOWN(Key::SPACE))
-		CameraShake({200, 0}, 1);
 }
 
 void LrwScene::OnRender(HDC hdc)
@@ -108,6 +121,7 @@ void LrwScene::OnRelease()
 {
 	EventBus<SwordAttackEffectEvt>::UnSubscribe(m_swordEffectHandle);
 	EventBus<LightningAttackEffectEvt>::UnSubscribe(m_LightningEffectHandle);
+	EventBus<LightningChainEffectEvt>::UnSubscribe(m_LightningChainEffectHandle);
 }
 
 void LrwScene::SpawnEnemie()
@@ -147,4 +161,65 @@ void LrwScene::LightningEffect(Vector2 pos)
 
 	DeadFlag* flag = effect->AddComponent<DeadFlag>();
 	flag->SetLifeTime(0.5f);
+}
+
+void LrwScene::LightningChainEffect(Vector2 start, Vector2 end)
+{
+	LineObject* line = AddObject<LineObject>(Layer::Effect);
+	line->SetLine(start, end);
+	line->SetPen(GET_SINGLE(ResourceManager)->GetPen(PenType::Lightning));
+
+	DeadFlag* flag = line->AddComponent<DeadFlag>();
+	flag->SetLifeTime(0.15f);
+}
+
+// 테스트용 : 테크트리 업그레이드로 켜지는 무기 기능을 전부 켬
+void LrwScene::UnlockAllWeapons()
+{
+	auto* wm = GET_SINGLE(WeaponManager);
+
+	SwordWeapon* sword = wm->GetWeapon<SwordWeapon>(WeaponType::Sword);
+	if (sword != nullptr)
+	{
+		sword->isAdditionalAttack = true;
+		sword->isExtraSpin = true;
+	}
+
+	LightningWeapon* lightning = wm->GetWeapon<LightningWeapon>(WeaponType::Lightning);
+	if (lightning != nullptr)
+	{
+		lightning->isChain = true;
+		lightning->isAutoStrike = true;
+		lightning->isStackDamage = true;
+	}
+
+	GasWeapon* gas = wm->GetWeapon<GasWeapon>(WeaponType::Gas);
+	if (gas != nullptr)
+	{
+		gas->isDeathPool = true;
+		gas->isPoolSlow = true;
+	}
+}
+
+// 테스트용 : 모든 무기 데미지 3배, 공격 속도 5배
+void LrwScene::BuffAllWeapons()
+{
+	constexpr float DAMAGE_RATE = 3.f;
+	constexpr float ATTACK_SPEED_RATE = 5.f;
+
+	// 무기는 싱글톤이라 씬에 다시 들어올 때마다 곱해지지 않도록 한번만
+	static bool isBuffed = false;
+	if (isBuffed)
+		return;
+	isBuffed = true;
+
+	auto* wm = GET_SINGLE(WeaponManager);
+	for (int i = 0; i <= (int)WeaponType::Turret; ++i)
+	{
+		Weapon* weapon = wm->GetWeapon((WeaponType)i);
+		if (weapon == nullptr)
+			continue;
+		weapon->Damage *= DAMAGE_RATE;
+		weapon->attackSpeed *= ATTACK_SPEED_RATE;
+	}
 }

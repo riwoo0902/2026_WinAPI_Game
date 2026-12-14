@@ -208,6 +208,8 @@
     <ClInclude Include="TurretWeapon.h" />
     <ClInclude Include="UIObject.h" />
     <ClInclude Include="WeaponManager.h" />
+    <ClInclude Include="PoisonArea.h" />
+    <ClInclude Include="Slow.h" />
     <ClInclude Include="WeaponTreeScene.h" />
     <ClInclude Include="YKJResource.h" />
     <ClInclude Include="YKJScene.h" />
@@ -274,6 +276,9 @@
     <ClCompile Include="TurretWeapon.cpp" />
     <ClCompile Include="UIObject.cpp" />
     <ClCompile Include="WeaponManager.cpp" />
+    <ClCompile Include="Weapon.cpp" />
+    <ClCompile Include="PoisonArea.cpp" />
+    <ClCompile Include="Slow.cpp" />
     <ClCompile Include="WeaponTreeScene.cpp" />
     <ClCompile Include="YKJResource.cpp" />
     <ClCompile Include="YKJScene.cpp" />

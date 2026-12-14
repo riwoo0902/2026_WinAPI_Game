@@ -300,6 +300,12 @@
     <ClInclude Include="TextComponent.h">
       <Filter>Engine\06. Component\Renderer</Filter>
     </ClInclude>
+    <ClInclude Include="PoisonArea.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="Slow.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -490,6 +496,15 @@
     </ClCompile>
     <ClCompile Include="TextComponent.cpp">
       <Filter>Engine\06. Component\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Weapon.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="PoisonArea.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="Slow.cpp">
+      <Filter>Game\Weapon</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

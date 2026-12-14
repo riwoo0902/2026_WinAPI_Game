@@ -1,7 +1,6 @@
 #include "pch.h"
 #include "SwordWeapon.h"
 #include "Object.h"
-#include "Health.h"
 #include "EnemyManager.h"
 
 void SwordWeapon::Init()
@@ -9,50 +8,64 @@ void SwordWeapon::Init()
     attackSpeed = 1;
     radius = 32;
     Damage = 1;
-    AdditionalAttack = 3;
 }
 
 bool SwordWeapon::CanAttack()
 {
-    return m_lastAttackTime + attackSpeed <= Time::GetTime();
+    return IsCoolTimeEnd();
 }
 
 void SwordWeapon::Attack(Vector2 pos)
 {
     m_lastAttackTime = Time::GetTime();
 
-    vector<Object*> enemies = GET_SINGLE(EnemyManager)->GetEnemies();
-    SwordAttack(enemies, pos);
-    
-    if (AdditionalAttack <= 0) return;
+    SwordAttack(pos);
 
-    int enemieCount = enemies.size();
-
-    if (enemieCount <= 0) return;
-
-    for (int i = 0; i < AdditionalAttack; ++i)
+    // 다른 곳에서도 회전
+    if (isAdditionalAttack)
     {
-        int j = rand() % enemieCount;
-        SwordAttack(enemies, enemies[j]->GetPos());
+        vector<Object*> enemies = GET_SINGLE(EnemyManager)->GetAliveEnemies();
+        int enemyCount = (int)enemies.size();
+        for (int i = 0; i < AdditionalAttack && enemyCount > 0; ++i)
+        {
+            int j = rand() % enemyCount;
+            SwordAttack(enemies[j]->GetPos());
+        }
+    }
+
+    // 확률적으로 추가 회전
+    if (isExtraSpin && rand() % 100 < (int)(extraSpinChance * 100.f))
+    {
+        m_extraSpins.push_back({ pos, Time::GetTime() + extraSpinDelay });
     }
 }
 
-void SwordWeapon::SwordAttack(vector<Object*>& enemies, Vector2 pos)
+void SwordWeapon::Update()
 {
-    for (Object* enemy : enemies)
+    float now = Time::GetTime();
+
+    // 시간이 된 추가 회전만 뽑아서 실행
+    vector<Vector2> spinPos;
+    for (const ExtraSpin& spin : m_extraSpins)
     {
-        if (enemy->IsDead() || !enemy->IsActive())
-            continue;
-        if (!Math::InCircle(pos, radius,
-            enemy->GetPos(), enemy->GetSize().x / 2))
-            continue;
-
-        Health* health = enemy->GetComponent<Health>();
-        if (health == nullptr || health->IsDead())
-            continue;
-
-        health->TakeDamage(Damage);
+        if (spin.time <= now)
+            spinPos.push_back(spin.pos);
     }
+    std::erase_if(m_extraSpins, [now](const ExtraSpin& spin) { return spin.time <= now; });
+
+    for (Vector2 pos : spinPos)
+        SwordAttack(pos);
+}
+
+void SwordWeapon::Reset()
+{
+    m_lastAttackTime = -1000.f;
+    m_extraSpins.clear();
+}
+
+void SwordWeapon::SwordAttack(Vector2 pos)
+{
+    CircleAttack(pos, radius, Damage);
 
     EventBus<SwordAttackEffectEvt>::Raise({ pos });
 }

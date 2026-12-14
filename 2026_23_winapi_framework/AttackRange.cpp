@@ -18,6 +18,8 @@ void AttackRange::Update()
 {
 	SetPos(GET_MOUSEPOS / (float)SCALE);
 
+	GET_SINGLE(WeaponManager)->Update();
+
 	//float range = GET_SINGLE(StatManager)->Get(StatType::Range);
 	float weaponRadius = GET_SINGLE(WeaponManager)->GetCurWeapon()->radius;
 	m_baseSize = { weaponRadius * 2, weaponRadius * 2 };

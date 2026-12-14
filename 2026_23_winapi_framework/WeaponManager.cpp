@@ -27,6 +27,19 @@ void WeaponManager::Init()
 	curWeapon = WeaponType::Sword;
 }
 
+void WeaponManager::Update()
+{
+	Weapon* currentWeapon = GetCurWeapon();
+	if (currentWeapon != nullptr)
+		currentWeapon->Update();
+}
+
+void WeaponManager::Reset()
+{
+	for (auto& [type, weapon] : weapons)
+		weapon->Reset();
+}
+
 void WeaponManager::Release()
 {
 	weapons.clear();

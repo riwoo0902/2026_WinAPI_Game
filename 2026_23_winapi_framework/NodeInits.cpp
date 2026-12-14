@@ -24,12 +24,14 @@ void NodeInits::InitTechTreeNodes(TechTreeScene* scene)
 	TechTreeNode* node2 = CreateNode(scene,
 		center + Vector2{ 200, 0 }, L"공격력 증가", []()
 		{
-		
+
+
 		});
 
 	TechTreeNode* node3 = CreateNode(scene,
 		center + Vector2{ 0, 200 }, L"범위 증가", []()
 		{
+
 
 		});
 
@@ -37,12 +39,14 @@ void NodeInits::InitTechTreeNodes(TechTreeScene* scene)
 		center + Vector2{ 400, 0 }, L"뭐하지", []()
 		{
 
+
 		});
 
 	TechTreeNode* node5 = CreateNode(scene,
 		center + Vector2{ 600, 0 }, L"테스트 5", []()
 		{
-			
+
+
 		});
 
 	CreateLine(scene, node, node2);

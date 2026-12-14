@@ -5,6 +5,7 @@
 #include "Health.h"
 #include "EnemyManager.h"
 #include "CurrencyManager.h"
+#include "Slow.h"
 
 Slime::Slime()
 {
@@ -64,7 +65,12 @@ void Slime::Update()
 		return;
 	}
 
-	Translate(dir.Normalized() * SPEED * fDT);
+	float speed = SPEED;
+	Slow* slow = GetComponent<Slow>();
+	if (slow != nullptr)
+		speed *= slow->GetSpeedRate();
+
+	Translate(dir.Normalized() * speed * fDT);
 	m_animator->SetFlipX(dir.x < 0.f);
 }
 

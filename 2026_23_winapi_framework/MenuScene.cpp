@@ -18,7 +18,8 @@ void MenuScene::Init()
 void MenuScene::OnUpdate()
 {
 
-
+	if (GET_KEYDOWN(Key::F2))
+		GET_SINGLE(SceneManager)->LoadScene(L"LRW");
 
 }
 
