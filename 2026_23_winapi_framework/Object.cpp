@@ -8,6 +8,7 @@ Object::Object()
 	, m_active(true)
 	, isCheckUIObject(false)
 	, isUIObject(false)
+	, m_id(CreateId())
 {
 	
 }

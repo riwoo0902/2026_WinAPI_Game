@@ -24,7 +24,7 @@ void PoisonArea::Update()
 		return;
 	}
 
-	GasWeapon* gas = GET_SINGLE(WeaponManager)->GetWeapon<GasWeapon>(WeaponType::Gas);
+	GasWeapon* gas = GET_SINGLE(WeaponManager)->gas;
 	if (gas == nullptr)
 		return;
 

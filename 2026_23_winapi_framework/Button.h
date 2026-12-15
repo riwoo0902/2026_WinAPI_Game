@@ -3,7 +3,7 @@
 #include "IUIObject.h"
 #include "Action.h"
 
-class Button : public Component, public IUIObject
+class Button : public Component
 {
 public:
 	~Button() override;

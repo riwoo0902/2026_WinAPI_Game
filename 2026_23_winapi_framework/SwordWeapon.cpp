@@ -2,6 +2,9 @@
 #include "SwordWeapon.h"
 #include "Object.h"
 #include "EnemyManager.h"
+#include "SceneManager.h"
+#include "Scene.h"
+#include "Animator.h"
 
 void SwordWeapon::Init()
 {
@@ -68,5 +71,27 @@ void SwordWeapon::SwordAttack(Vector2 pos)
 {
     CircleAttack(pos, radius, Damage);
 
-    EventBus<SwordAttackEffectEvt>::Raise({ pos });
+    SpawnSwordEffect(pos);
+}
+
+void SwordWeapon::SpawnSwordEffect(Vector2 pos)
+{
+    Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
+    if (scene == nullptr)
+        return;
+
+    Object* effect = scene->AddObject<Object>(Layer::Effect);
+    effect->SetPos(pos);
+
+    Animator* animator = effect->AddComponent<Animator>();
+    Animation* anim = animator->AddAnimation(L"SwordAttack", L"SwordSpin",
+        { 0, 0 }, { 150, 150 }, { 150, 0 }, 10, 0.03f, false);
+    if (anim == nullptr)
+    {
+        effect->Destroy();
+        return;
+    }
+    anim->SetEndEvent([effect]() { effect->Destroy(); });
+    animator->Play(L"SwordAttack");
+    effect->SetSize(animator->GetFrameSize());
 }

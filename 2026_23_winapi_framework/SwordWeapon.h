@@ -14,6 +14,7 @@ public:
 	void Reset() override;
 private:
 	void SwordAttack(Vector2 pos);
+	void SpawnSwordEffect(Vector2 pos);
 public:
 	// 한번 돌 때 다른 곳(랜덤 적 위치)에서도 회전
 	bool isAdditionalAttack = false;

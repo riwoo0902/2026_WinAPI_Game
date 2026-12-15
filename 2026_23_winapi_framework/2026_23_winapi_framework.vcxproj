@@ -169,7 +169,6 @@
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="SwordWeapon.h" />
     <ClInclude Include="TechTreeNode.h" />
-    <ClInclude Include="TechTreeScene.h" />
     <ClInclude Include="TestEnemy.h" />
     <ClInclude Include="Slime.h" />
     <ClInclude Include="StatManager.h" />
@@ -200,6 +199,7 @@
     <ClInclude Include="GDISelector.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="MenuScene.h" />
+    <ClInclude Include="WeaponSlot.h" />
     <ClInclude Include="Object.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Resource.h" />
@@ -222,9 +222,11 @@
     <ClInclude Include="PerfProbe.h" />
     <ClInclude Include="TextureRenderer.h" />
     <ClInclude Include="TurretWeapon.h" />
+    <ClInclude Include="Turret.h" />
+    <ClInclude Include="TurretMine.h" />
+    <ClInclude Include="TurretBullet.h" />
     <ClInclude Include="PoisonArea.h" />
     <ClInclude Include="Slow.h" />
-    <ClInclude Include="WeaponTreeScene.h" />
     <ClInclude Include="YKJResource.h" />
     <ClInclude Include="YKJScene.h" />
     <ClInclude Include="Utils.h" />
@@ -257,7 +259,6 @@
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="SwordWeapon.cpp" />
     <ClCompile Include="TechTreeNode.cpp" />
-    <ClCompile Include="TechTreeScene.cpp" />
     <ClCompile Include="TestEnemy.cpp" />
     <ClCompile Include="Slime.cpp" />
     <ClCompile Include="StatManager.cpp" />
@@ -281,6 +282,7 @@
     <ClCompile Include="LrwScene.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MenuScene.cpp" />
+    <ClCompile Include="WeaponSlot.cpp" />
     <ClCompile Include="Object.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -304,8 +306,10 @@
     <ClCompile Include="Slow.cpp" />
     <ClCompile Include="TextureRenderer.cpp" />
     <ClCompile Include="TurretWeapon.cpp" />
+    <ClCompile Include="Turret.cpp" />
+    <ClCompile Include="TurretMine.cpp" />
+    <ClCompile Include="TurretBullet.cpp" />
     <ClCompile Include="Weapon.cpp" />
-    <ClCompile Include="WeaponTreeScene.cpp" />
     <ClCompile Include="YKJResource.cpp" />
     <ClCompile Include="YKJScene.cpp" />
     <ClCompile Include="Utils.cpp" />

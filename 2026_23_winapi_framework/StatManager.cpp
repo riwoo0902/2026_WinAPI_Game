@@ -1,8 +1,8 @@
 #include "pch.h"
 #include "StatManager.h"
 
-// 한 단계에 오르는 양 (Damage, AttackSpeed, Range, ExtraSpinChance, OtherSpinCount 순서)
-constexpr float UPGRADE_VALUE[(int)StatType::END] = { 1.f, 0.5f, 8.f, 0.1f, 1.f };
+// 한 단계에 오르는 양 (SlimeSpawnSpeed, StartSlimeCount, GoldGain, Range, AttackSpeed, Damage, RoundTime 순서)
+constexpr float UPGRADE_VALUE[(int)StatType::END] = { 1.f, 10.f, 0.1f, 0.2f, 0.2f, 1.f, 1.f };
 
 void StatManager::Set(StatType type, float value)
 {

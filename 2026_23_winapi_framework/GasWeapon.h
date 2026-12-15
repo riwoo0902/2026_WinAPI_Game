@@ -18,7 +18,7 @@ public:
 
 	// 깔린 독가스 유지 시간 (독 남는 잔상)
 	float gasDuration = 2.f;
-
+		
 	// 독으로 죽은 적이 그 자리에 독가스 장판을 남김
 	bool isDeathPool = false;
 

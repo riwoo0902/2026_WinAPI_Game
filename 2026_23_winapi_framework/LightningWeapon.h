@@ -18,6 +18,8 @@ private:
 	void Strike(Vector2 pos);
 	void Chain(Object* start, vector<Object*>& hitEnemies);
 	void AddStack(int hitCount);
+	void SpawnStrikeEffect(Vector2 pos);
+	void SpawnChainEffect(Vector2 start, Vector2 end);
 public:
 	// 연쇄 공격 (맞은 적에서 가까운 적에게 튕김)
 	bool isChain = false;
