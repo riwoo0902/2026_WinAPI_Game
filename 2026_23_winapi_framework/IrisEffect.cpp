@@ -1,5 +1,7 @@
 #include "pch.h"
 #include "IrisEffect.h"
+#include "ResourceManager.h"
+#include "Texture.h"
 
 // 닫히는 순서: 작은 원이 될 때까지 줄어든다 → 살짝 부푼다 → 한 번에 닫힌다 → 까만 화면으로 잠깐 있는다
 // 단계가 바뀌는 순간마다 속도가 0이 되게 해서, 움직임이 뚝 끊기지 않고 이어진다
@@ -13,10 +15,8 @@ const float PLAY_TIME = SHRINK_TIME + SWELL_TIME + SNAP_TIME;
 // 작은 원의 반지름과, 거기서 부풀어 커지는 크기
 const float HOLD_RADIUS = 94.f;
 const float SWELL_SIZE = 30.f;
-// 화면을 덮는 막의 색
+// 화면을 덮는 막의 색 (구멍 그림 iris_hole.bmp의 바탕색과 같아야 이어져 보인다)
 const COLORREF IRIS_COLOR = RGB(16, 14, 28);
-// 원 테두리의 계단 한 칸 크기 (작을수록 원이 줄어들 때 테두리가 덜 덜컥거린다)
-const int PIXEL_SIZE = 2;
 
 void IrisEffect::Update()
 {
@@ -74,42 +74,28 @@ void IrisEffect::Render(HDC hdc)
 	if (m_state == State::None)
 		return;
 
-	// 화면을 PIXEL_SIZE 높이의 가로줄로 나눠서, 줄마다 원 바깥 부분만 칠한다
-	// 줄 단위로 끊어서 칠하기 때문에 원 테두리가 도트처럼 계단 모양이 된다
+	// 가운데가 동그랗게 뚫린 그림을 원의 중심에 그린다
+	// 그림 안에서 구멍이 그림에 꽉 차게 그려져 있어서, 그림 한 변의 길이 = 구멍의 지름 = 반지름 * 2
+	// 그래서 반지름이 줄어들면 그림도 같이 작게 그려지고, 구멍도 그만큼 작아진다
 	Vec2 center = GetPos();
+	Vec2 size = { m_radius * 2.f, m_radius * 2.f };
+
+	// 구멍 부분은 투명색(분홍)으로 칠해져 있어서 그려지지 않고, 그 자리로 뒤의 게임 화면이 보인다
+	Texture* holeTex = GET_SINGLE(ResourceManager)->GetTexture(L"IrisHole");
+	Utils::DrawTexture(hdc, holeTex, center, size);
+
+	// 그림이 덮지 못한 바깥쪽을 그림 바탕과 같은 색 사각형 4개로 채운다
+	RECT hole = Utils::MakeRect(center, size);   // 그림이 그려진 자리
+	RECT topRect = { 0, 0, WINDOW_WIDTH, hole.top };
+	RECT bottomRect = { 0, hole.bottom, WINDOW_WIDTH, WINDOW_HEIGHT };
+	RECT leftRect = { 0, hole.top, hole.left, hole.bottom };
+	RECT rightRect = { hole.right, hole.top, WINDOW_WIDTH, hole.bottom };
+
 	HBRUSH brush = ::CreateSolidBrush(IRIS_COLOR);
-
-	for (int y = 0; y < WINDOW_HEIGHT; y += PIXEL_SIZE)
-	{
-		// 이 줄의 가운데 높이가 원의 중심에서 세로로 얼마나 떨어져 있는지
-		float dy = (y + PIXEL_SIZE / 2.f) - center.y;
-
-		// 원보다 위나 아래에 있는 줄은 통째로 칠한다
-		if (std::fabs(dy) >= m_radius)
-		{
-			RECT row = { 0, y, WINDOW_WIDTH, y + PIXEL_SIZE };
-			::FillRect(hdc, &row, brush);
-			continue;
-		}
-
-		// 원이 이 줄을 지나가는 폭의 절반 (피타고라스: 반지름² = 가로² + 세로²)
-		float halfWidth = std::sqrt(m_radius * m_radius - dy * dy);
-
-		// 원의 왼쪽 끝과 오른쪽 끝을 PIXEL_SIZE 칸에 맞춘다 (정수 나눗셈으로 나머지를 버림)
-		int left = ((int)(center.x - halfWidth) / PIXEL_SIZE) * PIXEL_SIZE;
-		int right = ((int)(center.x + halfWidth) / PIXEL_SIZE + 1) * PIXEL_SIZE;
-
-		if (left > 0)
-		{
-			RECT leftRect = { 0, y, left, y + PIXEL_SIZE };
-			::FillRect(hdc, &leftRect, brush);
-		}
-		if (right < WINDOW_WIDTH)
-		{
-			RECT rightRect = { right, y, WINDOW_WIDTH, y + PIXEL_SIZE };
-			::FillRect(hdc, &rightRect, brush);
-		}
-	}
+	::FillRect(hdc, &topRect, brush);
+	::FillRect(hdc, &bottomRect, brush);
+	::FillRect(hdc, &leftRect, brush);
+	::FillRect(hdc, &rightRect, brush);
 
 	// 만든 브러시는 다 쓰고 나서 지워 준다
 	::DeleteObject(brush);

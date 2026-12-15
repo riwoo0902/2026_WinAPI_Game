@@ -2,6 +2,7 @@
 #include "DemoTitleScene.h"
 #include "SceneManager.h"
 #include "ResourceManager.h"
+#include "SoundManager.h"
 #include "EnemyManager.h"
 #include "Background.h"
 #include "BattleArea.h"
@@ -28,6 +29,11 @@ const int PANEL_WIDTH = WINDOW_WIDTH * 45 / 100;
 const COLORREF PANEL_COLOR = RGB(16, 20, 40);
 const BYTE PANEL_ALPHA = 166;
 
+// 공격 소리를 동시에 몇 겹까지 낼지
+const int ATTACK_SOUND_COUNT = 3;
+// 배경음악 크기 (0 ~ 1), 공격 소리가 묻히지 않게 절반으로 줄여 둔다
+const float BGM_VOLUME = 0.5f;
+
 // 슬라임이 화면 끝이나 판에 바짝 붙지 않게 두는 여백 (맵 좌표)
 const float AREA_MARGIN = 20.f;
 // 처음 깔아 두는 수, 전체 최대 수
@@ -53,6 +59,7 @@ void DemoTitleScene::Init()
 	InitStartButton();
 	InitQuitButton();
 	InitIris();
+	InitSound();
 
 	m_dropTimer = 0.f;
 }
@@ -78,6 +85,9 @@ void DemoTitleScene::OnRelease()
 {
 	// 다른 씬에서는 슬라임이 다시 화면 전체를 다니도록 되돌려 놓는다
 	BattleArea::ResetBounds();
+
+	// 타이틀을 떠날 때 배경음악을 끈다
+	GET_SINGLE(SoundManager)->StopBGM();
 }
 
 void DemoTitleScene::InitCamera()
@@ -137,7 +147,7 @@ void DemoTitleScene::InitPanel()
 void DemoTitleScene::InitGameTitleImage()
 {
 	UIObject* gameTitle = AddObject<UIObject>(Layer::UI);
-	gameTitle->SetSize({ 504, 196 });
+	gameTitle->SetSize({ 436, 248 });
 	gameTitle->SetPos({ PANEL_WIDTH / 2, 185 });
 
 	Renderer* titleRender = gameTitle->AddComponent<Renderer>();
@@ -152,7 +162,7 @@ void DemoTitleScene::InitStartButton()
 
 	// 버튼은 눌렸을 때 실행할 함수를 등록받는 방식이라, GameStart를 부르는 함수를 만들어 넘긴다
 	Button* btn = startBtn->AddComponent<Button>();
-	btn->OnEvent.Subscribe([this]() { GameStart(); });
+	btn->OnEvent.Subscribe([this](ButtonEvt evt) { GameStart(); });
 
 	Texture* normalTex = GET_SINGLE(ResourceManager)->GetTexture(L"SignStartNormal");
 	Texture* hoverTex = GET_SINGLE(ResourceManager)->GetTexture(L"SignStartHover");
@@ -171,7 +181,7 @@ void DemoTitleScene::InitQuitButton()
 	quitBtn->SetPos({ 200, 456 });
 
 	Button* btn = quitBtn->AddComponent<Button>();
-	btn->OnEvent.Subscribe([this]() { GameQuit(); });
+	btn->OnEvent.Subscribe([this](ButtonEvt evt) { GameQuit(); });
 
 	Texture* normalTex = GET_SINGLE(ResourceManager)->GetTexture(L"SignQuitNormal");
 	Texture* hoverTex = GET_SINGLE(ResourceManager)->GetTexture(L"SignQuitHover");
@@ -189,6 +199,17 @@ void DemoTitleScene::InitIris()
 	m_iris = AddObject<IrisEffect>(Layer::UI);
 	m_iris->SetZOrder(100);
 	m_iris->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });   // 화면 한가운데로 모이며 닫힌다
+}
+
+void DemoTitleScene::InitSound()
+{
+	// 자동 공격할 때 나는 소리를 "TitleAttack"이라는 이름으로 등록한다
+	// 이미 등록된 이름이면 Load가 그냥 넘어가서, 타이틀로 다시 돌아와도 문제없다
+	GET_SINGLE(SoundManager)->Load("TitleAttack", L"Sound\\title_attack.wav", false, ATTACK_SOUND_COUNT);
+
+	// 배경음악은 등록 없이 파일 경로로 바로 틀고, 끝나면 알아서 처음부터 다시 나온다
+	GET_SINGLE(SoundManager)->SetBGMVolume(BGM_VOLUME);
+	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\title_bgm.ogg");
 }
 
 void DemoTitleScene::DropSlimes()

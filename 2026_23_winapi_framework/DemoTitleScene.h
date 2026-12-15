@@ -21,6 +21,7 @@ private:
 	void InitStartButton();
 	void InitQuitButton();
 	void InitIris();
+	void InitSound();
 private:
 	void DropSlimes();
 	void GameStart();

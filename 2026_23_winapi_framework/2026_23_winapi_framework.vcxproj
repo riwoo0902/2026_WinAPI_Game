@@ -150,7 +150,6 @@
     <ClInclude Include="DefaultWeapon.h" />
     <ClInclude Include="Health.h" />
     <ClInclude Include="BoxCollider.h" />
-    <ClInclude Include="Bullet.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="CircleCollider.h" />
     <ClInclude Include="Collider.h" />
@@ -169,6 +168,12 @@
     <ClInclude Include="Rigidbody.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="SwordWeapon.h" />
+    <ClInclude Include="DeadFlag.h" />
+    <ClInclude Include="Events.h" />
+    <ClInclude Include="GasWeapon.h" />
+    <ClInclude Include="LightningWeapon.h" />
+    <ClInclude Include="TurretWeapon.h" />
+    <ClInclude Include="WeaponTreeScene.h" />
     <ClInclude Include="TechTreeNode.h" />
     <ClInclude Include="TechTreeScene.h" />
     <ClInclude Include="TestEnemy.h" />
@@ -180,7 +185,6 @@
     <ClInclude Include="LrwScene.h" />
     <ClInclude Include="Math.h" />
     <ClInclude Include="ICollisionable.h" />
-    <ClInclude Include="Enemy.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="Formation.h" />
     <ClInclude Include="Background.h" />
@@ -199,18 +203,15 @@
     <ClInclude Include="SpinEffect.h" />
     <ClInclude Include="HitParticle.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="GameScene.h" />
     <ClInclude Include="GDISelector.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="MenuScene.h" />
     <ClInclude Include="Object.h" />
     <ClInclude Include="pch.h" />
-    <ClInclude Include="Player.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="ResourceManager.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneManager.h" />
-    <ClInclude Include="Splash.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="Test.h" />
     <ClInclude Include="TextComponent.h" />
@@ -218,7 +219,6 @@
     <ClInclude Include="Time.h" />
     <ClInclude Include="TitleScene.h" />
     <ClInclude Include="UIObject.h" />
-    <ClInclude Include="Weapon.h" />
     <ClInclude Include="WeaponManager.h" />
     <ClInclude Include="YKJResource.h" />
     <ClInclude Include="YKJScene.h" />
@@ -227,14 +227,12 @@
     <ClInclude Include="Window.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Action.cpp" />
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="Animator.cpp" />
     <ClCompile Include="BoolSystem.cpp" />
     <ClCompile Include="DefaultWeapon.cpp" />
     <ClCompile Include="Health.cpp" />
     <ClCompile Include="BoxCollider.cpp" />
-    <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="CircleCollider.cpp" />
     <ClCompile Include="Collider.cpp" />
@@ -253,13 +251,16 @@
     <ClCompile Include="Rigidbody.cpp" />
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="SwordWeapon.cpp" />
+    <ClCompile Include="DeadFlag.cpp" />
+    <ClCompile Include="GasWeapon.cpp" />
+    <ClCompile Include="LightningWeapon.cpp" />
+    <ClCompile Include="TurretWeapon.cpp" />
+    <ClCompile Include="WeaponTreeScene.cpp" />
     <ClCompile Include="TechTreeNode.cpp" />
     <ClCompile Include="TechTreeScene.cpp" />
     <ClCompile Include="TestEnemy.cpp" />
     <ClCompile Include="Slime.cpp" />
     <ClCompile Include="StatManager.cpp" />
-    <ClCompile Include="Enemy.cpp" />
-    <ClCompile Include="EventBus.cpp" />
     <ClCompile Include="Formation.cpp" />
     <ClCompile Include="Background.cpp" />
     <ClCompile Include="Cloud.cpp" />
@@ -275,7 +276,6 @@
     <ClCompile Include="Sword.cpp" />
     <ClCompile Include="SpinEffect.cpp" />
     <ClCompile Include="HitParticle.cpp" />
-    <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="GDISelector.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="LrwScene.cpp" />
@@ -286,11 +286,9 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Player.cpp" />
     <ClCompile Include="ResourceManager.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneManager.cpp" />
-    <ClCompile Include="Splash.cpp" />
     <ClCompile Include="Test.cpp" />
     <ClCompile Include="TextComponent.cpp" />
     <ClCompile Include="Texture.cpp" />

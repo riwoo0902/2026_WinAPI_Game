@@ -2,6 +2,7 @@
 #include "AutoAttackRange.h"
 #include "EnemyManager.h"
 #include "WeaponManager.h"
+#include "SoundManager.h"
 
 // 목표까지 남은 거리 중 1초에 다가가는 비율 (클수록 빨리 따라붙는다)
 const float FOLLOW_RATE = 4.f;
@@ -9,6 +10,8 @@ const float FOLLOW_RATE = 4.f;
 const float AIM_TIME = 0.2f;
 // 때린 뒤 쉬는 시간
 const float REST_TIME = 0.7f;
+// 공격 소리 크기 (0 ~ 1)
+const float ATTACK_VOLUME = 1.f;
 
 void AutoAttackRange::Update()
 {
@@ -67,6 +70,8 @@ void AutoAttackRange::AimUpdate()
 	if (!GET_SINGLE(WeaponManager)->TryAttack(GetPos()))
 		return;
 
+	// 소리는 DemoTitleScene::InitSound에서 등록해 둔 것을 이름으로 찾아서 튼다
+	GET_SINGLE(SoundManager)->Play("TitleAttack", ATTACK_VOLUME);
 	StartPulse();
 	m_target = nullptr;
 	m_timer = 0.f;

@@ -18,4 +18,5 @@ void YKJResource::LoadResource()
 	GET_SINGLE(ResourceManager)->LoadTexture(L"SignQuitHover", L"Texture\\sign_quit_hover.bmp");
 	GET_SINGLE(ResourceManager)->LoadTexture(L"RoundText", L"Texture\\round_text.bmp");
 	GET_SINGLE(ResourceManager)->LoadTexture(L"RoundDigits", L"Texture\\round_digits.bmp");
+	GET_SINGLE(ResourceManager)->LoadTexture(L"IrisHole", L"Texture\\iris_hole.bmp");
 }

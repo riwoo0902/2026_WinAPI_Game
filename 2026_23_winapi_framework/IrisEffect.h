@@ -3,7 +3,7 @@
 #include "IUIObject.h"
 
 // 화면이 원 모양으로 닫히거나 열리는 전환 효과
-// 가운데에 동그란 구멍이 뚫린 검은 막을 그리고, 구멍의 반지름을 바꾼다
+// 가운데에 동그란 구멍이 뚫린 그림(iris_hole.bmp)을 그리고, 그 그림의 크기를 바꿔서 구멍을 줄이거나 키운다
 class IrisEffect :
     public Object, public IUIObject
 {
