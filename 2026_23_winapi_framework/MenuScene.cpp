@@ -12,6 +12,8 @@
 
 // 가장 바깥 노드에서 이만큼 더 끌어서 볼 수 있다 (노드 반 크기 + 비용 글씨 + 여백)
 const float TREE_VIEW_MARGIN = 150.f;
+// 위에서 구한 범위를 상하좌우로 이만큼씩 더 넓힌다
+const float TREE_EXTRA_SPACE = 500.f;
 
 const Vector2 BATTLE_BTN_POS = { WINDOW_WIDTH / 2, 660 };
 const Vector2 BATTLE_BTN_SIZE = { 200, 100 };
@@ -36,7 +38,7 @@ void MenuScene::OnUpdate()
 
 	// 테스트용 : F3을 누르면 골드 50
 	if (GET_KEYDOWN(Key::F3))
-		GET_SINGLE(CurrencyManager)->Add(CurrencyType::Gold, 50);
+		GET_SINGLE(CurrencyManager)->Add(CurrencyType::Gold, 500);
 
 	TechTreeDragUpdate();
 }
@@ -77,6 +79,10 @@ void MenuScene::InitTechTree()
 		m_camMax.x = std::max(m_camMax.x, pos.x + TREE_VIEW_MARGIN - WINDOW_WIDTH);
 		m_camMax.y = std::max(m_camMax.y, pos.y + TREE_VIEW_MARGIN - WINDOW_HEIGHT);
 	}
+
+	Vector2 extra = { TREE_EXTRA_SPACE, TREE_EXTRA_SPACE };
+	m_camMin = m_camMin - extra;
+	m_camMax = m_camMax + extra;
 }
 
 void MenuScene::InitBattleBtn()
