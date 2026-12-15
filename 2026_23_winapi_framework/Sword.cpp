@@ -20,11 +20,10 @@ void Sword::Update()
 
 void Sword::Attack(Vec2 pos)
 {
-	auto* stat = GET_SINGLE(StatManager);
 	Spin(pos, false);
 
 	// 다른 곳에서도 회전
-	int count = (int)stat->Get(StatType::OtherSpinCount);
+	int count = m_otherSpinCount;
 	const vector<Object*>& enemies = GET_SINGLE(EnemyManager)->GetEnemies();
 	for (int i = 0; i < count && !enemies.empty(); ++i)
 	{
@@ -34,7 +33,7 @@ void Sword::Attack(Vec2 pos)
 
 	// 확률적으로 추가 회전
 	constexpr float EXTRA_DELAY = 0.15f;
-	float chance = stat->Get(StatType::ExtraSpinChance);
+	float chance = m_extraSpinChance;
 	if (rand() % 100 < (int)(chance * 100.f))
 	{
 		m_isExtra = true;

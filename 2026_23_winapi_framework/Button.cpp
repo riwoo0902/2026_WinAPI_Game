@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Button.h"
 #include "Object.h"
+#include "SceneManager.h"
 
 Button::~Button()
 {
@@ -10,7 +11,18 @@ Button::~Button()
 void Button::Update()
 {
 	Object* owner = GetOwner();
-	isHover = Math::InBox(owner->GetPos(), owner->GetSize(), Input::GetMousePos());
+	Vector2 mouse = Input::GetMousePos();
+
+	// UIObject가 아닌 오브젝트는 카메라를 따라 그려지니, 마우스 위치도 카메라 기준으로 바꿔서 본다
+	
+	if (!owner->IsUIObject())
+	{
+		Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
+		mouse.x = (mouse.x + scene->cameraPos.x) / scene->cameraZoom.x;
+		mouse.y = (mouse.y + scene->cameraPos.y) / scene->cameraZoom.y;
+	}
+
+	isHover = Math::InBox(owner->GetPos(), owner->GetSize(), mouse);
 	if (isHover && Input::GetKeyDown(Key::LBUTTON))
 	{
 		isClick = true;

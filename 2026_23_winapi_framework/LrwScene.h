@@ -8,6 +8,15 @@ public:
     void Init() override;
     void OnUpdate() override;
     void OnRender(HDC hdc) override;
-    void OnRelease() override;
+private:
+    void SpawnEnemie();
+    void UnlockAllWeapons();
+    void BuffAllWeapons();
+private:
+    float m_spawnTimer = 0.f;
+    int m_spawnCount = 0;
+    float m_remainTime = 0.f;
+    bool m_isGameEnd = false;
+    float m_endTimer = 0.f;
+    Object* m_range = nullptr;
 };
-

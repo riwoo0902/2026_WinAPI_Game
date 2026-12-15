@@ -31,6 +31,11 @@ void LrwResource::LoadResource()
 
 	GET_SINGLE(ResourceManager)->LoadTexture(L"SwordSpin", L"Texture\\SwordSpin.bmp");
 	GET_SINGLE(ResourceManager)->LoadTexture(L"LightningEffect", L"Texture\\Weapons\\Effect\\LightningEffect.bmp");
+	GET_SINGLE(ResourceManager)->LoadTexture(L"GasCloud", L"Texture\\Weapons\\Effect\\GasCloud.bmp");
+	GET_SINGLE(ResourceManager)->LoadTexture(L"Turret", L"Texture\\Weapons\\Turret\\Turret.bmp");
+	GET_SINGLE(ResourceManager)->LoadTexture(L"TurretMine", L"Texture\\Weapons\\Turret\\TurretMine.bmp");
+	GET_SINGLE(ResourceManager)->LoadTexture(L"TurretBullet", L"Texture\\Weapons\\Turret\\TurretBullet.bmp");
+	GET_SINGLE(ResourceManager)->LoadTexture(L"MineExplosion", L"Texture\\Weapons\\Turret\\MineExplosion.bmp");
 
 #pragma endregion
 

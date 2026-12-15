@@ -74,6 +74,15 @@ public:
 	void SetLayer(Layer layer) { m_layer = layer; }
 	bool IsDead() const { return m_dead; }
 	void Destroy() { m_dead = true; }
+	UINT GetId() { return m_id; }
+private:
+	static UINT CreateId()
+	{
+		static UINT newId = 0;
+		return ++newId;
+	}
+public:
+	bool operator < (Object* other) { return GetId() < other->GetId(); }
 private:
 	bool m_dead = false;
 	Layer m_layer;
@@ -83,6 +92,7 @@ private:
 	bool m_active;
 	Vec2 m_pos;
 	Vec2 m_size;
+	UINT m_id;
 public:
 	bool IsUIObject();
 private:

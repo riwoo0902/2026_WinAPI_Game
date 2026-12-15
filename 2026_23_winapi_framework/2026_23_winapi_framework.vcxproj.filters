@@ -265,6 +265,9 @@
     <ClInclude Include="MenuScene.h">
       <Filter>Game\Menu</Filter>
     </ClInclude>
+    <ClInclude Include="WeaponSlot.h">
+      <Filter>Game\Menu</Filter>
+    </ClInclude>
     <ClInclude Include="Renderer.h">
       <Filter>Engine\06. Component\Renderer</Filter>
     </ClInclude>
@@ -276,9 +279,6 @@
     </ClInclude>
     <ClInclude Include="SoundManager.h">
       <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="TechTreeScene.h">
-      <Filter>Game\TechTree</Filter>
     </ClInclude>
     <ClInclude Include="TechTreeNode.h">
       <Filter>Game\TechTree</Filter>
@@ -298,9 +298,6 @@
     <ClInclude Include="YKJResource.h">
       <Filter>Game\Resource</Filter>
     </ClInclude>
-    <ClInclude Include="TextComponent.h">
-      <Filter>Game\Tree</Filter>
-    </ClInclude>
     <ClInclude Include="LineObject.h">
       <Filter>Game\Tree</Filter>
     </ClInclude>
@@ -318,9 +315,6 @@
     <ClInclude Include="Events.h">
       <Filter>Engine\09.Event</Filter>
     </ClInclude>
-    <ClInclude Include="WeaponTreeScene.h">
-      <Filter>Game\WeaponTree</Filter>
-    </ClInclude>
     <ClInclude Include="LightningWeapon.h">
       <Filter>Game\Weapon</Filter>
     </ClInclude>
@@ -331,6 +325,36 @@
       <Filter>Game\Weapon</Filter>
     </ClInclude>
     <ClInclude Include="GasWeapon.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="TextComponent.h">
+      <Filter>Engine\06. Component\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="PoisonArea.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="Slow.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="CoinPop.h">
+      <Filter>Game\Battle</Filter>
+    </ClInclude>
+    <ClInclude Include="PerfProbe.h">
+      <Filter>Engine\99. Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="TextureRenderer.h">
+      <Filter>Engine\06. Component\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Weapon.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="Turret.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="TurretMine.h">
+      <Filter>Game\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="TurretBullet.h">
       <Filter>Game\Weapon</Filter>
     </ClInclude>
   </ItemGroup>
@@ -489,6 +513,9 @@
     <ClCompile Include="MenuScene.cpp">
       <Filter>Game\Menu</Filter>
     </ClCompile>
+    <ClCompile Include="WeaponSlot.cpp">
+      <Filter>Game\Menu</Filter>
+    </ClCompile>
     <ClCompile Include="Renderer.cpp">
       <Filter>Engine\06. Component\Renderer</Filter>
     </ClCompile>
@@ -500,9 +527,6 @@
     </ClCompile>
     <ClCompile Include="SoundManager.cpp">
       <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="TechTreeScene.cpp">
-      <Filter>Game\TechTree</Filter>
     </ClCompile>
     <ClCompile Include="TechTreeNode.cpp">
       <Filter>Game\TechTree</Filter>
@@ -522,9 +546,6 @@
     <ClCompile Include="YKJResource.cpp">
       <Filter>Game\Resource</Filter>
     </ClCompile>
-    <ClCompile Include="TextComponent.cpp">
-      <Filter>Game\Tree</Filter>
-    </ClCompile>
     <ClCompile Include="LineObject.cpp">
       <Filter>Game\Tree</Filter>
     </ClCompile>
@@ -539,9 +560,6 @@
     </ClCompile>
     <ClCompile Include="Sword.cpp" />
     <ClCompile Include="SpinEffect.cpp" />
-    <ClCompile Include="WeaponTreeScene.cpp">
-      <Filter>Game\WeaponTree</Filter>
-    </ClCompile>
     <ClCompile Include="LightningWeapon.cpp">
       <Filter>Game\Weapon</Filter>
     </ClCompile>
@@ -552,6 +570,33 @@
       <Filter>Game\Weapon</Filter>
     </ClCompile>
     <ClCompile Include="GasWeapon.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="TextComponent.cpp">
+      <Filter>Engine\06. Component\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Weapon.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="PoisonArea.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="Slow.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="CoinPop.cpp">
+      <Filter>Game\Battle</Filter>
+    </ClCompile>
+    <ClCompile Include="TextureRenderer.cpp">
+      <Filter>Engine\06. Component\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Turret.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="TurretMine.cpp">
+      <Filter>Game\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="TurretBullet.cpp">
       <Filter>Game\Weapon</Filter>
     </ClCompile>
   </ItemGroup>

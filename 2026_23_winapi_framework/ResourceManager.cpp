@@ -27,6 +27,9 @@ void ResourceManager::RegisterPens()
 	m_pens[(int)PenType::Green] = ::CreatePen(PS_SOLID, 1, RGB(0, 255, 0));
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
 	m_pens[(int)PenType::TreeLine] = ::CreatePen(PS_SOLID, 10, RGB(0, 0, 0));
+	m_pens[(int)PenType::Lightning] = ::CreatePen(PS_SOLID, 3, RGB(255, 240, 120));
+	m_pens[(int)PenType::TreeUpgrade] = ::CreatePen(PS_SOLID, 6, RGB(242, 180, 65));
+	m_pens[(int)PenType::TreeLineHint] = ::CreatePen(PS_SOLID, 10, RGB(110, 110, 110));
 }
 
 void ResourceManager::Release()
