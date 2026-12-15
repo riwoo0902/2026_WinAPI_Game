@@ -8,9 +8,10 @@
 #include "NodeInits.h"
 #include "WeaponSlot.h"
 #include "TechTreeNode.h"
+#include "CurrencyManager.h"
 
-// 테크트리를 끌어서 볼 수 있는 전체 넓이
-const Vector2 TREE_WORLD_SIZE = { 2000, 1500 };
+// 가장 바깥 노드에서 이만큼 더 끌어서 볼 수 있다 (노드 반 크기 + 비용 글씨 + 여백)
+const float TREE_VIEW_MARGIN = 150.f;
 
 const Vector2 BATTLE_BTN_POS = { WINDOW_WIDTH / 2, 660 };
 const Vector2 BATTLE_BTN_SIZE = { 200, 100 };
@@ -33,13 +34,16 @@ void MenuScene::OnUpdate()
 	if (GET_KEYDOWN(Key::F2))
 		GET_SINGLE(SceneManager)->LoadScene(L"LRW");
 
+	// 테스트용 : F3을 누르면 골드 50
+	if (GET_KEYDOWN(Key::F3))
+		GET_SINGLE(CurrencyManager)->Add(CurrencyType::Gold, 50);
+
 	TechTreeDragUpdate();
 }
 
 void MenuScene::OnRelease()
 {
 	m_buttons.clear();
-	m_nodes.clear();
 	m_isDragging = false;
 }
 
@@ -58,7 +62,21 @@ void MenuScene::InitBackGround()
 
 void MenuScene::InitTechTree()
 {
-	m_nodes = NodeInits::InitTechTreeNodes(this);
+	vector<TechTreeNode*> nodes = NodeInits::InitTechTreeNodes(this);
+	for (TechTreeNode* node : nodes)
+		m_buttons.push_back(node->GetComponent<Button>());
+
+	// 처음 보이는 화면(카메라 0, 0)과 모든 노드가 들어가도록 카메라 범위를 잡는다
+	m_camMin = { 0, 0 };
+	m_camMax = { 0, 0 };
+	for (TechTreeNode* node : nodes)
+	{
+		Vector2 pos = node->GetPos();
+		m_camMin.x = std::min(m_camMin.x, pos.x - TREE_VIEW_MARGIN);
+		m_camMin.y = std::min(m_camMin.y, pos.y - TREE_VIEW_MARGIN);
+		m_camMax.x = std::max(m_camMax.x, pos.x + TREE_VIEW_MARGIN - WINDOW_WIDTH);
+		m_camMax.y = std::max(m_camMax.y, pos.y + TREE_VIEW_MARGIN - WINDOW_HEIGHT);
+	}
 }
 
 void MenuScene::InitBattleBtn()
@@ -73,7 +91,7 @@ void MenuScene::InitBattleBtn()
 	Renderer* btnRender = startBtn->AddComponent<Renderer>();
 	btnRender->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"StartBtn"));
 
-	m_buttons.push_back(startBtn);
+	m_buttons.push_back(btn);
 }
 
 void MenuScene::InitWeaponSlots()
@@ -101,7 +119,7 @@ void MenuScene::InitWeaponSlots()
 		slot->SetPos({ info.x, SLOT_Y });
 		slot->SetWeapon(info.type, GET_SINGLE(ResourceManager)->GetTexture(info.textureKey));
 
-		m_buttons.push_back(slot);
+		m_buttons.push_back(slot->GetComponent<Button>());
 	}
 }
 
@@ -123,25 +141,18 @@ void MenuScene::TechTreeDragUpdate()
 	// 마우스를 끈 만큼 테크트리가 따라오도록 카메라는 반대로 움직인다
 	cameraPos -= Input::GetMouseDelta();
 
-	// 카메라가 보는 화면이 테크트리 넓이 밖으로 나가지 않게 막는다
-	Vector2 maxPos = TREE_WORLD_SIZE - Vector2{ WINDOW_WIDTH, WINDOW_HEIGHT };
-	cameraPos = Math::BoxClamp(maxPos / 2, maxPos, cameraPos);
+	// 카메라가 노드가 있는 곳 밖으로 너무 멀리 나가지 않게 막는다
+	Vector2 camSize = m_camMax - m_camMin;
+	cameraPos = Math::BoxClamp(m_camMin + camSize / 2, camSize, cameraPos);
 }
 
 bool MenuScene::IsMouseOnButton()
 {
-	Vector2 mouse = Input::GetMousePos();
-	for (UIObject* btn : m_buttons)
+	// 버튼은 OnUpdate보다 먼저 업데이트되니 isHover는 이번 프레임 값이다
+	// 숨겨진 노드는 업데이트되지 않아 isHover가 예전 값일 수 있어서 보이는 것만 본다
+	for (Button* btn : m_buttons)
 	{
-		if (Math::InBox(btn->GetPos(), btn->GetSize(), mouse))
-			return true;
-	}
-
-	// 노드는 카메라를 따라 움직이니 카메라 기준 위치로 비교한다
-	Vector2 worldMouse = mouse + cameraPos;
-	for (TechTreeNode* node : m_nodes)
-	{
-		if (node->IsActive() && Math::InBox(node->GetPos(), node->GetSize(), worldMouse))
+		if (btn->GetOwner()->IsActive() && btn->isHover)
 			return true;
 	}
 	return false;

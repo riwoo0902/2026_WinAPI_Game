@@ -7,11 +7,6 @@
 #include "Slime.h"
 #include "StatManager.h"
 #include "WeaponManager.h"
-#include "Animator.h"
-#include "Renderer.h"
-#include "DeadFlag.h"
-#include "ResourceManager.h"
-#include "LineObject.h"
 #include "SwordWeapon.h"
 #include "LightningWeapon.h"
 #include "GasWeapon.h"
@@ -31,15 +26,6 @@ void LrwScene::Init()
 	m_spawnCount = 0;
 	m_remainTime = ROUND_TIME;
 	m_isGameEnd = false;
-
-	m_swordEffectHandle = EventBus<SwordAttackEffectEvt>::Subscribe(
-		[this](SwordAttackEffectEvt evt) {SwordEffect(evt.pos);});
-
-	m_LightningEffectHandle = EventBus<LightningAttackEffectEvt>::Subscribe(
-		[this](LightningAttackEffectEvt evt) {LightningEffect(evt.pos);});
-
-	m_LightningChainEffectHandle = EventBus<LightningChainEffectEvt>::Subscribe(
-		[this](LightningChainEffectEvt evt) {LightningChainEffect(evt.start, evt.end);});
 
 	GET_SINGLE(WeaponManager)->Reset();
 	UnlockAllWeapons();
@@ -73,7 +59,7 @@ void LrwScene::OnUpdate()
 	if (GET_KEYDOWN(Key::NUM7))
 		GET_SINGLE(StatManager)->Add(StatType::Damage, 1.f);
 	if (GET_KEYDOWN(Key::NUM8))
-		GET_SINGLE(StatManager)->Add(StatType::Range, 8.f);
+		GET_SINGLE(StatManager)->Add(StatType::Range, 0.2f);
 
 	if (GET_KEYDOWN(Key::ESC))
 		GET_SINGLE(SceneManager)->LoadScene(L"Title");
@@ -118,60 +104,10 @@ void LrwScene::OnRender(HDC hdc)
 	}
 }
 
-void LrwScene::OnRelease()
-{
-	EventBus<SwordAttackEffectEvt>::UnSubscribe(m_swordEffectHandle);
-	EventBus<LightningAttackEffectEvt>::UnSubscribe(m_LightningEffectHandle);
-	EventBus<LightningChainEffectEvt>::UnSubscribe(m_LightningChainEffectHandle);
-}
-
 void LrwScene::SpawnEnemie()
 {
 	Object* enemy = AddObject<Slime>(Layer::Enemy);
 	enemy->SetPos(Vector2(rand() % WINDOW_WIDTH, rand() % WINDOW_HEIGHT));
-}
-
-void LrwScene::SwordEffect(Vector2 pos)
-{
-	Object* effect = AddObject<Object>(Layer::Effect);
-	effect->SetPos(pos);
-
-	Animator* animator = effect->AddComponent<Animator>();
-	Animation* anim = animator->AddAnimation(L"SwordAttack", L"SwordSpin",
-		{ 0, 0 }, { 150, 150 }, { 150, 0 }, 10, 0.03f, false);
-	if (anim == nullptr)
-	{
-		effect->Destroy();
-		return;
-	}
-	anim->SetEndEvent([effect]() { effect->Destroy(); });
-	animator->Play(L"SwordAttack");
-	effect->SetSize(animator->GetFrameSize());
-}
-
-void LrwScene::LightningEffect(Vector2 pos)
-{
-	Object* effect = AddObject<Object>(Layer::Effect);
-	effect->SetPos(pos);
-
-	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(L"LightningEffect");
-	effect->SetSize({ 50, 50 });
-
-	Renderer* render = effect->AddComponent<Renderer>();
-	render->SetTexture(tex);
-
-	DeadFlag* flag = effect->AddComponent<DeadFlag>();
-	flag->SetLifeTime(0.5f);
-}
-
-void LrwScene::LightningChainEffect(Vector2 start, Vector2 end)
-{
-	LineObject* line = AddObject<LineObject>(Layer::Effect);
-	line->SetLine(start, end);
-	line->SetPen(GET_SINGLE(ResourceManager)->GetPen(PenType::Lightning));
-
-	DeadFlag* flag = line->AddComponent<DeadFlag>();
-	flag->SetLifeTime(0.15f);
 }
 
 // 테스트용 : 테크트리 업그레이드로 켜지는 무기 기능을 전부 켬

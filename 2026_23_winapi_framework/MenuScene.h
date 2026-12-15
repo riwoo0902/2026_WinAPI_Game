@@ -1,8 +1,7 @@
 #pragma once
 #include "Scene.h"
 
-class UIObject;
-class TechTreeNode;
+class Button;
 
 // 테크트리를 뒤에 깔아 두고, 아래쪽 버튼으로 전투 시작과 무기 장착을 하는 허브
 class MenuScene : public Scene
@@ -22,7 +21,11 @@ private:
 private:
 	void BattleBtn();
 private:
-	vector<TechTreeNode*> m_nodes;  // 노드 위에서 누른 것도 드래그로 치지 않는다 (끈 뒤 놓으면 업그레이드되는 걸 막는다)
-	vector<UIObject*> m_buttons;   // 이 위에서 누른 건 드래그로 치지 않는다
+	// 시작·무기 버튼과 테크트리 노드의 버튼. 이 위에서 누른 건 드래그로 치지 않는다
+	// (노드를 끈 뒤 놓으면 업그레이드되는 것도 이걸로 막는다)
+	vector<Button*> m_buttons;
 	bool m_isDragging = false;
+	// 카메라가 갈 수 있는 범위. 노드가 놓인 곳을 다 볼 수 있게 InitTechTree에서 정한다
+	Vector2 m_camMin;
+	Vector2 m_camMax;
 };

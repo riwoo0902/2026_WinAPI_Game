@@ -3,6 +3,12 @@
 #include "Object.h"
 #include "EnemyManager.h"
 #include "Health.h"
+#include "SceneManager.h"
+#include "Scene.h"
+#include "ResourceManager.h"
+#include "Renderer.h"
+#include "DeadFlag.h"
+#include "LineObject.h"
 
 void LightningWeapon::Init()
 {
@@ -51,7 +57,7 @@ void LightningWeapon::Reset()
 void LightningWeapon::Strike(Vector2 pos)
 {
     vector<Object*> hits = CircleAttack(pos, radius, GetDamage());
-    EventBus<LightningAttackEffectEvt>::Raise({ pos });
+    SpawnStrikeEffect(pos);
 
     AddStack((int)hits.size());
 
@@ -86,7 +92,7 @@ void LightningWeapon::Chain(Object* start, vector<Object*>& hitEnemies)
         if (next == nullptr)
             return;
 
-        EventBus<LightningChainEffectEvt>::Raise({ cur->GetPos(), next->GetPos() });
+        SpawnChainEffect(cur->GetPos(), next->GetPos());
 
         Health* health = next->GetComponent<Health>();
         if (health != nullptr)
@@ -104,4 +110,35 @@ void LightningWeapon::AddStack(int hitCount)
         return;
 
     m_stackDamage = std::min(m_stackDamage + stackDamagePerHit * hitCount, maxStackDamage);
+}
+
+void LightningWeapon::SpawnStrikeEffect(Vector2 pos)
+{
+    Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
+    if (scene == nullptr)
+        return;
+
+    Object* effect = scene->AddObject<Object>(Layer::Effect);
+    effect->SetPos(pos);
+    effect->SetSize({ 50, 50 });
+
+    Renderer* render = effect->AddComponent<Renderer>();
+    render->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"LightningEffect"));
+
+    DeadFlag* flag = effect->AddComponent<DeadFlag>();
+    flag->SetLifeTime(0.5f);
+}
+
+void LightningWeapon::SpawnChainEffect(Vector2 start, Vector2 end)
+{
+    Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
+    if (scene == nullptr)
+        return;
+
+    LineObject* line = scene->AddObject<LineObject>(Layer::Effect);
+    line->SetLine(start, end);
+    line->SetPen(GET_SINGLE(ResourceManager)->GetPen(PenType::Lightning));
+
+    DeadFlag* flag = line->AddComponent<DeadFlag>();
+    flag->SetLifeTime(0.15f);
 }

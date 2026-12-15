@@ -26,6 +26,8 @@ enum class PenType
 	Red,
 	TreeLine,
 	Lightning,
+	TreeUpgrade,
+	TreeLineHint,
 	END
 };
 

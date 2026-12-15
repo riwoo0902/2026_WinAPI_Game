@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>테크트리 에디터</title>
+<meta name="claude:search" content="게임 테크트리(업그레이드 트리)를 배치하는 편집기. 끝없는 파란 판 위에 갈색 사각형 노드를 드래그해 옮기거나 범위로 여러 개를 골라 한꺼번에 옮기고, 노드끼리 화살표로 선행 관계를 잇고, 이름과 비용과 아이콘과 효과 메모를 적는다. 스킬 트리 에디터, 노드 그래프 편집기와 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#16171c);--ink:light-dark(#1c1c21,#ececf1);--sub:light-dark(#62626c,#a4a4b0);--line:light-dark(#dcd8ce,#2d2f38);--panel:light-dark(#ffffff,#1e1f26);--field:#3f48c8;--node:#b97a56;--acc:#f2b441;--bad:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font:400 26px/1.05 Jua,sans-serif;margin:0 12px 0 0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--sub)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button.on{background:var(--acc);border-color:var(--acc);color:#1c1c21}
+button.danger{color:var(--bad)}
+#status{margin-left:auto;font-size:13px;color:var(--sub)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+#view{position:relative;overflow:hidden;background-color:var(--field);background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);touch-action:none;cursor:default}
+#view.pan{cursor:grabbing}
+#view.space{cursor:grab}
+#world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#screen{position:absolute;width:1280px;height:720px;border:3px dashed #ffffff70;pointer-events:none}
+#screen span{position:absolute;left:8px;top:4px;color:#ffffffb0;font-size:16px;white-space:nowrap}
+svg{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;overflow:visible}
+.node{position:absolute;width:100px;height:100px;background:var(--node);border:4px solid #111;display:grid;place-items:center;text-align:center;color:#111;font:400 17px/1.15 Jua,sans-serif;padding:6px;cursor:pointer;user-select:none}
+.node.sel{outline:4px solid var(--acc);outline-offset:3px}
+.node.src{outline:4px dashed var(--acc);outline-offset:3px}
+.node .ic{font:12px/1 "Noto Sans KR",sans-serif;background:#0003;color:#fff;padding:3px 5px;border-radius:4px;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node .cost{position:absolute;top:104px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif}
+.node .cost b{color:#ffd84a}.node .cost i{color:#9fe6ff;font-style:normal}
+.node.warn{border-color:var(--bad)}
+#box{position:absolute;border:2px dashed var(--acc);background:#f2b44122;pointer-events:none;display:none}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:16px}
+aside h2{font:400 22px/1.1 Jua,sans-serif;margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.chip button{min-height:28px;width:28px;padding:0;border:0;background:none}
+.muted{color:var(--sub);font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+ul{padding-left:18px;margin:6px 0}
+.err{color:var(--bad)}
+kbd{font:12px/1 monospace;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--bg)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);width:min(720px,94vw);padding:16px}
+dialog textarea{min-height:50vh;font:13px/1.4 monospace}
+#cover{position:absolute;inset:0;display:grid;place-items:center;background:#2f369ccc;color:#fff;font:400 22px Jua,sans-serif;z-index:5}
+@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 42%}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>테크트리 에디터</h1>
+  <button id="bAdd">노드 추가</button>
+  <button id="bLink" title="선택한 노드에서 다음 노드로 잇기">잇기</button>
+  <button id="bSnap" class="on">격자 맞춤</button>
+  <button id="bUndo" title="Ctrl+Z">실행 취소</button>
+  <button id="bRedo" title="Ctrl+Y">다시 실행</button>
+  <button id="bFit">전체 보기</button>
+  <button id="bJson">JSON</button>
+  <span id="status">불러오는 중…</span>
+</header>
+<main>
+  <div id="view">
+    <div id="world">
+      <div id="screen"><span>게임에서 처음 보이는 화면 (1280×720)</span></div>
+      <svg id="links"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs><g id="lg"></g></svg>
+      <div id="nodes"></div>
+    </div>
+    <div id="box"></div>
+    <div id="cover">불러오는 중…</div>
+  </div>
+  <aside id="panel"></aside>
+</main>
+<dialog id="dlg">
+  <h2 style="font:400 22px Jua,sans-serif;margin:0 0 8px">JSON</h2>
+  <p class="muted" style="margin:0 0 8px">복사해서 보내거나, 붙여 넣고 적용하면 트리가 바뀌어요.</p>
+  <textarea id="jsonTxt"></textarea>
+  <div class="acts"><button id="jCopy">복사</button><button id="jApply">적용</button><button id="jClose">닫기</button></div>
+</dialog>
+<script>
+{
+const ICONS = ['', 'SwordWeapon', 'LightningWeapon', 'GasWeapon', 'TurretWeapon'];
+const GRID = 25;
+// 게임은 툴의 (600, 350)을 화면 가운데 (640, 360)에 놓는다. 그래서 처음 보이는 화면은 툴 좌표로 (-40, -10)에서 시작한다
+const SCREEN = {x: -40, y: -10, w: 1280, h: 720};
+// 저장된 트리가 없을 때 보여 주는 트리 (지금 게임 코드에 들어간 트리)
+const STARTER = [
+  {"id": "n1", "key": "Start", "name": "시작", "x": 600, "y": 350, "gold": 1, "dia": 0, "icon": "", "memo": "없음", "prev": []},
+  {"id": "n2", "key": "AttackUp", "name": "공격력 +1", "x": 800, "y": 425, "gold": 20, "dia": 0, "icon": "", "memo": "공격력 +1", "prev": ["n1"]},
+  {"id": "n3", "key": "RangeUp", "name": "범위 +0.2", "x": 800, "y": 275, "gold": 20, "dia": 0, "icon": "", "memo": "범위 +0.2", "prev": ["n1"]},
+  {"id": "n4", "key": "Test4", "name": "공격력 +2", "x": 975, "y": 425, "gold": 30, "dia": 0, "icon": "", "memo": "공격력 +2", "prev": ["n2"]},
+  {"id": "n5", "key": "Test5", "name": "공격 속도 +0.3", "x": 975, "y": 575, "gold": 30, "dia": 0, "icon": "", "memo": "공격 속도 +0.3", "prev": ["nmxo0vn2q8usv"]},
+  {"id": "nmxo0vbj4zh90", "key": "Node7", "name": "범위 +0.3", "x": 975, "y": 275, "gold": 30, "dia": 0, "icon": "", "memo": "범위 +0.3", "prev": ["n3"]},
+  {"id": "nmxo0vn2q8usv", "key": "Node8", "name": "공격속도 +0.2", "x": 800, "y": 575, "gold": 20, "dia": 0, "icon": "", "memo": "공격속도 +0.2", "prev": ["n1"]},
+  {"id": "nmxo0z175xwbo", "key": "Node9", "name": "골드 획득량 + 10%", "x": 1150, "y": 425, "gold": 100, "dia": 0, "icon": "", "memo": "골드 획득량 + 10%", "prev": ["nmxo0vbj4zh90", "n4", "n5"]},
+  {"id": "nmxo10hwtjin1", "key": "Node10", "name": "라운드 시간 +1", "x": 800, "y": 125, "gold": 20, "dia": 0, "icon": "", "memo": "라운드 시간 +1", "prev": ["n1"]},
+  {"id": "nmxo111y2bz1l", "key": "Node11", "name": "시작 슬라임 + 10", "x": 975, "y": 125, "gold": 50, "dia": 0, "icon": "", "memo": "시작 슬라임 + 10", "prev": ["nmxo10hwtjin1"]},
+  {"id": "nmxo11dgn3s7t", "key": "Node12", "name": "슬라임 생성 속도 +1", "x": 1150, "y": 125, "gold": 70, "dia": 0, "icon": "", "memo": "슬라임 생성 속도 +1", "prev": ["nmxo111y2bz1l"]},
+  {"id": "nmxo1876iyfhi", "key": "Node13", "name": "골드 획득량 + 10%", "x": 355, "y": 352, "gold": 150, "dia": 0, "icon": "", "memo": "골드 획득량 + 10%", "prev": ["n1"]},
+  {"id": "nmxo18xe2tw4o", "key": "Node14", "name": "번개 해금", "x": 350, "y": 175, "gold": 500, "dia": 0, "icon": "", "memo": "번개 해금", "prev": ["nmxo1876iyfhi"]},
+  {"id": "nmxo194peu7ae", "key": "Node15", "name": "검 해금", "x": 150, "y": 350, "gold": 500, "dia": 0, "icon": "", "memo": "검 해금", "prev": ["nmxo1876iyfhi"]},
+  {"id": "nmxo196t898db", "key": "Node16", "name": "독가스 해금", "x": 250, "y": 550, "gold": 500, "dia": 0, "icon": "", "memo": "독가스 해금", "prev": ["nmxo1876iyfhi"]},
+  {"id": "nmxo198ps7w99", "key": "Node17", "name": "터렛 해금", "x": 451, "y": 555, "gold": 500, "dia": 0, "icon": "", "memo": "터렛 해금", "prev": ["nmxo1876iyfhi"]},
+  {"id": "nmxo4wcpvg6nb", "key": "Node18", "name": "독가스 크기 +50%", "x": 175, "y": 775, "gold": 250, "dia": 0, "icon": "", "memo": "독가스 크기 +50%", "prev": ["nmxo196t898db"]},
+  {"id": "nmxo4x5rbgo70", "key": "Node19", "name": "독가스 지속시간 +2", "x": 375, "y": 775, "gold": 250, "dia": 0, "icon": "", "memo": "", "prev": ["nmxo196t898db"]},
+  {"id": "nmxo565tvsjyq", "key": "Node20", "name": "독가스 둔화 + 10%", "x": 575, "y": 775, "gold": 250, "dia": 0, "icon": "", "memo": "독가스 둔화 + 10%", "prev": ["nmxo196t898db"]},
+  {"id": "nmxo576x2tc2h", "key": "Node21", "name": "독가스 둔화 + 20%", "x": 575, "y": 950, "gold": 500, "dia": 0, "icon": "", "memo": "독가스 둔화 + 20%", "prev": ["nmxo565tvsjyq"]},
+  {"id": "nmxo57vxie6fa", "key": "Node22", "name": "독가스 둔화 + 20%", "x": 575, "y": 1100, "gold": 750, "dia": 0, "icon": "", "memo": "독가스 둔화 + 20%", "prev": ["nmxo576x2tc2h"]},
+  {"id": "nmxo58s30haap", "key": "Node23", "name": "독 데미지 간격 -0.1", "x": 50, "y": 775, "gold": 500, "dia": 0, "icon": "", "memo": "독 데미지 간격 -0.1", "prev": ["nmxo196t898db"]},
+  {"id": "nmxo5c866p1zo", "key": "Node24", "name": "독가스 크기 +50%", "x": 175, "y": 1100, "gold": 500, "dia": 0, "icon": "", "memo": "독가스 크기 +50%", "prev": ["nmxo4wcpvg6nb"]},
+  {"id": "nmxo5cezk0njx", "key": "Node25", "name": "독가스 지속시간 + 3", "x": 375, "y": 1100, "gold": 750, "dia": 0, "icon": "", "memo": "독가스 지속시간 + 2", "prev": ["nmxo4x5rbgo70"]},
+  {"id": "nmxo5dv4a2l4r", "key": "Node26", "name": "적 처치시 독가스 생성", "x": 275, "y": 1300, "gold": 3000, "dia": 0, "icon": "", "memo": "적 처치시 독가스 생성", "prev": ["nmxo5cezk0njx", "nmxo5c866p1zo", "nmxo57vxie6fa", "nmxo5i0n8wkyb"]},
+  {"id": "nmxo5i0n8wkyb", "key": "Node27", "name": "독 데미지 간격 -0.2", "x": 50, "y": 1100, "gold": 1000, "dia": 0, "icon": "", "memo": "독 데미지 간격 -0.2", "prev": ["nmxo58s30haap"]}
+];
+const $ = s => document.querySelector(s);
+const view = $('#view'), world = $('#world'), nodesEl = $('#nodes'), lg = $('#lg'), panel = $('#panel'), statusEl = $('#status'), boxEl = $('#box');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let nodes = [];
+let picked = new Set();   // 선택한 노드들
+let sel = null;           // 마지막에 누른 노드 (패널에 보이고, 잇기의 출발점)
+let linkMode = false, snap = true, spaceDown = false;
+let cam = {x: 0, y: 0, s: 0.5};
+let hist = [], fut = [], ready = false, touched = false;
+let db = null, saveTimer = null;
+
+const byId = id => nodes.find(n => n.id === id);
+const clone = v => JSON.parse(JSON.stringify(v));
+const newId = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const snapV = v => snap ? Math.round(v / GRID) * GRID : Math.round(v);
+
+$('#screen').style.left = SCREEN.x + 'px';
+$('#screen').style.top = SCREEN.y + 'px';
+
+function setStatus(t){ statusEl.textContent = t; }
+
+// 바뀌기 전 상태를 기록해 둔다 (실행 취소용)
+function remember(){ hist.push(clone(nodes)); if (hist.length > 200) hist.shift(); fut = []; }
+function changed(){ draw(); scheduleSave(); }
+
+function applyCam(){
+  world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
+  const g = 50 * cam.s;
+  view.style.backgroundSize = `${g}px ${g}px`;
+  view.style.backgroundPosition = `${cam.x}px ${cam.y}px`;
+}
+
+function draw(){
+  const keys = {};
+  for (const n of nodes) keys[n.key] = (keys[n.key] || 0) + 1;
+  nodesEl.innerHTML = nodes.map(n => {
+    const bad = !n.key || keys[n.key] > 1;
+    const cls = linkMode && n.id === sel ? ' src' : picked.has(n.id) ? ' sel' : '';
+    const cost = [n.gold > 0 ? `<b>G</b> ${esc(n.gold)}` : '', n.dia > 0 ? `<i>D</i> ${esc(n.dia)}` : ''].filter(Boolean).join('  ');
+    return `<div class="node${cls}${bad ? ' warn' : ''}" data-id="${esc(n.id)}" style="left:${n.x - 50}px;top:${n.y - 50}px">
+      <div>${n.icon ? `<div class="ic">${esc(n.icon)}</div>` : ''}<div>${esc(n.name || n.key || '이름 없음')}</div></div>
+      ${cost ? `<div class="cost">${cost}</div>` : ''}</div>`;
+  }).join('');
+  lg.innerHTML = nodes.flatMap(n => n.prev.map(pid => {
+    const p = byId(pid); if (!p) return '';
+    // 노드 테두리에서 끝나게 선을 줄인다
+    const dx = n.x - p.x, dy = n.y - p.y, len = Math.hypot(dx, dy) || 1;
+    const t = Math.min(56 / Math.max(Math.abs(dx), Math.abs(dy), 1) * len, len / 2);
+    const ux = dx / len, uy = dy / len;
+    return `<line x1="${p.x + ux * t}" y1="${p.y + uy * t}" x2="${n.x - ux * t}" y2="${n.y - uy * t}" stroke="#fff" stroke-width="4" marker-end="url(#arr)"/>`;
+  })).join('');
+  $('#bLink').classList.toggle('on', linkMode);
+  $('#bSnap').classList.toggle('on', snap);
+}
+
+function problems(){
+  const out = [], seen = {};
+  for (const n of nodes){
+    if (!n.key) out.push(`"${n.name || '이름 없음'}" 노드에 key가 없어요`);
+    else if (seen[n.key]) out.push(`key "${n.key}"가 두 번 이상 쓰였어요`);
+    seen[n.key] = 1;
+  }
+  if (nodes.length && !nodes.some(n => n.prev.length === 0)) out.push('선행 노드가 없는 시작 노드가 하나도 없어요');
+  return out;
+}
+
+const HELP = `<ul class="muted">
+  <li>빈 곳 드래그: 범위로 여러 노드 선택 (<kbd>Shift</kbd>/<kbd>Ctrl</kbd>를 누르고 하면 더하기)</li>
+  <li>오른쪽 버튼이나 휠 버튼 드래그, 또는 <kbd>Space</kbd>+드래그: 화면 이동 / 휠: 확대</li>
+  <li>노드 드래그: 선택한 노드들 같이 옮기기 / <kbd>Ctrl</kbd>+클릭: 선택에 넣고 빼기</li>
+  <li><kbd>Shift</kbd>+클릭 또는 <b>잇기</b>: 마지막에 누른 노드 → 누른 노드로 잇기 (한 번 더 하면 끊기)</li>
+  <li>빈 곳 더블클릭: 노드 추가 / 방향키: 선택한 노드 한 칸씩 옮기기</li>
+  <li><kbd>Delete</kbd>: 삭제, <kbd>Ctrl</kbd>+<kbd>A</kbd>: 전체 선택, <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd>: 취소 / 다시</li>
+</ul>`;
+
+function drawPanel(){
+  if (picked.size > 1){
+    panel.innerHTML = `<h2>노드 ${picked.size}개 선택</h2>
+      <p class="muted">아무 선택된 노드나 잡고 끌면 같이 옮겨져요.</p>
+      <div class="acts"><button id="bClear">선택 해제</button><button id="bDelMany" class="danger">${picked.size}개 삭제</button></div>
+      <h2 style="margin-top:20px">조작</h2>${HELP}`;
+    return;
+  }
+  const n = picked.size === 1 ? byId([...picked][0]) : null;
+  if (!n){
+    const p = problems();
+    panel.innerHTML = `<h2>노드 ${nodes.length}개</h2>
+      <p class="muted">노드를 누르면 여기서 이름, key, 비용, 아이콘, 효과 메모를 고칠 수 있어요.</p>
+      ${HELP}
+      <p class="muted">좌표는 게임 툴 좌표 그대로예요. 판은 끝이 없고, 점선 상자가 메뉴에 처음 들어갔을 때 보이는 화면이에요.</p>
+      ${p.length ? `<h2 style="margin-top:16px">확인할 것</h2><ul class="err">${p.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
+    return;
+  }
+  const opts = ICONS.concat(ICONS.includes(n.icon) ? [] : [n.icon]).map(k => `<option value="${esc(k)}"${k === n.icon ? ' selected' : ''}>${k ? esc(k) : '없음'}</option>`).join('');
+  const nexts = nodes.filter(o => o.prev.includes(n.id));
+  const chip = (o, kind) => `<span class="chip">${esc(o.name || o.key)}<button data-unlink="${esc(o.id)}" data-kind="${kind}" aria-label="연결 끊기">×</button></span>`;
+  panel.innerHTML = `<h2>${esc(n.name || '이름 없음')}</h2>
+    <label for="fName">이름 (노드에 보이는 글자)</label><input id="fName" data-f="name" value="${esc(n.name)}">
+    <label for="fKey">key (저장용 영문, 겹치면 안 됨)</label><input id="fKey" data-f="key" value="${esc(n.key)}" autocapitalize="off" spellcheck="false">
+    <div class="row">
+      <div><label for="fX">x</label><input id="fX" data-f="x" type="number" inputmode="numeric" value="${n.x}"></div>
+      <div><label for="fY">y</label><input id="fY" data-f="y" type="number" inputmode="numeric" value="${n.y}"></div>
+    </div>
+    <div class="row">
+      <div><label for="fGold">골드 비용</label><input id="fGold" data-f="gold" type="number" min="0" inputmode="numeric" value="${n.gold}"></div>
+      <div><label for="fDia">다이아 비용</label><input id="fDia" data-f="dia" type="number" min="0" inputmode="numeric" value="${n.dia}"></div>
+    </div>
+    <label for="fIcon">아이콘 (텍스처 key)</label><select id="fIcon" data-f="icon">${opts}</select>
+    <label for="fIconTxt">다른 텍스처 key 직접 입력</label><input id="fIconTxt" data-f="icon" value="${esc(ICONS.includes(n.icon) ? '' : n.icon)}" placeholder="예: GoldIcon" spellcheck="false">
+    <label for="fMemo">효과 메모 (업그레이드하면 무엇이 바뀌는지)</label><textarea id="fMemo" data-f="memo" placeholder="예: 번개 연쇄 공격 켜기, 연쇄 2회">${esc(n.memo)}</textarea>
+    <label>선행 노드 (이것들을 다 업그레이드해야 열림)</label>
+    <div class="chips">${n.prev.map(byId).filter(Boolean).map(o => chip(o, 'prev')).join('') || '<span class="muted">없음 (시작 노드)</span>'}</div>
+    <label>다음 노드</label>
+    <div class="chips">${nexts.map(o => chip(o, 'next')).join('') || '<span class="muted">없음</span>'}</div>
+    <div class="acts"><button id="bChild">이어서 노드 추가</button><button id="bDup">복제</button><button id="bDel" class="danger">삭제</button></div>`;
+}
+
+function setPicked(ids, primary){
+  picked = new Set(ids);
+  sel = primary !== undefined ? primary : (picked.size ? [...picked].pop() : null);
+  draw(); drawPanel();
+}
+
+function addNode(x, y, prevId){
+  remember();
+  let i = nodes.length + 1; while (nodes.some(n => n.key === 'Node' + i)) i++;
+  const n = {id: newId(), key: 'Node' + i, name: '새 노드', x: snapV(x), y: snapV(y), gold: 0, dia: 0, icon: '', memo: '', prev: prevId ? [prevId] : []};
+  nodes.push(n); scheduleSave(); setPicked([n.id], n.id);
+}
+
+function removeNodes(ids){
+  if (!ids.size) return;
+  remember();
+  nodes = nodes.filter(n => !ids.has(n.id));
+  for (const n of nodes) n.prev = n.prev.filter(p => !ids.has(p));
+  scheduleSave(); setPicked([], null);
+}
+
+function moveNodes(ids, dx, dy){
+  if (!ids.size || (!dx && !dy)) return;
+  remember();
+  for (const n of nodes) if (ids.has(n.id)){ n.x += dx; n.y += dy; }
+  changed(); drawPanel();
+}
+
+// from → to 연결을 켜고 끈다. 거꾸로 돌아오는 고리는 만들지 않는다
+function toggleLink(fromId, toId){
+  if (fromId === toId) return;
+  const to = byId(toId);
+  if (to.prev.includes(fromId)){ remember(); to.prev = to.prev.filter(p => p !== fromId); changed(); drawPanel(); return; }
+  const reach = new Set([toId]), stack = [toId];
+  while (stack.length){ const c = stack.pop(); for (const o of nodes) if (o.prev.includes(c) && !reach.has(o.id)){ reach.add(o.id); stack.push(o.id); } }
+  if (reach.has(fromId)){ setStatus('고리가 생겨서 이을 수 없어요'); return; }
+  remember(); to.prev.push(fromId); changed(); drawPanel();
+}
+
+function keepPicked(){ picked = new Set([...picked].filter(id => byId(id))); if (!byId(sel)) sel = null; }
+function undo(){ if (!hist.length) return; fut.push(clone(nodes)); nodes = hist.pop(); keepPicked(); changed(); drawPanel(); }
+function redo(){ if (!fut.length) return; hist.push(clone(nodes)); nodes = fut.pop(); keepPicked(); changed(); drawPanel(); }
+
+function fit(){
+  const r = view.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const xs = nodes.map(n => n.x).concat([SCREEN.x + 50, SCREEN.x + SCREEN.w - 50]);
+  const ys = nodes.map(n => n.y).concat([SCREEN.y + 50, SCREEN.y + SCREEN.h - 50]);
+  const x0 = Math.min(...xs) - 120, x1 = Math.max(...xs) + 120;
+  const y0 = Math.min(...ys) - 120, y1 = Math.max(...ys) + 140;
+  cam.s = Math.max(0.1, Math.min(1.2, Math.min(r.width / (x1 - x0), r.height / (y1 - y0))));
+  cam.x = (r.width - (x1 - x0) * cam.s) / 2 - x0 * cam.s;
+  cam.y = (r.height - (y1 - y0) * cam.s) / 2 - y0 * cam.s;
+  applyCam();
+}
+
+function viewPos(e){ const r = view.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+function toWorld(e){ const v = viewPos(e); return {x: (v.x - cam.x) / cam.s, y: (v.y - cam.y) / cam.s}; }
+
+// ---------- 저장 ----------
+function serial(){ return nodes.map(({id, key, name, x, y, gold, dia, icon, memo, prev}) => ({id, key, name, x, y, gold, dia, icon, memo, prev})); }
+function scheduleSave(){
+  if (!ready) return;
+  try { localStorage.setItem('techtree-draft', JSON.stringify(serial())); } catch {}
+  clearTimeout(saveTimer);
+  setStatus(db ? '저장 중…' : '이 브라우저에만 저장됨 (JSON으로 보내 주세요)');
+  if (!db) return;
+  saveTimer = setTimeout(async () => {
+    try {
+      await db.doc('tree/main').set({nodes: serial(), savedAt: new Date().toISOString()});
+      setStatus('저장됨 ' + new Date().toLocaleTimeString('ko-KR', {hour: '2-digit', minute: '2-digit', second: '2-digit'}));
+    } catch (err) { setStatus('저장 실패: ' + (err && err.message || err)); }
+  }, 600);
+}
+
+function normalize(list){
+  if (!Array.isArray(list)) throw new Error('nodes 배열이 아니에요');
+  const out = list.map(n => ({id: String(n.id || newId()), key: String(n.key ?? ''), name: String(n.name ?? ''), x: Math.round(+n.x || 0), y: Math.round(+n.y || 0),
+    gold: Math.max(0, +n.gold || 0), dia: Math.max(0, +n.dia || 0), icon: String(n.icon ?? ''), memo: String(n.memo ?? ''), prev: Array.isArray(n.prev) ? n.prev.map(String) : []}));
+  const ids = new Set(out.map(n => n.id));
+  for (const n of out) n.prev = n.prev.filter(p => ids.has(p) && p !== n.id);
+  return out;
+}
+
+function localDraft(){ try { const s = localStorage.getItem('techtree-draft'); return s ? normalize(JSON.parse(s)) : null; } catch { return null; } }
+
+async function load(){
+  const timeout = ms => new Promise(r => setTimeout(() => r('timeout'), ms));
+  let loaded = null, how = '';
+  try {
+    const d = window.claude && window.claude.use ? await Promise.race([window.claude.use('db'), timeout(10000)]) : null;
+    if (d && d !== 'timeout'){
+      const snap = await Promise.race([d.doc('tree/main').get(), timeout(10000)]);
+      if (snap !== 'timeout'){
+        db = d;
+        if (snap.exists){ loaded = normalize(snap.data().nodes); how = '서버에서 불러옴'; }
+      }
+    }
+  } catch (err) { db = null; }
+  if (!loaded && !db){ loaded = localDraft(); if (loaded) how = '이 브라우저의 임시 저장본'; }
+  nodes = loaded || clone(STARTER);
+  ready = true;
+  $('#cover').remove();
+  setStatus(db ? (how || '아직 저장된 트리 없음 (고치면 저장돼요)') : (how ? how + ' · 서버 저장 안 됨' : '서버 저장 안 됨 · JSON으로 보내 주세요'));
+  draw(); drawPanel(); fit();
+}
+
+// ---------- 마우스 ----------
+let drag = null;
+view.addEventListener('contextmenu', e => e.preventDefault());
+view.addEventListener('pointerdown', e => {
+  if (!ready) return;
+  const v = viewPos(e);
+
+  // 오른쪽 버튼, 휠 버튼, Space+왼쪽 버튼은 화면 이동
+  if (e.button === 1 || e.button === 2 || (e.button === 0 && spaceDown)){
+    e.preventDefault();
+    touched = true;
+    drag = {kind: 'pan', sx: e.clientX, sy: e.clientY, cx: cam.x, cy: cam.y};
+    view.classList.add('pan');
+    view.setPointerCapture(e.pointerId);
+    return;
+  }
+  if (e.button !== 0) return;
+
+  const el = e.target.closest('.node');
+  if (el){
+    const id = el.dataset.id;
+    if ((e.shiftKey || linkMode) && sel && sel !== id){ toggleLink(sel, id); if (linkMode){ linkMode = false; draw(); } return; }
+    if (e.ctrlKey || e.metaKey){
+      const next = new Set(picked);
+      next.has(id) ? next.delete(id) : next.add(id);
+      setPicked(next, next.has(id) ? id : null);
+      return;
+    }
+    // 이미 고른 노드를 잡으면 고른 것들을 다 같이 옮기고, 아니면 그 노드만 고른다
+    if (!picked.has(id)) setPicked([id], id); else { sel = id; draw(); if (picked.size === 1) drawPanel(); }
+    const n = byId(id), w = toWorld(e);
+    const starts = new Map(nodes.filter(o => picked.has(o.id)).map(o => [o.id, {x: o.x, y: o.y}]));
+    drag = {kind: 'node', id, ox: w.x - n.x, oy: w.y - n.y, sx: e.clientX, sy: e.clientY, starts, before: clone(nodes), moved: false};
+  } else {
+    const add = e.shiftKey || e.ctrlKey || e.metaKey;
+    drag = {kind: 'box', x0: v.x, y0: v.y, base: add ? new Set(picked) : new Set(), moved: false};
+  }
+  view.setPointerCapture(e.pointerId);
+});
+view.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (drag.kind === 'pan'){
+    cam.x = drag.cx + e.clientX - drag.sx; cam.y = drag.cy + e.clientY - drag.sy;
+    applyCam(); return;
+  }
+  if (drag.kind === 'box'){
+    const v = viewPos(e);
+    if (!drag.moved && Math.abs(v.x - drag.x0) + Math.abs(v.y - drag.y0) < 5) return;
+    drag.moved = true;
+    const l = Math.min(v.x, drag.x0), t = Math.min(v.y, drag.y0), w = Math.abs(v.x - drag.x0), h = Math.abs(v.y - drag.y0);
+    Object.assign(boxEl.style, {display: 'block', left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px'});
+    // 상자에 노드 사각형이 조금이라도 걸치면 고른다
+    const wx0 = (l - cam.x) / cam.s, wy0 = (t - cam.y) / cam.s, wx1 = (l + w - cam.x) / cam.s, wy1 = (t + h - cam.y) / cam.s;
+    const ids = new Set(drag.base);
+    for (const n of nodes) if (n.x + 50 >= wx0 && n.x - 50 <= wx1 && n.y + 50 >= wy0 && n.y - 50 <= wy1) ids.add(n.id);
+    picked = ids; draw();
+    return;
+  }
+  // 클릭할 때 손이 살짝 떨려도 노드가 움직이지 않게 조금 끌어야 옮긴다
+  if (!drag.moved && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 5) return;
+  const w = toWorld(e), s0 = drag.starts.get(drag.id);
+  const dx = snapV(w.x - drag.ox) - s0.x, dy = snapV(w.y - drag.oy) - s0.y;
+  let any = false;
+  for (const n of nodes){
+    const s = drag.starts.get(n.id); if (!s) continue;
+    if (n.x !== s.x + dx || n.y !== s.y + dy){ n.x = s.x + dx; n.y = s.y + dy; any = true; }
+  }
+  if (any){ drag.moved = true; draw(); }
+});
+const endDrag = () => {
+  if (!drag) return;
+  if (drag.kind === 'node' && drag.moved){ hist.push(drag.before); fut = []; scheduleSave(); drawPanel(); }
+  if (drag.kind === 'box'){
+    boxEl.style.display = 'none';
+    if (!drag.moved){ linkMode = false; setPicked(drag.base, drag.base.size ? sel : null); }
+    else setPicked(picked);
+  }
+  view.classList.remove('pan'); drag = null;
+};
+view.addEventListener('pointerup', endDrag);
+view.addEventListener('pointercancel', endDrag);
+view.addEventListener('dblclick', e => { if (!ready || e.target.closest('.node')) return; const w = toWorld(e); addNode(w.x, w.y); });
+view.addEventListener('wheel', e => {
+  e.preventDefault(); touched = true;
+  const v = viewPos(e);
+  const s = Math.max(0.1, Math.min(2, cam.s * Math.exp(-e.deltaY * 0.0015)));
+  cam.x = v.x - (v.x - cam.x) * s / cam.s; cam.y = v.y - (v.y - cam.y) * s / cam.s; cam.s = s; applyCam();
+}, {passive: false});
+
+// ---------- 패널 ----------
+let editing = false;
+panel.addEventListener('input', e => {
+  const f = e.target.dataset.f, n = byId(sel); if (!f || !n) return;
+  if (!editing){ remember(); editing = true; }
+  let v = e.target.value;
+  if (f === 'x' || f === 'y') v = Math.round(+v || 0);
+  else if (f === 'gold' || f === 'dia') v = Math.max(0, Math.floor(+v || 0));
+  else if (f === 'key') v = v.replace(/[^A-Za-z0-9_]/g, '');
+  n[f] = v;
+  if (f === 'icon' && e.target.tagName === 'SELECT') $('#fIconTxt').value = '';
+  changed();
+  if (f === 'name') panel.querySelector('h2').textContent = v || '이름 없음';
+});
+panel.addEventListener('change', e => {
+  editing = false;
+  if (e.target.dataset.f === 'key' || e.target.dataset.f === 'icon') drawPanel();
+});
+panel.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const n = byId(sel);
+  if (b.dataset.unlink){ if (b.dataset.kind === 'prev') toggleLink(b.dataset.unlink, sel); else toggleLink(sel, b.dataset.unlink); }
+  else if (b.id === 'bDel' && n) removeNodes(new Set([n.id]));
+  else if (b.id === 'bDelMany') removeNodes(new Set(picked));
+  else if (b.id === 'bClear') setPicked([], null);
+  else if (b.id === 'bDup' && n){ remember(); const c = {...clone(n), id: newId(), key: n.key + '_2', x: n.x + 50, y: n.y + 50}; nodes.push(c); scheduleSave(); setPicked([c.id], c.id); }
+  else if (b.id === 'bChild' && n) addNode(n.x + 200, n.y, n.id);
+});
+
+$('#bAdd').onclick = () => { const r = view.getBoundingClientRect(); addNode((r.width / 2 - cam.x) / cam.s, (r.height / 2 - cam.y) / cam.s, null); };
+$('#bLink').onclick = () => { if (!sel){ setStatus('먼저 출발할 노드를 고르세요'); return; } linkMode = !linkMode; draw(); };
+$('#bSnap').onclick = () => { snap = !snap; draw(); };
+$('#bUndo').onclick = undo; $('#bRedo').onclick = redo; $('#bFit').onclick = () => { touched = true; fit(); };
+$('#bJson').onclick = () => { $('#jsonTxt').value = JSON.stringify({nodes: serial()}, null, 1); $('#dlg').showModal(); };
+$('#jClose').onclick = () => $('#dlg').close();
+$('#jCopy').onclick = async () => { try { await navigator.clipboard.writeText($('#jsonTxt').value); $('#jCopy').textContent = '복사됨'; } catch { $('#jsonTxt').select(); $('#jCopy').textContent = '선택됨, Ctrl+C로 복사'; } setTimeout(() => $('#jCopy').textContent = '복사', 1500); };
+$('#jApply').onclick = () => {
+  try { const v = JSON.parse($('#jsonTxt').value); const list = normalize(Array.isArray(v) ? v : v.nodes); remember(); nodes = list; picked = new Set(); sel = null; changed(); drawPanel(); $('#dlg').close(); }
+  catch (err) { setStatus('JSON을 읽지 못했어요: ' + err.message); }
+};
+
+// ---------- 키보드 ----------
+const ARROWS = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
+document.addEventListener('keydown', e => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('#dlg').open;
+  if (typing) return;
+  const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+  if (e.code === 'Space'){ e.preventDefault(); if (!spaceDown){ spaceDown = true; view.classList.add('space'); } }
+  else if (mod && k === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  else if (mod && k === 'y'){ e.preventDefault(); redo(); }
+  else if (mod && k === 'a'){ e.preventDefault(); setPicked(nodes.map(n => n.id)); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && picked.size) removeNodes(new Set(picked));
+  else if (ARROWS[e.key] && picked.size){
+    e.preventDefault();
+    const step = e.shiftKey ? GRID * 4 : snap ? GRID : 1;
+    moveNodes(picked, ARROWS[e.key][0] * step, ARROWS[e.key][1] * step);
+  }
+  else if (e.key === 'Escape'){ linkMode = false; setPicked([], null); }
+});
+document.addEventListener('keyup', e => { if (e.code === 'Space'){ spaceDown = false; view.classList.remove('space'); } });
+window.addEventListener('blur', () => { spaceDown = false; view.classList.remove('space'); });
+
+// 사용자가 화면을 움직이기 전까지는 크기가 바뀌면 다시 전체 보기를 한다
+new ResizeObserver(() => { if (ready && !touched) fit(); else applyCam(); }).observe(view);
+
+applyCam(); draw(); drawPanel();
+load();
+}
+</script>
+</body>
+</html>
