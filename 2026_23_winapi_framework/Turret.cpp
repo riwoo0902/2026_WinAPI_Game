@@ -73,8 +73,10 @@ bool Turret::Shoot(TurretWeapon* weapon)
 	// 범위 안에서 가장 가까운 적
 	Object* target = nullptr;
 	float nearest = 0.f;
-	for (Object* enemy : GET_SINGLE(EnemyManager)->GetAliveEnemies())
+	for (Object* enemy : GET_SINGLE(EnemyManager)->GetEnemies())
 	{
+		if (enemy->IsDead() || !enemy->IsActive())
+			continue;
 		if (!Math::InCircle(GetPos(), weapon->radius,
 			enemy->GetPos(), enemy->GetSize().x / 2))
 			continue;

@@ -157,9 +157,6 @@
     <ClInclude Include="Component.h" />
     <ClInclude Include="Core.h" />
     <ClInclude Include="CurrencyManager.h" />
-    <ClInclude Include="DamageSystem.h" />
-    <ClInclude Include="CircleDamageSystem.h" />
-    <ClInclude Include="BoxDamageSystem.h" />
     <ClInclude Include="EnemyManager.h" />
     <ClInclude Include="LineObject.h" />
     <ClInclude Include="LrwResource.h" />
@@ -197,7 +194,6 @@
     <ClInclude Include="HoverButton.h" />
     <ClInclude Include="AttackRange.h" />
     <ClInclude Include="Weapon.h" />
-    <ClInclude Include="Sword.h" />
     <ClInclude Include="SpinEffect.h" />
     <ClInclude Include="HitParticle.h" />
     <ClInclude Include="framework.h" />
@@ -252,9 +248,6 @@
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="Core.cpp" />
     <ClCompile Include="CurrencyManager.cpp" />
-    <ClCompile Include="DamageSystem.cpp" />
-    <ClCompile Include="CircleDamageSystem.cpp" />
-    <ClCompile Include="BoxDamageSystem.cpp" />
     <ClCompile Include="EnemyManager.cpp" />
     <ClCompile Include="LineObject.cpp" />
     <ClCompile Include="LrwResource.cpp" />
@@ -283,7 +276,6 @@
     <ClCompile Include="SlimeDrop.cpp" />
     <ClCompile Include="HoverButton.cpp" />
     <ClCompile Include="AttackRange.cpp" />
-    <ClCompile Include="Sword.cpp" />
     <ClCompile Include="SpinEffect.cpp" />
     <ClCompile Include="HitParticle.cpp" />
     <ClCompile Include="GDISelector.cpp" />

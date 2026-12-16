@@ -78,8 +78,10 @@ void LightningWeapon::Chain(Object* start, vector<Object*>& hitEnemies)
         // 아직 안 맞은 적 중 가장 가까운 적
         Object* next = nullptr;
         float nearest = chainRange * chainRange;
-        for (Object* enemy : GET_SINGLE(EnemyManager)->GetAliveEnemies())
+        for (Object* enemy : GET_SINGLE(EnemyManager)->GetEnemies())
         {
+            if (enemy->IsDead() || !enemy->IsActive())
+                continue;
             if (std::find(hitEnemies.begin(), hitEnemies.end(), enemy) != hitEnemies.end())
                 continue;
 

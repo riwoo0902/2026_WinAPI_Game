@@ -20,7 +20,6 @@ const Vector2 ICON_SIZE = { 56, 56 };
 const Vector2 NAME_OFFSET_WITH_ICON = { 0, 32 };
 const Vector2 NAME_SIZE_WITH_ICON = { 100, 28 };
 
-// 비용은 노드 바로 아래에 재화마다 [아이콘 숫자] 로 나란히 쓴다
 const float COST_GAP = 16.f;                // 노드 아래 끝에서 비용 줄 가운데까지
 const float COST_ENTRY_WIDTH = 80.f;        // 재화 하나가 차지하는 가로 길이
 const Vector2 COST_ICON_SIZE = { 24, 24 };
@@ -31,6 +30,7 @@ const COLORREF COST_LACK_COLOR = RGB(255, 120, 120);   // 재화가 모자라면 빨갛게
 // CurrencyType 순서대로 비용 옆에 그리는 아이콘 (없는 키면 숫자만 쓴다)
 const wchar_t* const COST_ICON_KEYS[static_cast<int>(CurrencyType::END)] = { L"GoldIcon", L"DiaIcon" };
 
+//static 변수로 업그래이드 데이터를 저장해 오브젝트가 사라져도 업그래이드가 남는다.
 std::unordered_set<wstring> TechTreeNode::s_upgradedKeys;
 
 TechTreeNode::TechTreeNode()
@@ -206,6 +206,7 @@ NodeState TechTreeNode::CalcState()
 		if (prev->PrevComplete())
 			return NodeState::Hint;
 	}
+
 	return NodeState::Hidden;
 }
 

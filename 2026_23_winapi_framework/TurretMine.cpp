@@ -17,8 +17,10 @@ TurretMine::TurretMine()
 
 void TurretMine::Update()
 {
-	for (Object* enemy : GET_SINGLE(EnemyManager)->GetAliveEnemies())
+	for (Object* enemy : GET_SINGLE(EnemyManager)->GetEnemies())
 	{
+		if (enemy->IsDead() || !enemy->IsActive())
+			continue;
 		if (!Math::InCircle(GetPos(), GetSize().x / 2,
 			enemy->GetPos(), enemy->GetSize().x / 2))
 			continue;

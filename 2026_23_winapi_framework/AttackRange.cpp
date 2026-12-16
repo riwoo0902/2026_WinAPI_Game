@@ -64,11 +64,3 @@ void AttackRange::Render(HDC hdc)
 	constexpr BYTE FILL_ALPHA = 38;
 	Utils::DrawTextureAlpha(hdc, m_fillTex, GetPos(), GetSize(), FILL_ALPHA);
 }
-
-void AttackRange::Attack()
-{
-	/*auto* stat = GET_SINGLE(StatManager);
-	m_damageSystem.SetCenter(GetPos());
-	m_damageSystem.SetRadius(stat->Get(StatType::Range));
-	m_damageSystem.Attack((long long)stat->Get(StatType::Damage));*/
-}
