@@ -148,9 +148,6 @@
     <ClInclude Include="Cloud.h">
       <Filter>Engine\03. Object</Filter>
     </ClInclude>
-    <ClInclude Include="HitParticle.h">
-      <Filter>Engine\03. Object\Effect</Filter>
-    </ClInclude>
     <ClInclude Include="DemoTitleScene.h">
       <Filter>YANG</Filter>
     </ClInclude>
@@ -357,6 +354,12 @@
     <ClInclude Include="TurretBullet.h">
       <Filter>Game\Weapon</Filter>
     </ClInclude>
+    <ClInclude Include="HitParticle.h" />
+    <ClInclude Include="DeadFlag.h" />
+    <ClInclude Include="Events.h" />
+    <ClInclude Include="GasWeapon.h" />
+    <ClInclude Include="LightningWeapon.h" />
+    <ClInclude Include="TurretWeapon.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -410,9 +413,6 @@
     </ClCompile>
     <ClCompile Include="Cloud.cpp">
       <Filter>Engine\03. Object</Filter>
-    </ClCompile>
-    <ClCompile Include="HitParticle.cpp">
-      <Filter>Engine\03. Object\Effect</Filter>
     </ClCompile>
     <ClCompile Include="DemoTitleScene.cpp">
       <Filter>YANG</Filter>
@@ -599,5 +599,10 @@
     <ClCompile Include="TurretBullet.cpp">
       <Filter>Game\Weapon</Filter>
     </ClCompile>
+    <ClCompile Include="HitParticle.cpp" />
+    <ClCompile Include="DeadFlag.cpp" />
+    <ClCompile Include="GasWeapon.cpp" />
+    <ClCompile Include="LightningWeapon.cpp" />
+    <ClCompile Include="TurretWeapon.cpp" />
   </ItemGroup>
 </Project>
