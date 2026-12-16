@@ -14,6 +14,7 @@ public:
 	void Reset() override;
 public:
 	float GetDamage() const { return Damage + m_stackDamage; }
+	void Hit(Vector2 pos);	// 낙뢰 연출(ThunderStrike)이 번개가 치는 순간에 부른다. 데미지와 연쇄
 private:
 	void Strike(Vector2 pos);
 	void Chain(Object* start, vector<Object*>& hitEnemies);

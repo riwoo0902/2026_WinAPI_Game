@@ -9,6 +9,8 @@
 #include "Renderer.h"
 #include "DeadFlag.h"
 #include "LineObject.h"
+#include "ThunderStrike.h"
+#include "LightningBolt.h"
 
 void LightningWeapon::Init()
 {
@@ -56,8 +58,14 @@ void LightningWeapon::Reset()
 
 void LightningWeapon::Strike(Vector2 pos)
 {
-    vector<Object*> hits = CircleAttack(pos, radius, GetDamage());
+    // 바로 때리지 않고 낙뢰 연출(ThunderStrike)부터 만든다
+    // 먹구름이 다 커지고 번개가 치는 순간에 연출 쪽에서 Hit을 부른다
     SpawnStrikeEffect(pos);
+}
+
+void LightningWeapon::Hit(Vector2 pos)
+{
+    vector<Object*> hits = CircleAttack(pos, radius, GetDamage());
 
     AddStack((int)hits.size());
 
@@ -118,15 +126,9 @@ void LightningWeapon::SpawnStrikeEffect(Vector2 pos)
     if (scene == nullptr)
         return;
 
-    Object* effect = scene->AddObject<Object>(Layer::Effect);
-    effect->SetPos(pos);
-    effect->SetSize({ 50, 50 });
-
-    Renderer* render = effect->AddComponent<Renderer>();
-    render->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"LightningEffect"));
-
-    DeadFlag* flag = effect->AddComponent<DeadFlag>();
-    flag->SetLifeTime(0.5f);
+    // 먹구름, 번개 줄기, 바닥 섬광을 차례로 보여 주는 낙뢰 연출
+    ThunderStrike* strike = scene->AddObject<ThunderStrike>(Layer::Effect);
+    strike->SetPos(pos);
 }
 
 void LightningWeapon::SpawnChainEffect(Vector2 start, Vector2 end)
@@ -135,10 +137,7 @@ void LightningWeapon::SpawnChainEffect(Vector2 start, Vector2 end)
     if (scene == nullptr)
         return;
 
-    LineObject* line = scene->AddObject<LineObject>(Layer::Effect);
-    line->SetLine(start, end);
-    line->SetPen(GET_SINGLE(ResourceManager)->GetPen(PenType::Lightning));
-
-    DeadFlag* flag = line->AddComponent<DeadFlag>();
-    flag->SetLifeTime(0.15f);
+    // 적에서 적으로 튕기는 꺾인 번개 선
+    LightningBolt* bolt = scene->AddObject<LightningBolt>(Layer::Effect);
+    bolt->SetLine(start, end);
 }

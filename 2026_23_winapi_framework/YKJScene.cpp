@@ -9,15 +9,18 @@
 #include "Slime.h"
 #include "StatManager.h"
 #include "WeaponManager.h"
+#include "LightningWeapon.h"   // [테스트용] 아래 번개 무기 장착 줄과 같이 지운다
 #include "ResourceManager.h"
 #include "EnemyManager.h"
 #include "GoldUI.h"
 #include "IrisEffect.h"
 #include "RoundIntro.h"
+#include "SoundManager.h"
 
 constexpr float ROUND_TIME = 30.f;
 constexpr int MAX_ENEMY = 30;           // 화면에 동시에 있을 수 있는 슬라임 수
 const float END_WAIT_TIME = 2.f;        // GameEnd를 보여 준 뒤 메뉴로 넘어가기까지의 시간
+const float BGM_VOLUME = 0.5f;          // 배경음악 크기 (0 ~ 1), 타이틀과 같은 크기
 
 void YKJScene::Init()
 {
@@ -59,6 +62,24 @@ void YKJScene::Init()
 	m_remainTime = ROUND_TIME;
 	m_state = BattleState::Intro;
 	m_stateTimer = 0.f;
+
+	// 전투 배경음악. 끝나면 알아서 처음부터 다시 나온다
+	GET_SINGLE(SoundManager)->SetBGMVolume(BGM_VOLUME);
+	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\battle_bgm.ogg");
+
+	// [테스트용] 낙뢰 연출을 확인하려고 번개 무기를 바로 들고 시작한다. 확인이 끝나면 이 두 줄을 지운다
+	GET_SINGLE(WeaponManager)->lightning->canUse = true;
+	GET_SINGLE(WeaponManager)->SetWeapon(WeaponType::Lightning);
+	// [테스트용] 연쇄 번개도 강화 없이 바로 켠다. 위의 두 줄과 같이 지운다
+	GET_SINGLE(WeaponManager)->lightning->isChain = true;
+	// [테스트용] 일정 시간마다 저절로 떨어지는 번개도 바로 켠다. 위의 줄들과 같이 지운다
+	GET_SINGLE(WeaponManager)->lightning->isAutoStrike = true;
+}
+
+void YKJScene::OnRelease()
+{
+	// 전투 화면을 떠날 때 배경음악을 끈다
+	GET_SINGLE(SoundManager)->StopBGM();
 }
 
 void YKJScene::OnUpdate()
