@@ -131,7 +131,7 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 			lightning->chainRange += 130.f;
 
 			lightning->isAutoStrike = true;
-			lightning->autoStrikeDelay = 0.3f;
+			lightning->autoStrikeDelay = 3;
 
 			lightning->isStackDamage = true;
 			lightning->stackDamagePerHit = 0.5f;

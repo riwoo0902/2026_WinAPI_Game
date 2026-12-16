@@ -54,9 +54,15 @@ bool Turret::LayMine(TurretWeapon* weapon)
 	if (scene == nullptr)
 		return false;
 
-	// 원 안의 랜덤한 위치 (sqrt 를 써야 가운데로 몰리지 않음)
-	float angle = (rand() % 360) * (PI / 180.f);
+	float angle = DegToRad(rand() % 360);// value / 180.f * PI; 
+	// 각도를 라디안 으로 번환 -> 범위 0 <= angle < 2 * PI
+	
+	// 위 요약 -> 원은 반지름의 절반까지의 원의 넓이는 천제의 1/4 뿐이라서 
+	// 거리를 그냥 랜덤을 돌리면 면적당 지뢰수가 일정하지 않고 중앙에 지뢰가 몰리게 된다.
+	// 그래서 sqrt으로 제곱근을 구해서 면적당지뢰수를 일정하게 한다. 
 	float dist = weapon->radius * std::sqrt((rand() % 1001) / 1000.f);
+
+	// 삼각함수
 	Vector2 pos = GetPos() + Vector2{ std::cos(angle), std::sin(angle) } * dist;
 
 	TurretMine* mine = scene->AddObject<TurretMine>(Layer::Default);

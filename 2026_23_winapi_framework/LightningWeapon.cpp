@@ -64,6 +64,7 @@ void LightningWeapon::Strike(Vector2 pos)
     if (isChain && !hits.empty())
     {
         // 모든 줄기가 같이 써서 이미 맞은 적은 다시 안 맞음 (줄기마다 다른 적으로 갈라짐)
+        // set 안 쓴 이유 -> set비교 연산자 만들고 vector로 형변환 때려야 하는데 귀찮아서
         vector<Object*> hitEnemies = hits;
         for (int i = 0; i < chainBoltCount; ++i)
             Chain(hits[0], hitEnemies);
@@ -98,7 +99,7 @@ void LightningWeapon::Chain(Object* start, vector<Object*>& hitEnemies)
 
         Health* health = next->GetComponent<Health>();
         if (health != nullptr)
-            health->TakeDamage((long long)std::round(GetDamage()));
+            health->TakeDamage((long long)std::round(GetDamage()));// round 반올림
         AddStack(1);
 
         hitEnemies.push_back(next);
