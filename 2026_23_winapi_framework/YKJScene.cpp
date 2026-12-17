@@ -68,12 +68,12 @@ void YKJScene::Init()
 	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\battle_bgm.ogg");
 
 	// [테스트용] 낙뢰 연출을 확인하려고 번개 무기를 바로 들고 시작한다. 확인이 끝나면 이 두 줄을 지운다
-	GET_SINGLE(WeaponManager)->lightning->canUse = true;
-	GET_SINGLE(WeaponManager)->SetWeapon(WeaponType::Lightning);
-	// [테스트용] 연쇄 번개도 강화 없이 바로 켠다. 위의 두 줄과 같이 지운다
-	GET_SINGLE(WeaponManager)->lightning->isChain = true;
-	// [테스트용] 일정 시간마다 저절로 떨어지는 번개도 바로 켠다. 위의 줄들과 같이 지운다
-	GET_SINGLE(WeaponManager)->lightning->isAutoStrike = true;
+	//GET_SINGLE(WeaponManager)->lightning->canUse = true;
+	//GET_SINGLE(WeaponManager)->SetWeapon(WeaponType::Lightning);
+	//// [테스트용] 연쇄 번개도 강화 없이 바로 켠다. 위의 두 줄과 같이 지운다
+	//GET_SINGLE(WeaponManager)->lightning->isChain = true;
+	//// [테스트용] 일정 시간마다 저절로 떨어지는 번개도 바로 켠다. 위의 줄들과 같이 지운다
+	//GET_SINGLE(WeaponManager)->lightning->isAutoStrike = true;
 }
 
 void YKJScene::OnRelease()
