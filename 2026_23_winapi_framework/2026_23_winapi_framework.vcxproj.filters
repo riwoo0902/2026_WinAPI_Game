@@ -597,4 +597,7 @@
     <ClCompile Include="LightningWeapon.cpp" />
     <ClCompile Include="TurretWeapon.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
+  </ItemGroup>
 </Project>

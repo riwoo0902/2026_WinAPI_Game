@@ -3,6 +3,7 @@
 #include "Core.h"
 #include "Texture.h"
 #include "ResourceManager.h"
+#include "SceneManager.h"
 
 // ---- 시간 (연출을 시작한 뒤로 흐른 초) ----
 const float ZOOM_HOLD_TIME = 0.3f;    // 여기까지는 크게 확대한 채로 멈춰 있는다
@@ -38,6 +39,8 @@ void RoundIntro::Update()
 	m_timer += fDT;
 	if (m_timer >= END_TIME)
 		m_isPlaying = false;
+
+	ApplyZoom();
 }
 
 void RoundIntro::Render(HDC hdc)
@@ -45,17 +48,13 @@ void RoundIntro::Render(HDC hdc)
 	if (!m_isPlaying)
 		return;
 
-	// 1. 지금까지 그려진 게임 화면을 확대한다
-	float zoom = GetZoom();
-	if (zoom > END_ZOOM)
-		ZoomScreen(hdc, zoom);
-
-	// 2. 확대한 화면 위에 어두운 판을 덮는다
+	// 게임 화면의 확대는 씬의 카메라가 하고, 여기서는 그 위에 덮을 것만 그린다
+	// 1. 어두운 판을 덮는다
 	float fade = GetFade();
 	Utils::DrawAlpha(hdc, { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 }, { WINDOW_WIDTH, WINDOW_HEIGHT },
 		DIM_COLOR, (BYTE)(DIM_ALPHA * fade));
 
-	// 3. 그 위에 글씨를 쓴다. 어두운 판과 같은 비율로 옅어진다
+	// 2. 그 위에 글씨를 쓴다. 어두운 판과 같은 비율로 옅어진다
 	DrawRoundText(hdc, (BYTE)(255 * fade));
 }
 
@@ -64,6 +63,9 @@ void RoundIntro::Play(int round)
 	m_round = round;
 	m_timer = 0.f;
 	m_isPlaying = true;
+
+	// Update가 불리기 전에 그려지는 첫 화면부터 확대되어 있게 한다
+	ApplyZoom();
 }
 
 float RoundIntro::GetZoom() const
@@ -94,22 +96,15 @@ float RoundIntro::GetFade() const
 	return std::clamp(1.f - t, 0.f, 1.f);
 }
 
-void RoundIntro::ZoomScreen(HDC hdc, float zoom)
+void RoundIntro::ApplyZoom()
 {
-	// 화면 가운데에서 (화면 크기 / 배율)만큼만 잘라 낸다. 3배면 가운데 1/3만
-	int srcWidth = (int)(WINDOW_WIDTH / zoom);
-	int srcHeight = (int)(WINDOW_HEIGHT / zoom);
-	int srcX = (WINDOW_WIDTH - srcWidth) / 2;
-	int srcY = (WINDOW_HEIGHT - srcHeight) / 2;
+	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
+	float zoom = GetZoom();
+	scene->cameraZoom = { zoom, zoom };
 
-	// 자기 자신 위에 바로 늘려 그리면 그림이 깨져서, 임시 버퍼에 먼저 늘려 담은 뒤 다시 가져온다
-	HDC temp = GET_SINGLE(Core)->GetTempDC();
-
-	// COLORONCOLOR: 늘릴 때 색을 섞지 않고 그대로 복사해서 도트가 뭉개지지 않는다
-	::SetStretchBltMode(temp, COLORONCOLOR);
-	::StretchBlt(temp, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT,
-		hdc, srcX, srcY, srcWidth, srcHeight, SRCCOPY);
-	::BitBlt(hdc, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, temp, 0, 0, SRCCOPY);
+	// 확대는 화면 왼쪽 위를 기준으로 되기 때문에, 커진 만큼의 절반을 카메라로 밀어서 화면 가운데를 비춘다
+	// 배율이 1이면 카메라 위치도 { 0, 0 }이 되어 평소 화면으로 돌아온다
+	scene->cameraPos = Vec2(WINDOW_WIDTH, WINDOW_HEIGHT) * ((zoom - 1.f) / 2.f);
 }
 
 void RoundIntro::DrawRoundText(HDC hdc, BYTE alpha)

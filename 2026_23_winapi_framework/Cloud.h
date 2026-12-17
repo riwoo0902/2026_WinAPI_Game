@@ -1,10 +1,9 @@
 #pragma once
 #include "Object.h"
-#include "IUIObject.h"
 
 class Texture;
 class Cloud :
-    public Object, public IUIObject
+    public Object
 {
 public:
     Cloud();

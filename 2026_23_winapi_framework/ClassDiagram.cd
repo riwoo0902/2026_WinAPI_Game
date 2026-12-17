@@ -8,14 +8,14 @@
     </TypeIdentifier>
   </Class>
   <Class Name="AutoAttackRange" Collapsed="true">
-    <Position X="2.5" Y="3.25" Width="1.5" />
+    <Position X="27.25" Y="6.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AQQAAAQCAABBAAAAAAAAAAAAAAAEAQAAAAAAAAABAAQ=</HashCode>
       <FileName>AutoAttackRange.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="IrisEffect" Collapsed="true">
-    <Position X="13.75" Y="1.75" Width="1.5" />
+    <Position X="38.5" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAAAALIAAAAAAAAAAAAAAAAEAAABBAAAiAAAQ=</HashCode>
       <FileName>IrisEffect.h</FileName>
@@ -23,15 +23,15 @@
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="RoundIntro" Collapsed="true">
-    <Position X="18.25" Y="1.75" Width="1.5" />
+    <Position X="40.75" Y="3.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>QAUAIEEAgAAAAAAAAAAABAAAAAQAAAAAkBAAAAAABAQ=</HashCode>
+      <HashCode>AAUAIEEAgAAAAAAAAAAABAAAAAQAAAAAkBAAAAAABAQ=</HashCode>
       <FileName>RoundIntro.h</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="ThunderStrike" Collapsed="true">
-    <Position X="22.75" Y="1.75" Width="1.5" />
+    <Position X="36.25" Y="3.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAAAIAAAAAAAAAAAAAAAACAAQgABIAAAAAAAQ=</HashCode>
       <FileName>ThunderStrike.h</FileName>
@@ -52,7 +52,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="HoverButton" Collapsed="true">
-    <Position X="12.75" Y="5.75" Width="1.5" />
+    <Position X="12.75" Y="6" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQACAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAQAAAA=</HashCode>
       <FileName>HoverButton.h</FileName>
@@ -165,15 +165,14 @@
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="Cloud" Collapsed="true">
-    <Position X="47.5" Y="1.75" Width="1.5" />
+    <Position X="29.5" Y="3.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAAAAAAgAAAAAAABAQAAAAAgAAABAAAAAAAAA=</HashCode>
       <FileName>Cloud.h</FileName>
     </TypeIdentifier>
-    <Lollipop Position="0.2" />
   </Class>
   <Class Name="AttackRange" Collapsed="true">
-    <Position X="2.5" Y="1.75" Width="1.5" />
+    <Position X="27.25" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AgQAAQAAAAAAAAAAAAAAAAABAAAAgACABBAAAAAAEAA=</HashCode>
       <FileName>AttackRange.h</FileName>
@@ -182,7 +181,7 @@
   <Class Name="Object" Collapsed="true">
     <Position X="26.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>RMREEAQEAwAIEACgkAIMFYgQEADAABQMABAkAIIAAgQ=</HashCode>
+      <HashCode>RMREEAQEAwAIEACgkAIMFYgQEADAABQMABAEAIIAAAQ=</HashCode>
       <FileName>Object.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -222,14 +221,14 @@
     </TypeIdentifier>
   </Class>
   <Class Name="Button" Collapsed="true">
-    <Position X="19.5" Y="5.75" Width="1.5" />
+    <Position X="19.25" Y="6" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAAAAAAAAAAEAAAAAAAAAAgAIAAAAAAEEAAAA=</HashCode>
       <FileName>Button.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="UIObject" Collapsed="true">
-    <Position X="4.75" Y="1.75" Width="1.5" />
+    <Position X="29.5" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAgAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>UIObject.h</FileName>
@@ -272,21 +271,21 @@
     </TypeIdentifier>
   </Class>
   <Class Name="Health" Collapsed="true">
-    <Position X="15" Y="5.75" Width="1.5" />
+    <Position X="14.75" Y="6" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAQCZAAAAAAAAAAAAAAEAAAAABAAAAgCAAAhEAAAAA=</HashCode>
       <FileName>Health.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Component" Collapsed="true">
-    <Position X="13.75" Y="4.5" Width="1.5" />
+    <Position X="11.75" Y="4.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AEQgEAAIAoAAAAAAAAAAAAAAAAAAAAAAABBgAACAAAQ=</HashCode>
       <FileName>Component.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="DeadFlag" Collapsed="true">
-    <Position X="24" Y="5.75" Width="1.5" />
+    <Position X="23.75" Y="6" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAgAAAACAAAAAAAYAAAAAAAAAAAAAAAAAAAAAQAA=</HashCode>
       <FileName>DeadFlag.h</FileName>
@@ -300,56 +299,56 @@
     </TypeIdentifier>
   </Class>
   <Class Name="Animator" Collapsed="true">
-    <Position X="1.5" Y="5.75" Width="1.5" />
+    <Position X="12.75" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AASAACAAAAhQAAABAAAAAAAAAAACAAAAhBAQAAIAAAA=</HashCode>
       <FileName>Animator.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Rigidbody" Collapsed="true">
-    <Position X="3.75" Y="5.75" Width="1.5" />
+    <Position X="14.75" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AABAAIUkSoAARAgoEAAAAAAUgAggAEQgBAAACAAAAAE=</HashCode>
       <FileName>Rigidbody.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="BoxCollider" Collapsed="true">
-    <Position X="8.25" Y="7.25" Width="1.5" />
+    <Position X="18.5" Y="8.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAACAAAAAAAAAACAAAAAAAAAAAAIAAAA=</HashCode>
       <FileName>BoxCollider.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="CircleCollider" Collapsed="true">
-    <Position X="10.5" Y="7.25" Width="1.5" />
+    <Position X="21" Y="8.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAIAAAAAAAAAAAgAAAAAAAAAAAAAAgAAAA=</HashCode>
       <FileName>CircleCollider.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Collider" Collapsed="true">
-    <Position X="9.25" Y="5.75" Width="1.5" />
+    <Position X="19.25" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>UAgAIAAAAAAAAAIAgAAAAAAAIAABIAUQBBGAACYAAAA=</HashCode>
       <FileName>Collider.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Renderer" Collapsed="true">
-    <Position X="17.25" Y="5.75" Width="1.5" />
+    <Position X="17" Y="6" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAEAAAAAAIAAAAAAAAACACAAAAAAABCAAAAAAAA=</HashCode>
       <FileName>Renderer.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TextComponent" Collapsed="true">
-    <Position X="21.75" Y="5.75" Width="1.5" />
+    <Position X="21.5" Y="6" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAgAAgIAIAAAAAAAAIAAAABAAAAIAAAA=</HashCode>
       <FileName>TextComponent.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TextureRenderer" Collapsed="true">
-    <Position X="26.25" Y="5.75" Width="1.5" />
+    <Position X="21.5" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAgAAAAAAAAAAACAAAAAAABAAAAAAAAA=</HashCode>
       <FileName>TextureRenderer.h</FileName>
@@ -363,7 +362,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="GoldUI" Collapsed="true">
-    <Position X="9.25" Y="1.75" Width="1.5" />
+    <Position X="34" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhACAAAAAAA=</HashCode>
       <FileName>GoldUI.h</FileName>
@@ -371,7 +370,7 @@
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="CoinPop" Collapsed="true">
-    <Position X="16" Y="1.75" Width="1.5" />
+    <Position X="40.75" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAAAAAAgAAAAAAAAAAAAAAAgAAQBAAAAAAAAQ=</HashCode>
       <FileName>CoinPop.h</FileName>
@@ -392,7 +391,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="WeaponSlot" Collapsed="true">
-    <Position X="4.75" Y="3.25" Width="1.5" />
+    <Position X="29.5" Y="6.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAQIAAAAEAgAAAAAAAEAAAKEAAAAAIAABAAAAAAACA=</HashCode>
       <FileName>WeaponSlot.h</FileName>
@@ -406,7 +405,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="LineObject" Collapsed="true">
-    <Position X="43" Y="1.75" Width="1.5" />
+    <Position X="26.25" Y="7.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAACAAAAAAAAAAAAJAAAAAAAAAAAQABAAAAAAEIA=</HashCode>
       <FileName>LineObject.h</FileName>
@@ -476,49 +475,49 @@
     </TypeIdentifier>
   </Class>
   <Class Name="Turret" Collapsed="true">
-    <Position X="45.25" Y="1.75" Width="1.5" />
+    <Position X="27.25" Y="3.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAQAAEAAABAAAABAAAAAAAEAAAACAABACAAAAAAA=</HashCode>
       <FileName>Turret.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TurretMine" Collapsed="true">
-    <Position X="49.75" Y="1.75" Width="1.5" />
+    <Position X="31.75" Y="3.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAQAAAAAAAAAAAAAAAAgAAAAAAAAAABCAAAAAAAA=</HashCode>
       <FileName>TurretMine.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TurretBullet" Collapsed="true">
-    <Position X="7" Y="1.75" Width="1.5" />
+    <Position X="31.75" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>QAYAAQAAAAAAAAAAAAAAAAAAAAAAAgAAABACAAgAAAA=</HashCode>
       <FileName>TurretBullet.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PoisonArea" Collapsed="true">
-    <Position X="11.5" Y="1.75" Width="1.5" />
+    <Position X="36.25" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAQAAAAAIAAAAAAAAAAAAAAAAAACAABACAAAAAAQ=</HashCode>
       <FileName>PoisonArea.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Slow" Collapsed="true">
-    <Position X="6" Y="5.75" Width="1.5" />
+    <Position X="17" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAABAACAAAAIAAAAAAAAAAAACAAAAAAAAAAAA=</HashCode>
       <FileName>Slow.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SpinEffect" Collapsed="true">
-    <Position X="20.5" Y="1.75" Width="1.5" />
+    <Position X="34" Y="3.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAQAAAAAAAAAAAAAAAAAACAAAAAAAABAAAAAAEAA=</HashCode>
       <FileName>SpinEffect.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="HitParticle" Collapsed="true">
-    <Position X="25" Y="1.75" Width="1.5" />
+    <Position X="38.5" Y="3.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAEAAA=</HashCode>
       <FileName>HitParticle.h</FileName>

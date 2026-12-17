@@ -2,7 +2,7 @@
 #include "YKJScene.h"
 #include "SceneManager.h"
 #include "CurrencyManager.h"
-#include "Background.h"
+#include "Renderer.h"
 #include "Cloud.h"
 #include "BattleArea.h"
 #include "AttackRange.h"
@@ -24,10 +24,14 @@ const float BGM_VOLUME = 0.5f;          // 배경음악 크기 (0 ~ 1), 타이틀과 같은 
 
 void YKJScene::Init()
 {
-	Background* bg = AddObject<Background>(Layer::BackGround);
+	GET_SINGLE(WeaponManager)->Reset();
+
+	// Background는 화면에 고정되는 UI라서 카메라 확대가 안 먹는다
+	// 라운드 시작 연출에서 같이 확대되도록 일반 오브젝트에 그림을 붙여서 쓴다
+	Object* bg = AddObject<Object>(Layer::BackGround);
 	bg->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
 	bg->SetSize({ WINDOW_WIDTH, WINDOW_HEIGHT });
-	bg->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"BattleBackGround"));
+	bg->AddComponent<Renderer>()->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"BattleBackGround"));
 
 	constexpr int CLOUD_COUNT = 3;
 	for (int i = 0; i < CLOUD_COUNT; ++i)
@@ -51,8 +55,8 @@ void YKJScene::Init()
 	m_iris->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
 	m_iris->Open();
 
-	// 라운드 시작 연출. 이 오브젝트가 그려지는 순간까지의 게임 화면을 확대하기 때문에
-	// 골드 표시보다는 뒤에, 화면을 여는 효과(m_iris)보다는 앞에 그려지도록 순서를 그 사이로 준다
+	// 라운드 시작 연출. 씬의 카메라를 확대했다가 되돌리고, 어두운 판과 글씨를 그린다
+	// 골드 표시는 덮고 화면을 여는 효과(m_iris)에는 가려지도록 순서를 그 사이로 준다
 	m_intro = AddObject<RoundIntro>(Layer::UI);
 	m_intro->SetZOrder(50);
 	m_intro->Play(m_round);
