@@ -57,9 +57,9 @@ float IrisEffect::GetRadius(float time) const
 	{
 		// 2단계: 작은 원이 살짝 부푼다
 		// rate * rate * (3 - 2 * rate)는 0에서 1로 가는데, 천천히 출발해서 천천히 멈추는 값이다
-		float rate = (time - SHRINK_TIME) / SWELL_TIME;
-		float smooth = rate * rate * (3.f - 2.f * rate);
-		return HOLD_RADIUS + SWELL_SIZE * smooth;
+			float rate = (time - SHRINK_TIME) / SWELL_TIME;
+			float smooth = rate * rate * (3.f - 2.f * rate);
+			return HOLD_RADIUS + SWELL_SIZE * smooth;
 	}
 
 	// 3단계: 부푼 원이 0까지 닫힌다
@@ -124,15 +124,13 @@ void IrisEffect::Open()
 bool IrisEffect::IsClosed() const
 {
 	// 다 닫히고 까만 화면으로 잠깐 있는 시간까지 지났는지
-	return m_state == State::Close && m_timer >= PLAY_TIME + BLACK_TIME;
+	return m_state == State::Close && m_timer >= PLAY_TIME + BLACK_TIME;	
 }
 
 void IrisEffect::SetStartRadius()
 {
-	// 원의 중심에서 가장 먼 화면 구석까지의 거리를 처음 반지름으로 잡는다
+	// 원의 중심(화면 한가운데)에서 화면 구석까지의 거리를 처음 반지름으로 잡는다
 	// 그래야 그 크기일 때 화면이 하나도 가려지지 않는다
 	Vec2 center = GetPos();
-	float farX = std::max(center.x, WINDOW_WIDTH - center.x);
-	float farY = std::max(center.y, WINDOW_HEIGHT - center.y);
-	m_startRadius = std::sqrt(farX * farX + farY * farY);
+	m_startRadius = std::sqrt(center.x * center.x + center.y * center.y);
 }

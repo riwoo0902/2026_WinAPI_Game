@@ -239,7 +239,7 @@ void Slime::SetFlash(bool flash)
 	m_idle->SetLeftTop({ 0, idleY });
 	m_hop->SetLeftTop({ 0, idleY + FRAME_SIZE });
 	if (m_land != nullptr)
-		m_land->SetLeftTop({ FRAME_SIZE * LAND_FRAME, idleY + FRAME_SIZE });
+		m_land->SetLeftTop({ FRAME_SIZE * LAND_FRAME, idleY + FRAME_SIZE });	
 }
 
 int Slime::GetShade() const
