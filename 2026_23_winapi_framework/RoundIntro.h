@@ -18,7 +18,7 @@ public:
 private:
     float GetZoom() const;
     float GetFade() const;
-    void ZoomScreen(HDC hdc, float zoom);
+    void ApplyZoom();
     void DrawRoundText(HDC hdc, BYTE alpha);
     void DrawPart(HDC hdc, Texture* tex, int srcX, int srcWidth, int destX, BYTE alpha);
 private:

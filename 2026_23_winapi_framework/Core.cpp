@@ -81,6 +81,8 @@ void Core::CreateBackBuffer()
 	m_hTempBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);
 	m_hTempDC = ::CreateCompatibleDC(m_hDC);
 	m_hOldTempBit = (HBITMAP)::SelectObject(m_hTempDC, m_hTempBit);
+	// 확대된 화면을 이 버퍼로 줄여서 복사할 때 색이 어두워지지 않게 한다
+	::SetStretchBltMode(m_hTempDC, COLORONCOLOR);
 
 	m_hAlphaBit = ::CreateCompatibleBitmap(m_hDC, 1, 1);
 	m_hAlphaDC = ::CreateCompatibleDC(m_hDC);

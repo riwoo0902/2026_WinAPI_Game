@@ -11,7 +11,8 @@ public:
     void ResetKillCount() { m_killCount = 0; }
 public:
     const vector<Object*>& GetEnemies() const { return m_enemies; }
-    vector<Object*> GetAliveEnemies() const;   // 죽지 않고 활성화된 적 (복사본)
+    // 죽지 않고 활성화된 적만 새로 모아서 준다. 랜덤으로 뽑을 때만 쓰고, 그냥 돌 때는 GetEnemies()
+    vector<Object*> GetAliveEnemies() const;
     int GetKillCount() const { return m_killCount; }
 private:
     vector<Object*> m_enemies;   // 살아있는 적 명단
