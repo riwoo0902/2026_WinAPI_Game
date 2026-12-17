@@ -52,7 +52,7 @@ float IrisEffect::GetRadius(float time) const
 		float remain = (1.f - rate) * (1.f - rate);
 		return HOLD_RADIUS + (m_startRadius - HOLD_RADIUS) * remain;
 	}
-
+	//위에서 리턴을 해주기 때문에 else if를 굳이 안써도됨
 	if (time < SHRINK_TIME + SWELL_TIME)
 	{
 		// 2단계: 작은 원이 살짝 부푼다

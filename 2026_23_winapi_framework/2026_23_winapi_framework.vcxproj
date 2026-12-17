@@ -190,6 +190,8 @@
     <ClInclude Include="AutoAttackRange.h" />
     <ClInclude Include="IrisEffect.h" />
     <ClInclude Include="RoundIntro.h" />
+    <ClInclude Include="ThunderStrike.h" />
+    <ClInclude Include="LightningBolt.h" />
     <ClInclude Include="SlimeDrop.h" />
     <ClInclude Include="HoverButton.h" />
     <ClInclude Include="AttackRange.h" />
@@ -216,13 +218,8 @@
     <ClInclude Include="UIObject.h" />
     <ClInclude Include="WeaponManager.h" />
     <ClInclude Include="CoinPop.h" />
-    <ClInclude Include="DeadFlag.h" />
-    <ClInclude Include="Events.h" />
-    <ClInclude Include="GasWeapon.h" />
-    <ClInclude Include="LightningWeapon.h" />
     <ClInclude Include="PerfProbe.h" />
     <ClInclude Include="TextureRenderer.h" />
-    <ClInclude Include="TurretWeapon.h" />
     <ClInclude Include="Turret.h" />
     <ClInclude Include="TurretMine.h" />
     <ClInclude Include="TurretBullet.h" />
@@ -273,6 +270,8 @@
     <ClCompile Include="AutoAttackRange.cpp" />
     <ClCompile Include="IrisEffect.cpp" />
     <ClCompile Include="RoundIntro.cpp" />
+    <ClCompile Include="ThunderStrike.cpp" />
+    <ClCompile Include="LightningBolt.cpp" />
     <ClCompile Include="SlimeDrop.cpp" />
     <ClCompile Include="HoverButton.cpp" />
     <ClCompile Include="AttackRange.cpp" />
@@ -300,13 +299,9 @@
     <ClCompile Include="UIObject.cpp" />
     <ClCompile Include="WeaponManager.cpp" />
     <ClCompile Include="CoinPop.cpp" />
-    <ClCompile Include="DeadFlag.cpp" />
-    <ClCompile Include="GasWeapon.cpp" />
-    <ClCompile Include="LightningWeapon.cpp" />
     <ClCompile Include="PoisonArea.cpp" />
     <ClCompile Include="Slow.cpp" />
     <ClCompile Include="TextureRenderer.cpp" />
-    <ClCompile Include="TurretWeapon.cpp" />
     <ClCompile Include="Turret.cpp" />
     <ClCompile Include="TurretMine.cpp" />
     <ClCompile Include="TurretBullet.cpp" />

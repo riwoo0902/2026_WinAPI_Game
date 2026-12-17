@@ -12,6 +12,7 @@ public:
     void Init() override;
     void OnUpdate() override;
     void OnRender(HDC hdc) override;
+    void OnRelease() override;
 private:
     void IntroUpdate();
     void SpawnEnemie();

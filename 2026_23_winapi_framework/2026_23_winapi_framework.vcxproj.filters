@@ -160,6 +160,12 @@
     <ClInclude Include="RoundIntro.h">
       <Filter>YANG</Filter>
     </ClInclude>
+    <ClInclude Include="ThunderStrike.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="LightningBolt.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
     <ClInclude Include="IrisEffect.h">
       <Filter>YANG</Filter>
     </ClInclude>
@@ -414,6 +420,12 @@
       <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="RoundIntro.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="ThunderStrike.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="LightningBolt.cpp">
       <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="IrisEffect.cpp">

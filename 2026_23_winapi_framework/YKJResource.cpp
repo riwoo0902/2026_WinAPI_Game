@@ -19,4 +19,6 @@ void YKJResource::LoadResource()
 	GET_SINGLE(ResourceManager)->LoadTexture(L"RoundText", L"Texture\\round_text.bmp");
 	GET_SINGLE(ResourceManager)->LoadTexture(L"RoundDigits", L"Texture\\round_digits.bmp");
 	GET_SINGLE(ResourceManager)->LoadTexture(L"IrisHole", L"Texture\\iris_hole.bmp");
+	GET_SINGLE(ResourceManager)->LoadTexture(L"ThunderCloud", L"Texture\\thunder_cloud.bmp");
+	GET_SINGLE(ResourceManager)->LoadTexture(L"LightningImpact", L"Texture\\lightning_impact.bmp");
 }
