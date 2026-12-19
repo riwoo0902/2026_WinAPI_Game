@@ -40,9 +40,12 @@ void Time::Update()
 
 void Time::UpdateTitle()
 {
+	// Release build keeps the window title as GAME_TITLE (SlimeSlayer). FPS and DT are shown only in Debug.
+#ifdef _DEBUG
 	wstring strTitle = std::format(
 		L"FPS: {0} DT: {1:.6f} Mouse: {2}, {3}",
 		m_fps, m_dt, GET_MOUSEPOS.x, GET_MOUSEPOS.y);
 	::SetWindowText(GET_SINGLE(Core)->GetHwnd(),
 		strTitle.c_str());
+#endif
 }
