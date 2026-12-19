@@ -69,7 +69,7 @@ void SwordWeapon::Reset()
 
 void SwordWeapon::SwordAttack(Vector2 pos)
 {
-    CircleAttack(pos, radius, Damage);
+    CircleAttack(pos, GetRadius(), GetDamage());
 
     SpawnSwordEffect(pos);
 }

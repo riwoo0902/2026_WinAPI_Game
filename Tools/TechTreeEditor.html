@@ -23,7 +23,8 @@ button.on{background:var(--acc);border-color:var(--acc);color:#1c1c21}
 button.danger{color:var(--bad)}
 #status{margin-left:auto;font-size:13px;color:var(--sub)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
-#view{position:relative;overflow:hidden;background-color:var(--field);background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);touch-action:none;cursor:default}
+#view{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;background-color:var(--field);background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);touch-action:none;cursor:default}
+#view *{-webkit-user-drag:none;user-select:none}
 #view.pan{cursor:grabbing}
 #view.space{cursor:grab}
 #world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
@@ -230,13 +231,14 @@ const HELP = `<ul class="muted">
   <li><kbd>Shift</kbd>+클릭 또는 <b>잇기</b>: 마지막에 누른 노드 → 누른 노드로 잇기 (한 번 더 하면 끊기)</li>
   <li>빈 곳 더블클릭: 노드 추가 / 방향키: 선택한 노드 한 칸씩 옮기기</li>
   <li><kbd>Delete</kbd>: 삭제, <kbd>Ctrl</kbd>+<kbd>A</kbd>: 전체 선택, <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd>: 취소 / 다시</li>
+  <li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd>: 선택한 노드 복사 / 잘라내기 / 마우스 자리에 붙여넣기, <kbd>Ctrl</kbd>+<kbd>D</kbd>: 바로 복제 (복사한 것끼리의 연결은 그대로)</li>
 </ul>`;
 
 function drawPanel(){
   if (picked.size > 1){
     panel.innerHTML = `<h2>노드 ${picked.size}개 선택</h2>
       <p class="muted">아무 선택된 노드나 잡고 끌면 같이 옮겨져요.</p>
-      <div class="acts"><button id="bClear">선택 해제</button><button id="bDelMany" class="danger">${picked.size}개 삭제</button></div>
+      <div class="acts"><button id="bClear">선택 해제</button><button id="bCopyMany">복사</button><button id="bDupMany">복제</button><button id="bDelMany" class="danger">${picked.size}개 삭제</button></div>
       <h2 style="margin-top:20px">조작</h2>${HELP}`;
     return;
   }
@@ -293,6 +295,49 @@ function removeNodes(ids){
   nodes = nodes.filter(n => !ids.has(n.id));
   for (const n of nodes) n.prev = n.prev.filter(p => !ids.has(p));
   scheduleSave(); setPicked([], null);
+}
+
+// ---------- 복사 / 붙여넣기 ----------
+const CLIP_TAG = 'techTreeNodes';
+let clip = [];          // 이 화면 안에서 쓰는 복사본 (시스템 클립보드를 못 쓸 때 대신 쓴다)
+let pasteCount = 0;     // 마우스가 판 밖에 있을 때 여러 번 붙여 넣으면 조금씩 비켜 놓는다
+let mouseWorld = null;  // 판 위 마우스 위치 (판 밖이면 null)
+
+function copyNodes(){
+  if (!picked.size) return false;
+  clip = clone(nodes.filter(n => picked.has(n.id)));
+  pasteCount = 0;
+  setStatus(`노드 ${clip.length}개 복사했어요`);
+  return true;
+}
+
+// 복사한 노드들을 새 id, 겹치지 않는 key로 만들어 넣는다. 복사한 것들끼리의 연결은 그대로, 바깥 노드와의 연결은 뺀다
+function pasteNodes(list){
+  if (!list || !list.length) return;
+  remember();
+  const used = new Set(nodes.map(n => n.key));
+  // 새 key는 지금 있는 NodeN 가운데 가장 큰 번호 다음부터 붙인다
+  let num = 1 + Math.max(0, ...nodes.map(n => +(/^Node(\d+)$/.exec(n.key) || [0, 0])[1]));
+  const freeKey = key => {
+    if (/^Node\d+$/.test(key) || !key){ while (used.has('Node' + num)) num++; key = 'Node' + num; }
+    else if (used.has(key)){ let i = 2; while (used.has(key + '_' + i)) i++; key = key + '_' + i; }
+    used.add(key); return key;
+  };
+  const ids = new Map(list.map(n => [n.id, newId()]));
+  const cx = list.reduce((a, n) => a + n.x, 0) / list.length, cy = list.reduce((a, n) => a + n.y, 0) / list.length;
+  let dx, dy;
+  if (mouseWorld){ dx = snapV(mouseWorld.x - cx); dy = snapV(mouseWorld.y - cy); }
+  else { pasteCount++; dx = dy = 50 * pasteCount; }
+  const made = list.map(n => ({
+    id: ids.get(n.id), key: freeKey(String(n.key || '')), name: String(n.name ?? ''),
+    x: Math.round(+n.x + dx || 0), y: Math.round(+n.y + dy || 0),
+    gold: Math.max(0, Math.floor(+n.gold || 0)), dia: Math.max(0, Math.floor(+n.dia || 0)),
+    icon: String(n.icon ?? ''), memo: String(n.memo ?? ''),
+    prev: (Array.isArray(n.prev) ? n.prev : []).filter(p => ids.has(p)).map(p => ids.get(p)),
+  }));
+  nodes.push(...made);
+  scheduleSave(); setPicked(made.map(n => n.id));
+  setStatus(`노드 ${made.length}개 붙여 넣었어요`);
 }
 
 function moveNodes(ids, dx, dy){
@@ -412,8 +457,14 @@ function watchRemote(){
 // ---------- 마우스 ----------
 let drag = null;
 view.addEventListener('contextmenu', e => e.preventDefault());
+// 브라우저가 글자나 그림을 끌어 옮기는 기본 동작을 막는다 (안 막으면 좌클릭 드래그가 그림 끌기로 바뀐다)
+view.addEventListener('dragstart', e => e.preventDefault());
+view.addEventListener('selectstart', e => e.preventDefault());
 view.addEventListener('pointerdown', e => {
   if (!ready) return;
+  e.preventDefault();
+  getSelection().removeAllRanges();
+  if (document.activeElement && panel.contains(document.activeElement)) document.activeElement.blur();
   const v = viewPos(e);
 
   // 오른쪽 버튼, 휠 버튼, Space+왼쪽 버튼은 화면 이동
@@ -489,6 +540,8 @@ const endDrag = () => {
   view.classList.remove('pan'); drag = null;
 };
 view.addEventListener('pointerup', endDrag);
+view.addEventListener('pointermove', e => { mouseWorld = toWorld(e); });
+view.addEventListener('pointerleave', () => { if (!drag) mouseWorld = null; });
 view.addEventListener('pointercancel', endDrag);
 view.addEventListener('dblclick', e => { if (!ready || e.target.closest('.node')) return; const w = toWorld(e); addNode(w.x, w.y); });
 view.addEventListener('wheel', e => {
@@ -523,7 +576,9 @@ panel.addEventListener('click', e => {
   else if (b.id === 'bDel' && n) removeNodes(new Set([n.id]));
   else if (b.id === 'bDelMany') removeNodes(new Set(picked));
   else if (b.id === 'bClear') setPicked([], null);
-  else if (b.id === 'bDup' && n){ remember(); const c = {...clone(n), id: newId(), key: n.key + '_2', x: n.x + 50, y: n.y + 50}; nodes.push(c); scheduleSave(); setPicked([c.id], c.id); }
+  else if (b.id === 'bCopyMany') copyNodes();
+  else if (b.id === 'bDupMany' && copyNodes()){ const m = mouseWorld; mouseWorld = null; pasteNodes(clip); mouseWorld = m; }
+  else if (b.id === 'bDup' && n && copyNodes()){ const m = mouseWorld; mouseWorld = null; pasteNodes(clip); mouseWorld = m; }
   else if (b.id === 'bChild' && n) addNode(n.x + 200, n.y, n.id);
 });
 
@@ -549,6 +604,16 @@ document.addEventListener('keydown', e => {
   else if (mod && k === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if (mod && k === 'y'){ e.preventDefault(); redo(); }
   else if (mod && k === 'a'){ e.preventDefault(); setPicked(nodes.map(n => n.id)); }
+  else if (mod && (k === 'c' || k === 'x')){
+    // 시스템 클립보드에는 아래 copy 이벤트가 넣는다. 여기서는 화면 안 복사본만 만든다
+    if (copyNodes() && k === 'x'){ removeNodes(new Set(picked)); setStatus(`노드 ${clip.length}개 잘라 냈어요`); }
+  }
+  else if (mod && k === 'v'){
+    // paste 이벤트가 오면 거기서 붙여 넣고, 안 오면 화면 안 복사본을 붙여 넣는다
+    clearTimeout(pasteTimer);
+    pasteTimer = setTimeout(() => pasteNodes(clip), 80);
+  }
+  else if (mod && k === 'd'){ e.preventDefault(); if (copyNodes()){ const m = mouseWorld; mouseWorld = null; pasteCount = 0; pasteNodes(clip); mouseWorld = m; } }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && picked.size) removeNodes(new Set(picked));
   else if (ARROWS[e.key] && picked.size){
     e.preventDefault();
@@ -556,6 +621,31 @@ document.addEventListener('keydown', e => {
     moveNodes(picked, ARROWS[e.key][0] * step, ARROWS[e.key][1] * step);
   }
   else if (e.key === 'Escape'){ linkMode = false; setPicked([], null); }
+});
+let pasteTimer = 0;
+const typingNow = () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('#dlg').open;
+// 시스템 클립보드에도 넣어 두면 다른 탭의 에디터에 붙여 넣거나, 채팅에 붙여서 보낼 수 있다
+document.addEventListener('copy', e => {
+  if (typingNow() || !picked.size) return;
+  e.preventDefault();
+  e.clipboardData.setData('text/plain', JSON.stringify({[CLIP_TAG]: nodes.filter(n => picked.has(n.id))}, null, 1));
+});
+document.addEventListener('cut', e => {
+  if (typingNow() || !clip.length) return;
+  e.preventDefault();
+  e.clipboardData.setData('text/plain', JSON.stringify({[CLIP_TAG]: clip}, null, 1));
+});
+document.addEventListener('paste', e => {
+  if (typingNow()) return;
+  e.preventDefault();
+  clearTimeout(pasteTimer);
+  let list = null;
+  try {
+    const v = JSON.parse(e.clipboardData.getData('text/plain'));
+    const arr = v && (v[CLIP_TAG] || v.nodes);
+    if (Array.isArray(arr) && arr.length && arr.every(n => n && typeof n === 'object' && 'x' in n && 'y' in n)) list = arr.map(n => ({...n, id: n.id || newId()}));
+  } catch {}
+  pasteNodes(list || clip);
 });
 document.addEventListener('keyup', e => { if (e.code === 'Space'){ spaceDown = false; view.classList.remove('space'); } });
 window.addEventListener('blur', () => { spaceDown = false; view.classList.remove('space'); });

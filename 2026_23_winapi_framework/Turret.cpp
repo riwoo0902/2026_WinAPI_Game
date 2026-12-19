@@ -60,7 +60,7 @@ bool Turret::LayMine(TurretWeapon* weapon)
 	// 위 요약 -> 원은 반지름의 절반까지의 원의 넓이는 천제의 1/4 뿐이라서 
 	// 거리를 그냥 랜덤을 돌리면 면적당 지뢰수가 일정하지 않고 중앙에 지뢰가 몰리게 된다.
 	// 그래서 sqrt으로 제곱근을 구해서 면적당지뢰수를 일정하게 한다. 
-	float dist = weapon->radius * std::sqrt((rand() % 1001) / 1000.f);
+	float dist = weapon->GetRadius() * std::sqrt((rand() % 1001) / 1000.f);
 
 	// 삼각함수
 	Vector2 pos = GetPos() + Vector2{ std::cos(angle), std::sin(angle) } * dist;
@@ -83,7 +83,7 @@ bool Turret::Shoot(TurretWeapon* weapon)
 	{
 		if (enemy->IsDead() || !enemy->IsActive())
 			continue;
-		if (!Math::InCircle(GetPos(), weapon->radius,
+		if (!Math::InCircle(GetPos(), weapon->GetRadius(),
 			enemy->GetPos(), enemy->GetSize().x / 2))
 			continue;
 
@@ -101,6 +101,6 @@ bool Turret::Shoot(TurretWeapon* weapon)
 
 	TurretBullet* bullet = scene->AddObject<TurretBullet>(Layer::PlayerBullet);
 	bullet->SetPos(GetPos());
-	bullet->Init(dir, weapon->bulletSpeed, weapon->radius * 1.5f);
+	bullet->Init(dir, weapon->bulletSpeed, weapon->GetRadius() * 1.5f);
 	return true;
 }

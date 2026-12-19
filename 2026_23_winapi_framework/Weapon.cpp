@@ -3,12 +3,29 @@
 #include "Object.h"
 #include "Health.h"
 #include "EnemyManager.h"
+#include "StatManager.h"
+
+float Weapon::GetRadius() const
+{
+	return radius * GET_SINGLE(StatManager)->Get(StatType::Range);
+}
+
+float Weapon::GetDamage() const
+{
+	return Damage + GET_SINGLE(StatManager)->Get(StatType::Damage);
+}
+
+float Weapon::GetAttackSpeed() const
+{
+	return attackSpeed * GET_SINGLE(StatManager)->Get(StatType::AttackSpeed);
+}
 
 bool Weapon::IsCoolTimeEnd() const
 {
-	if (attackSpeed <= 0.f)
+	float speed = GetAttackSpeed();
+	if (speed <= 0.f)
 		return false;
-	return m_lastAttackTime + 1.f / attackSpeed <= Time::GetTime();
+	return m_lastAttackTime + 1.f / speed <= Time::GetTime();
 }
 
 vector<Object*> Weapon::CircleAttack(Vector2 pos, float radius, float damage)

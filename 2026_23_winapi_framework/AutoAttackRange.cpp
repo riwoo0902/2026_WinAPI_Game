@@ -51,7 +51,7 @@ void AutoAttackRange::MoveUpdate()
 	SetPos(GetPos() + diff * rate);
 
 	// 목표가 원 안에 들어왔으면 멈추고 조준
-	float radius = GET_SINGLE(WeaponManager)->GetCurWeapon()->radius;
+	float radius = GET_SINGLE(WeaponManager)->GetCurWeapon()->GetRadius();
 	if (diff.Length() < radius)
 	{
 		m_timer = 0.f;

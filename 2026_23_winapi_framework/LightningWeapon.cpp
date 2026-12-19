@@ -65,7 +65,7 @@ void LightningWeapon::Strike(Vector2 pos)
 
 void LightningWeapon::Hit(Vector2 pos)
 {
-    vector<Object*> hits = CircleAttack(pos, radius, GetDamage());
+    vector<Object*> hits = CircleAttack(pos, GetRadius(), GetDamage());
 
     AddStack((int)hits.size());
 

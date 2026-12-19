@@ -28,7 +28,7 @@ void DefaultWeapon::Attack(Vector2 pos)
         Object* enemy = enemies[i];
         if (enemy->IsDead() || !enemy->IsActive())
             continue;
-        if (!Math::InCircle(pos, radius,
+        if (!Math::InCircle(pos, GetRadius(),
             enemy->GetPos(), enemy->GetSize().x / 2))
             continue;
 
@@ -36,6 +36,6 @@ void DefaultWeapon::Attack(Vector2 pos)
         if (health == nullptr || health->IsDead())
             continue;
 
-        health->TakeDamage(Damage);
+        health->TakeDamage((long long)std::round(GetDamage()));
     }
 }
