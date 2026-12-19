@@ -15,7 +15,7 @@ void Slow::Apply(Object* target, float rate, float duration)
 	if (slow->m_remain <= 0.f || rate >= slow->m_rate)
 		slow->m_rate = std::clamp(rate, 0.f, 1.f);
 	slow->m_remain = std::max(slow->m_remain, duration);
-}
+} 
 
 void Slow::Update()
 {

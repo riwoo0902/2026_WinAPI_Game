@@ -2,7 +2,7 @@
 #include "YKJScene.h"
 #include "SceneManager.h"
 #include "CurrencyManager.h"
-#include "Background.h"
+#include "Renderer.h"
 #include "Cloud.h"
 #include "BattleArea.h"
 #include "AttackRange.h"
@@ -31,10 +31,14 @@ const float END_WAIT_TIME = 2.f;        // GameEnd를 보여 준 뒤 메뉴로 넘어가기�
 
 void YKJScene::Init()
 {
-	Background* bg = AddObject<Background>(Layer::BackGround);
+	GET_SINGLE(WeaponManager)->Reset();
+
+	// Background는 화면에 고정되는 UI라서 카메라 확대가 안 먹는다
+	// 라운드 시작 연출에서 같이 확대되도록 일반 오브젝트에 그림을 붙여서 쓴다
+	Object* bg = AddObject<Object>(Layer::BackGround);
 	bg->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
 	bg->SetSize({ WINDOW_WIDTH, WINDOW_HEIGHT });
-	bg->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"BattleBackGround"));
+	bg->AddComponent<Renderer>()->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"BattleBackGround"));
 
 	constexpr int CLOUD_COUNT = 3;
 	for (int i = 0; i < CLOUD_COUNT; ++i)
@@ -63,8 +67,8 @@ void YKJScene::Init()
 	m_iris->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
 	m_iris->Open();
 
-	// 라운드 시작 연출. 이 오브젝트가 그려지는 순간까지의 게임 화면을 확대하기 때문에
-	// 골드 표시보다는 뒤에, 화면을 여는 효과(m_iris)보다는 앞에 그려지도록 순서를 그 사이로 준다
+	// 라운드 시작 연출. 씬의 카메라를 확대했다가 되돌리고, 어두운 판과 글씨를 그린다
+	// 골드 표시는 덮고 화면을 여는 효과(m_iris)에는 가려지도록 순서를 그 사이로 준다
 	m_intro = AddObject<RoundIntro>(Layer::UI);
 	m_intro->SetZOrder(50);
 
@@ -84,12 +88,12 @@ void YKJScene::Init()
 	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\battle_bgm.ogg");
 
 	// [테스트용] 낙뢰 연출을 확인하려고 번개 무기를 바로 들고 시작한다. 확인이 끝나면 이 두 줄을 지운다
-	GET_SINGLE(WeaponManager)->lightning->canUse = true;
-	GET_SINGLE(WeaponManager)->SetWeapon(WeaponType::Lightning);
-	// [테스트용] 연쇄 번개도 강화 없이 바로 켠다. 위의 두 줄과 같이 지운다
-	GET_SINGLE(WeaponManager)->lightning->isChain = true;
-	// [테스트용] 일정 시간마다 저절로 떨어지는 번개도 바로 켠다. 위의 줄들과 같이 지운다
-	GET_SINGLE(WeaponManager)->lightning->isAutoStrike = true;
+	//GET_SINGLE(WeaponManager)->lightning->canUse = true;
+	//GET_SINGLE(WeaponManager)->SetWeapon(WeaponType::Lightning);
+	//// [테스트용] 연쇄 번개도 강화 없이 바로 켠다. 위의 두 줄과 같이 지운다
+	//GET_SINGLE(WeaponManager)->lightning->isChain = true;
+	//// [테스트용] 일정 시간마다 저절로 떨어지는 번개도 바로 켠다. 위의 줄들과 같이 지운다
+	//GET_SINGLE(WeaponManager)->lightning->isAutoStrike = true;
 }
 
 void YKJScene::OnRelease()

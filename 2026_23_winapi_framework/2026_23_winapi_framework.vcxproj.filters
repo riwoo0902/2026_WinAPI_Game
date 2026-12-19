@@ -148,9 +148,6 @@
     <ClInclude Include="Cloud.h">
       <Filter>Engine\03. Object</Filter>
     </ClInclude>
-    <ClInclude Include="HitParticle.h">
-      <Filter>Engine\03. Object\Effect</Filter>
-    </ClInclude>
     <ClInclude Include="DemoTitleScene.h">
       <Filter>YANG</Filter>
     </ClInclude>
@@ -221,15 +218,6 @@
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
     <ClInclude Include="CurrencyManager.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="DamageSystem.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="CircleDamageSystem.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="BoxDamageSystem.h">
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
     <ClInclude Include="EnemyManager.h">
@@ -331,7 +319,6 @@
     <ClInclude Include="DefaultWeapon.h">
       <Filter>Game\Weapon</Filter>
     </ClInclude>
-    <ClInclude Include="Sword.h" />
     <ClInclude Include="SpinEffect.h" />
     <ClInclude Include="Events.h">
       <Filter>Engine\09.Event</Filter>
@@ -378,6 +365,12 @@
     <ClInclude Include="TurretBullet.h">
       <Filter>Game\Weapon</Filter>
     </ClInclude>
+    <ClInclude Include="HitParticle.h" />
+    <ClInclude Include="DeadFlag.h" />
+    <ClInclude Include="Events.h" />
+    <ClInclude Include="GasWeapon.h" />
+    <ClInclude Include="LightningWeapon.h" />
+    <ClInclude Include="TurretWeapon.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_23_winapi_framework.rc">
@@ -431,9 +424,6 @@
     </ClCompile>
     <ClCompile Include="Cloud.cpp">
       <Filter>Engine\03. Object</Filter>
-    </ClCompile>
-    <ClCompile Include="HitParticle.cpp">
-      <Filter>Engine\03. Object\Effect</Filter>
     </ClCompile>
     <ClCompile Include="DemoTitleScene.cpp">
       <Filter>YANG</Filter>
@@ -505,15 +495,6 @@
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="CurrencyManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="DamageSystem.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="CircleDamageSystem.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="BoxDamageSystem.cpp">
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="EnemyManager.cpp">
@@ -600,7 +581,6 @@
     <ClCompile Include="DefaultWeapon.cpp">
       <Filter>Game\Weapon</Filter>
     </ClCompile>
-    <ClCompile Include="Sword.cpp" />
     <ClCompile Include="SpinEffect.cpp" />
     <ClCompile Include="LightningWeapon.cpp">
       <Filter>Game\Weapon</Filter>
@@ -641,5 +621,13 @@
     <ClCompile Include="TurretBullet.cpp">
       <Filter>Game\Weapon</Filter>
     </ClCompile>
+    <ClCompile Include="HitParticle.cpp" />
+    <ClCompile Include="DeadFlag.cpp" />
+    <ClCompile Include="GasWeapon.cpp" />
+    <ClCompile Include="LightningWeapon.cpp" />
+    <ClCompile Include="TurretWeapon.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
   </ItemGroup>
 </Project>

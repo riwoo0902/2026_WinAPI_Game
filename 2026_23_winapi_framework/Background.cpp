@@ -10,8 +10,10 @@ void Background::Render(HDC hdc)
 		return;
 	}
 
-	// 배경은 투명 처리가 필요 없어서 그대로 복사
-	RECT rt = Utils::MakeRect(GetPos(), GetSize());
-	::StretchBlt(hdc, rt.left, rt.top, rt.right - rt.left, rt.bottom - rt.top,
-		m_tex->GetTextureDC(), 0, 0, m_tex->GetWidth(), m_tex->GetHeight(), SRCCOPY);
+	Utils::DrawTexture(hdc, m_tex, GetPos(), GetSize());
+
+	//// 배경은 투명 처리가 필요 없어서 그대로 복사
+	//RECT rt = Utils::MakeRect(GetPos(), GetSize());
+	//::StretchBlt(hdc, rt.left, rt.top, rt.right - rt.left, rt.bottom - rt.top,
+	//	m_tex->GetTextureDC(), 0, 0, m_tex->GetWidth(), m_tex->GetHeight(), SRCCOPY);
 }

@@ -36,8 +36,18 @@ void PoisonArea::Update()
 		isTick = true;
 	}
 
-	for (Object* enemy : GET_SINGLE(EnemyManager)->GetAliveEnemies())
+	// 이번 프레임에 할 일이 없으면 적을 돌지 않음
+	if (!isTick && !gas->isPoolSlow)
+		return;
+
+	// 도는 중에 적이 추가돼도 안전하도록 인덱스로 (삭제는 Flush 에서만 일어남)
+	const vector<Object*>& enemies = GET_SINGLE(EnemyManager)->GetEnemies();
+	size_t count = enemies.size();
+	for (size_t i = 0; i < count; ++i)
 	{
+		Object* enemy = enemies[i];
+		if (enemy->IsDead() || !enemy->IsActive())
+			continue;
 		if (!Math::InCircle(GetPos(), m_radius,
 			enemy->GetPos(), enemy->GetSize().x / 2))
 			continue;

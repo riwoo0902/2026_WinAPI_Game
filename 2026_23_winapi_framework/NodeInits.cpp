@@ -30,6 +30,8 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 		};
 	auto* wm = GET_SINGLE(WeaponManager);
 
+	//노드 생성은 claude로 애디터를 만들고 json으로 데이터화 한 다음 코드 잘 만들어 달라고 했다.
+
 	// key는 업그레이드 기록에 쓰이니 한 번 정하면 바꾸지 않는다
 	TechTreeNode* start = CreateNode(scene, L"Start", toolPos(600, 350), L"시작", 1, []() {});
 
@@ -68,7 +70,7 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 		addStat(StatType::GoldGain, 0.1f));
 	TechTreeNode* lightningUnlock = CreateNode(scene, L"Node14", toolPos(350, 175), L"번개 해금", 500,
 		[wm]() { wm->lightning->canUse = true; });
-	TechTreeNode* swordUnlock = CreateNode(scene, L"Node15", toolPos(150, 350), L"검 해금", 500,
+	TechTreeNode* swordUnlock = CreateNode(scene, L"Node15", toolPos(175, 350), L"검 해금", 500,
 		[wm]() { wm->sword->canUse = true; });
 	TechTreeNode* gasUnlock = CreateNode(scene, L"Node16", toolPos(250, 550), L"독가스 해금", 500,
 		[wm]() { wm->gas->canUse = true; });
@@ -103,6 +105,55 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 	TechTreeNode* gasDeathPool = CreateNode(scene, L"Node26", toolPos(275, 1300), L"적 처치시 독가스 생성", 3000,
 		[wm]() { wm->gas->isDeathPool = true; });
 
+	// 테스트용 : 그 무기의 능력을 전부 켜고 전용 스탯을 크게 올린다
+	TechTreeNode* swordTest = CreateNode(scene, L"Node28", toolPos(-150, 350), L"검 테스트", 1,
+		[wm]()
+		{
+			SwordWeapon* sword = wm->sword;
+			sword->Damage += 10.f;
+			sword->radius *= 2.5f;
+			sword->attackSpeed *= 3.f;
+
+			sword->isAdditionalAttack = true;
+			sword->AdditionalAttack += 3;
+
+			sword->isExtraSpin = true;
+			sword->extraSpinChance = 0.8f;
+		});
+	TechTreeNode* lightningTest = CreateNode(scene, L"Node29", toolPos(350, -100), L"번개 테스트", 1,
+		[wm]()
+		{
+			LightningWeapon* lightning = wm->lightning;
+			lightning->Damage += 10.f;
+			lightning->radius *= 2.f;
+			lightning->attackSpeed *= 3.f;
+
+			lightning->isChain = true;
+			lightning->chainCount += 6;
+			lightning->chainBoltCount += 3;
+			lightning->chainRange += 130.f;
+
+			lightning->isAutoStrike = true;
+			lightning->autoStrikeDelay = 3;
+
+			lightning->isStackDamage = true;
+			lightning->stackDamagePerHit = 0.5f;
+			lightning->maxStackDamage = 50.f;
+		});
+	TechTreeNode* turretTest = CreateNode(scene, L"Node30", toolPos(725, 775), L"터렛 테스트", 0,
+		[wm]()
+		{
+			TurretWeapon* turret = wm->turret;
+			turret->Damage += 10.f;
+			turret->radius *= 2.5f;
+			turret->attackSpeed *= 2.f;
+			turret->turretAttackSpeed = 5.f;
+			turret->turretDuration = 10.f;
+
+			turret->isGun = true;	// 켜면 지뢰 대신 총을 쏜다
+			turret->bulletSpeed = 800.f;
+		});
+
 	Connect(scene, start, attackUp);
 	Connect(scene, attackUp, attackUp2);
 	Connect(scene, start, rangeUp);
@@ -133,6 +184,9 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 	Connect(scene, gasSizeUp2, gasDeathPool);
 	Connect(scene, gasSlowUp3, gasDeathPool);
 	Connect(scene, gasTickUp2, gasDeathPool);
+	Connect(scene, swordUnlock, swordTest);
+	Connect(scene, lightningUnlock, lightningTest);
+	Connect(scene, turretUnlock, turretTest);
 
 	// 칸마다 가운데에 그릴 아이콘을 정한다 (무기 해금 칸은 아래쪽 무기 칸과 같은 그림, 골드 칸은 골드 아이콘을 쓴다)
 	auto* rm = GET_SINGLE(ResourceManager);
@@ -168,7 +222,8 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 		roundTimeUp, startSlimeUp, spawnSpeedUp,
 		goldUp2, lightningUnlock, swordUnlock, gasUnlock, turretUnlock,
 		gasSizeUp, gasSizeUp2, gasDurationUp, gasDurationUp2, gasSlowUp, gasSlowUp2, gasSlowUp3,
-		gasTickUp, gasTickUp2, gasDeathPool };
+		gasTickUp, gasTickUp2, gasDeathPool,
+		swordTest, lightningTest, turretTest };
 
 	// 이전 노드를 다 업그레이드한 노드만 보이게 한다
 	for (TechTreeNode* n : nodes)
@@ -181,11 +236,11 @@ TechTreeNode* NodeInits::CreateNode(Scene* scene, const wstring& key, Vector2 po
 {
 	TechTreeNode* node = scene->AddObject<TechTreeNode>(Layer::Default);
 
-	node->SetPos(pos);
-	node->SetKey(key);
-	node->SetData(data);
-	node->SetCost(CurrencyType::Gold, goldCost);
-	node->SetUpgradeEvt(upgradeEvt);
+	node->SetPos(pos); // 위치 설정
+	node->SetKey(key); // 업그래이드 여부를 확인하기 위한 키(set에 키가 있으면 업그래이드 한거)
+	node->SetData(data); // 텍스트 설정
+	node->SetCost(CurrencyType::Gold, goldCost); // 가격 설정
+	node->SetUpgradeEvt(upgradeEvt); // 업그래이드하면 실행되는 함수
 
 	return node;
 }

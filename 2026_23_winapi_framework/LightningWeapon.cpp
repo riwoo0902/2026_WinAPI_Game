@@ -72,6 +72,7 @@ void LightningWeapon::Hit(Vector2 pos)
     if (isChain && !hits.empty())
     {
         // 모든 줄기가 같이 써서 이미 맞은 적은 다시 안 맞음 (줄기마다 다른 적으로 갈라짐)
+        // set 안 쓴 이유 -> set비교 연산자 만들고 vector로 형변환 때려야 하는데 귀찮아서
         vector<Object*> hitEnemies = hits;
         for (int i = 0; i < chainBoltCount; ++i)
             Chain(hits[0], hitEnemies);
@@ -86,8 +87,10 @@ void LightningWeapon::Chain(Object* start, vector<Object*>& hitEnemies)
         // 아직 안 맞은 적 중 가장 가까운 적
         Object* next = nullptr;
         float nearest = chainRange * chainRange;
-        for (Object* enemy : GET_SINGLE(EnemyManager)->GetAliveEnemies())
+        for (Object* enemy : GET_SINGLE(EnemyManager)->GetEnemies())
         {
+            if (enemy->IsDead() || !enemy->IsActive())
+                continue;
             if (std::find(hitEnemies.begin(), hitEnemies.end(), enemy) != hitEnemies.end())
                 continue;
 
@@ -104,7 +107,7 @@ void LightningWeapon::Chain(Object* start, vector<Object*>& hitEnemies)
 
         Health* health = next->GetComponent<Health>();
         if (health != nullptr)
-            health->TakeDamage((long long)std::round(GetDamage()));
+            health->TakeDamage((long long)std::round(GetDamage()));// round 반올림
         AddStack(1);
 
         hitEnemies.push_back(next);
