@@ -63,7 +63,7 @@ void PoisonArea::Update()
 		if (health == nullptr || health->IsDead())
 			continue;
 
-		health->TakeDamage((long long)std::round(gas->Damage));
+		health->TakeDamage((long long)std::round(gas->GetDamage()));
 		if (health->IsDead())
 			gas->OnEnemyKilled(enemy->GetPos());
 	}

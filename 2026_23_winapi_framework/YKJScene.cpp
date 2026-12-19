@@ -19,15 +19,18 @@
 #include "VolumeUI.h"
 #include "KillGauge.h"
 
-const float ROUND_TIME = 10.f;           // 라운드마다 주어지는 시간. 라운드가 넘어가면 이 값으로 다시 맞춘다
 const int FIRST_TARGET = 10;            // 1라운드에 잡아야 하는 수
 const float TARGET_RATE = 1.3f;         // 라운드가 넘어갈 때마다 목표 수에 곱해지는 배율 (1.3 = 30%씩 늘어난다)
 const float BURST_SPAWN_TIME = 0.05f;   // 슬라임이 따다닥 나오는 간격
-const int MAX_ENEMY = 30;               // 1라운드에 화면에 동시에 있을 수 있는 슬라임 수
 const int MAX_ENEMY_STEP = 5;           // 라운드가 넘어갈 때마다 늘어나는 최대 수
 const int MAX_ENEMY_LIMIT = 80;         // 아무리 높은 라운드여도 이 수를 넘기지 않는다 (너무 많으면 느려진다)
 const int ROUND_SPAWN_STEP = 3;         // 라운드가 시작될 때 한꺼번에 나오는 수 = 이 값 x 라운드 수
 const float END_WAIT_TIME = 2.f;        // GameEnd를 보여 준 뒤 메뉴로 넘어가기까지의 시간
+
+// 라운드 시간, 처음 슬라임 수, 다시 채우는 속도는 테크트리 공용 스탯(StatManager)에서 읽는다
+static float GetRoundTime() { return GET_SINGLE(StatManager)->Get(StatType::RoundTime); }
+static int GetStartEnemy() { return std::max(1, (int)GET_SINGLE(StatManager)->Get(StatType::StartSlimeCount)); }
+static float GetRefillTime() { return 1.f / std::max(0.1f, GET_SINGLE(StatManager)->Get(StatType::SlimeSpawnSpeed)); }
 
 void YKJScene::Init()
 {
@@ -78,7 +81,7 @@ void YKJScene::Init()
 
 	m_spawnTimer = 0.f;
 	m_spawnCount = 0;
-	m_remainTime = ROUND_TIME;
+	m_remainTime = GetRoundTime();
 	m_state = BattleState::Intro;
 	m_stateTimer = 0.f;
 
@@ -125,7 +128,7 @@ void YKJScene::OnUpdate()
 	if (GET_KEYDOWN(Key::NUM7))
 		GET_SINGLE(StatManager)->Add(StatType::Damage, 1.f);
 	if (GET_KEYDOWN(Key::NUM8))
-		GET_SINGLE(StatManager)->Add(StatType::Range, 8.f);
+		GET_SINGLE(StatManager)->Add(StatType::Range, 0.2f);   // 범위는 배율이라 0.2씩 올린다
 
 	if (GET_KEYDOWN(Key::ESC))
 		GET_SINGLE(SceneManager)->LoadScene(L"Title");
@@ -165,19 +168,19 @@ void YKJScene::OnUpdate()
 	}
 
 	// 라운드가 막 시작돼서 아직 다 안 나왔으면 하나씩 빠르게 채운다
-	if (m_spawnCount < MAX_ENEMY)
+	if (m_spawnCount < GetStartEnemy())
 	{
 		BurstSpawn();
 		return;
 	}
 
-	// 다 나온 뒤에는, 잡혀서 자리가 비면 0.3초마다 하나씩 다시 채운다
-	constexpr float SPAWN_TIME = 0.3f;
+	// 다 나온 뒤에는, 잡혀서 자리가 비면 정해진 간격(기본 0.3초)마다 하나씩 다시 채운다
+	const float spawnTime = GetRefillTime();
 
 	m_spawnTimer += fDT;
-	if (m_spawnTimer >= SPAWN_TIME)
+	if (m_spawnTimer >= spawnTime)
 	{
-		m_spawnTimer -= SPAWN_TIME;
+		m_spawnTimer -= spawnTime;
 		if ((int)GET_SINGLE(EnemyManager)->GetEnemies().size() < GetMaxEnemy())
 			SpawnEnemie();
 	}
@@ -188,7 +191,7 @@ void YKJScene::NextRound()
 	++m_round;
 
 	// 시간은 더하지 않고 처음 값으로 다시 맞춘다. 가득 찬 막대는 치우고 다음 라운드의 막대를 꺼낸다
-	m_remainTime = ROUND_TIME;
+	m_remainTime = GetRoundTime();
 	m_gauge->NextGauge(GetTargetKill(), m_round);
 
 	// 남아 있는 슬라임은 그대로 두고, 라운드 수에 비례한 만큼을 한꺼번에 더 내보낸다
@@ -208,8 +211,10 @@ void YKJScene::NextRound()
 int YKJScene::GetMaxEnemy() const
 {
 	// 1라운드 30마리, 2라운드 35마리, 3라운드 40마리 ... 한도(80마리)까지만 늘어난다
-	int maxEnemy = MAX_ENEMY + MAX_ENEMY_STEP * (m_round - 1);
-	return std::min(maxEnemy, MAX_ENEMY_LIMIT);
+	// 처음 슬라임 수 업그레이드로 한도보다 많아지면 그 수까지는 허용한다
+	int startEnemy = GetStartEnemy();
+	int maxEnemy = startEnemy + MAX_ENEMY_STEP * (m_round - 1);
+	return std::min(maxEnemy, std::max(MAX_ENEMY_LIMIT, startEnemy));
 }
 
 void YKJScene::BurstSpawn()
@@ -217,7 +222,8 @@ void YKJScene::BurstSpawn()
 	// 정해진 간격(0.05초)마다 한 마리씩, 최대 수가 될 때까지 내보낸다
 	// 한 프레임이 그 간격보다 길면 여러 마리를 한꺼번에 내보내야 해서 while로 돌린다
 	m_spawnTimer += fDT;
-	while (m_spawnTimer >= BURST_SPAWN_TIME && m_spawnCount < MAX_ENEMY)
+	const int startEnemy = GetStartEnemy();
+	while (m_spawnTimer >= BURST_SPAWN_TIME && m_spawnCount < startEnemy)
 	{
 		m_spawnTimer -= BURST_SPAWN_TIME;
 		SpawnEnemie();
@@ -243,7 +249,7 @@ void YKJScene::IntroUpdate()
 	// 화면이 멀어지기 시작할 때(연출 시작 0.3초 뒤)부터, 어두운 동안 슬라임이 따다닥 나온다
 	const float SPAWN_START_TIME = 0.3f;
 
-	if (m_stateTimer >= SPAWN_START_TIME && m_spawnCount < MAX_ENEMY)
+	if (m_stateTimer >= SPAWN_START_TIME && m_spawnCount < GetStartEnemy())
 		BurstSpawn();
 
 	// 연출이 끝나서 화면이 밝아지면 그때부터 공격할 수 있고 시간이 흐른다

@@ -6,6 +6,7 @@
 #include "EnemyManager.h"
 #include "KillGauge.h"
 #include "CurrencyManager.h"
+#include "StatManager.h"
 #include "Slow.h"
 #include "BattleArea.h"
 #include "ResourceManager.h"
@@ -226,7 +227,10 @@ void Slime::OnDead()
 	if (!m_giveReward)
 		return;
 
-	GET_SINGLE(CurrencyManager)->Add(CurrencyType::Gold, 10);
+	// 기본 10골드에 테크트리의 골드 획득량 배율을 곱한다
+	constexpr float KILL_GOLD = 10.f;
+	float gold = KILL_GOLD * GET_SINGLE(StatManager)->Get(StatType::GoldGain);
+	GET_SINGLE(CurrencyManager)->Add(CurrencyType::Gold, (long long)std::round(gold));
 	GET_SINGLE(EnemyManager)->AddKill();
 	// 죽은 자리에서 알갱이가 나와 처치 막대로 날아가도록 위치를 알려 준다
 	KillGauge::ReportKill(GetPos());

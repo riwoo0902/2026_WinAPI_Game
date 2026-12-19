@@ -47,8 +47,8 @@ void AttackRange::StartPulse()
 
 void AttackRange::UpdateSize()
 {
-	//float range = GET_SINGLE(StatManager)->Get(StatType::Range);
-	float weaponRadius = GET_SINGLE(WeaponManager)->GetCurWeapon()->radius;
+	// 공용 범위 스탯까지 넣은 실제 공격 범위로 원을 그린다
+	float weaponRadius = GET_SINGLE(WeaponManager)->GetCurWeapon()->GetRadius();
 	m_baseSize = { weaponRadius * 2, weaponRadius * 2 };
 
 	if (m_pulseTimer > 0.f)

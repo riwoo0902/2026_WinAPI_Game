@@ -23,7 +23,8 @@ button.on{background:var(--acc);border-color:var(--acc);color:#1c1c21}
 button.danger{color:var(--bad)}
 #status{margin-left:auto;font-size:13px;color:var(--sub)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
-#view{position:relative;overflow:hidden;background-color:var(--field);background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);touch-action:none;cursor:default}
+#view{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;background-color:var(--field);background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);touch-action:none;cursor:default}
+#view *{-webkit-user-drag:none;user-select:none}
 #view.pan{cursor:grabbing}
 #view.space{cursor:grab}
 #world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
@@ -108,8 +109,8 @@ const STARTER = [
   {"id": "nmxo111y2bz1l", "key": "Node11", "name": "시작 슬라임 + 10", "x": 975, "y": 125, "gold": 50, "dia": 0, "icon": "", "memo": "시작 슬라임 + 10", "prev": ["nmxo10hwtjin1"]},
   {"id": "nmxo11dgn3s7t", "key": "Node12", "name": "슬라임 생성 속도 +1", "x": 1150, "y": 125, "gold": 70, "dia": 0, "icon": "", "memo": "슬라임 생성 속도 +1", "prev": ["nmxo111y2bz1l"]},
   {"id": "nmxo1876iyfhi", "key": "Node13", "name": "골드 획득량 + 10%", "x": 355, "y": 352, "gold": 150, "dia": 0, "icon": "", "memo": "골드 획득량 + 10%", "prev": ["n1"]},
-  {"id": "nmxo18xe2tw4o", "key": "Node14", "name": "번개 해금", "x": 350, "y": 175, "gold": 500, "dia": 0, "icon": "", "memo": "번개 해금", "prev": ["nmxo1876iyfhi"]},
-  {"id": "nmxo194peu7ae", "key": "Node15", "name": "검 해금", "x": 150, "y": 350, "gold": 500, "dia": 0, "icon": "", "memo": "검 해금", "prev": ["nmxo1876iyfhi"]},
+  {"id": "nmxo18xe2tw4o", "key": "Node14", "name": "번개 해금", "x": 350, "y": 125, "gold": 500, "dia": 0, "icon": "", "memo": "번개 해금", "prev": ["nmxo1876iyfhi"]},
+  {"id": "nmxo194peu7ae", "key": "Node15", "name": "검 해금", "x": 175, "y": 350, "gold": 500, "dia": 0, "icon": "", "memo": "검 해금", "prev": ["nmxo1876iyfhi"]},
   {"id": "nmxo196t898db", "key": "Node16", "name": "독가스 해금", "x": 250, "y": 550, "gold": 500, "dia": 0, "icon": "", "memo": "독가스 해금", "prev": ["nmxo1876iyfhi"]},
   {"id": "nmxo198ps7w99", "key": "Node17", "name": "터렛 해금", "x": 451, "y": 555, "gold": 500, "dia": 0, "icon": "", "memo": "터렛 해금", "prev": ["nmxo1876iyfhi"]},
   {"id": "nmxo4wcpvg6nb", "key": "Node18", "name": "독가스 크기 +50%", "x": 175, "y": 775, "gold": 250, "dia": 0, "icon": "", "memo": "독가스 크기 +50%", "prev": ["nmxo196t898db"]},
@@ -117,11 +118,43 @@ const STARTER = [
   {"id": "nmxo565tvsjyq", "key": "Node20", "name": "독가스 둔화 + 10%", "x": 575, "y": 775, "gold": 250, "dia": 0, "icon": "", "memo": "독가스 둔화 + 10%", "prev": ["nmxo196t898db"]},
   {"id": "nmxo576x2tc2h", "key": "Node21", "name": "독가스 둔화 + 20%", "x": 575, "y": 950, "gold": 500, "dia": 0, "icon": "", "memo": "독가스 둔화 + 20%", "prev": ["nmxo565tvsjyq"]},
   {"id": "nmxo57vxie6fa", "key": "Node22", "name": "독가스 둔화 + 20%", "x": 575, "y": 1100, "gold": 750, "dia": 0, "icon": "", "memo": "독가스 둔화 + 20%", "prev": ["nmxo576x2tc2h"]},
-  {"id": "nmxo58s30haap", "key": "Node23", "name": "독 데미지 간격 -0.1", "x": 50, "y": 775, "gold": 500, "dia": 0, "icon": "", "memo": "독 데미지 간격 -0.1", "prev": ["nmxo196t898db"]},
+  {"id": "nmxo58s30haap", "key": "Node23", "name": "독 데미지 간격 -0.1", "x": 0, "y": 775, "gold": 500, "dia": 0, "icon": "", "memo": "독 데미지 간격 -0.1", "prev": ["nmxo196t898db"]},
   {"id": "nmxo5c866p1zo", "key": "Node24", "name": "독가스 크기 +50%", "x": 175, "y": 1100, "gold": 500, "dia": 0, "icon": "", "memo": "독가스 크기 +50%", "prev": ["nmxo4wcpvg6nb"]},
   {"id": "nmxo5cezk0njx", "key": "Node25", "name": "독가스 지속시간 + 3", "x": 375, "y": 1100, "gold": 750, "dia": 0, "icon": "", "memo": "독가스 지속시간 + 2", "prev": ["nmxo4x5rbgo70"]},
   {"id": "nmxo5dv4a2l4r", "key": "Node26", "name": "적 처치시 독가스 생성", "x": 275, "y": 1300, "gold": 3000, "dia": 0, "icon": "", "memo": "적 처치시 독가스 생성", "prev": ["nmxo5cezk0njx", "nmxo5c866p1zo", "nmxo57vxie6fa", "nmxo5i0n8wkyb"]},
-  {"id": "nmxo5i0n8wkyb", "key": "Node27", "name": "독 데미지 간격 -0.2", "x": 50, "y": 1100, "gold": 1000, "dia": 0, "icon": "", "memo": "독 데미지 간격 -0.2", "prev": ["nmxo58s30haap"]}
+  {"id": "nmxo5i0n8wkyb", "key": "Node27", "name": "독 데미지 간격 -0.2", "x": 0, "y": 1100, "gold": 1000, "dia": 0, "icon": "", "memo": "독 데미지 간격 -0.2", "prev": ["nmxo58s30haap"]},
+  {"id": "nmxq8on52sp8j", "key": "Node28", "name": "검 테스트", "x": -150, "y": 350, "gold": 1, "dia": 0, "icon": "", "memo": "해당 무기의 모든 능력 해금 + 무기 전용 스탯 대폭 강화", "prev": ["nmxo194peu7ae"]},
+  {"id": "nmxq8p0udnv2g", "key": "Node29", "name": "번개 테스트", "x": 350, "y": -100, "gold": 1, "dia": 0, "icon": "", "memo": "해당 무기의 모든 능력 해금 + 무기 전용 스탯 대폭 강화", "prev": ["nmxo18xe2tw4o"]},
+  {"id": "nmxq8pfxqrspe", "key": "Node30", "name": "터렛 테스트", "x": 750, "y": 775, "gold": 1, "dia": 0, "icon": "", "memo": "해당 무기의 모든 능력 해금 + 무기 전용 스탯 대폭 강화", "prev": ["nmxo198ps7w99"]},
+  {"id": "nsw01", "key": "Node31", "name": "검 공격력 +1", "x": -150, "y": 25, "gold": 250, "dia": 0, "icon": "", "memo": "검 공격력 +1", "prev": ["nmxo194peu7ae"]},
+  {"id": "nsw02", "key": "Node32", "name": "검 공격력 +2", "x": -350, "y": 25, "gold": 500, "dia": 0, "icon": "", "memo": "검 공격력 +2", "prev": ["nsw01"]},
+  {"id": "nsw03", "key": "Node33", "name": "검 범위 +25%", "x": -150, "y": 175, "gold": 250, "dia": 0, "icon": "", "memo": "검 범위 1.25배", "prev": ["nmxo194peu7ae"]},
+  {"id": "nsw04", "key": "Node34", "name": "검 범위 +25%", "x": -350, "y": 175, "gold": 500, "dia": 0, "icon": "", "memo": "검 범위 1.25배", "prev": ["nsw03"]},
+  {"id": "nsw05", "key": "Node35", "name": "검 공격 속도 +20%", "x": -150, "y": 525, "gold": 250, "dia": 0, "icon": "", "memo": "검 공격 속도 1.2배", "prev": ["nmxo194peu7ae"]},
+  {"id": "nsw06", "key": "Node36", "name": "검 공격 속도 +30%", "x": -350, "y": 525, "gold": 500, "dia": 0, "icon": "", "memo": "검 공격 속도 1.3배", "prev": ["nsw05"]},
+  {"id": "nsw07", "key": "Node37", "name": "추가 회전 20%", "x": -150, "y": 675, "gold": 500, "dia": 0, "icon": "", "memo": "20% 확률로 같은 자리에서 한 번 더 회전", "prev": ["nmxo194peu7ae"]},
+  {"id": "nsw08", "key": "Node38", "name": "추가 회전 확률 +20%", "x": -350, "y": 675, "gold": 750, "dia": 0, "icon": "", "memo": "추가 회전 확률 +20%", "prev": ["nsw07"]},
+  {"id": "nsw09", "key": "Node39", "name": "추가 회전 확률 +20%", "x": -550, "y": 675, "gold": 1000, "dia": 0, "icon": "", "memo": "추가 회전 확률 +20%", "prev": ["nsw08"]},
+  {"id": "nsw10", "key": "Node40", "name": "다른 적에게도 회전", "x": -750, "y": 350, "gold": 3000, "dia": 0, "icon": "", "memo": "회전할 때 랜덤한 적 위치에서도 한 번 더 회전", "prev": ["nsw02", "nsw04", "nsw06", "nsw09"]},
+  {"id": "nli01", "key": "Node41", "name": "번개 공격력 +2", "x": 0, "y": -100, "gold": 250, "dia": 0, "icon": "", "memo": "번개 공격력 +2", "prev": ["nmxo18xe2tw4o"]},
+  {"id": "nli02", "key": "Node42", "name": "번개 공격력 +3", "x": 0, "y": -275, "gold": 500, "dia": 0, "icon": "", "memo": "번개 공격력 +3", "prev": ["nli01"]},
+  {"id": "nli03", "key": "Node43", "name": "번개 범위 +25%", "x": 175, "y": -100, "gold": 250, "dia": 0, "icon": "", "memo": "번개 범위 1.25배", "prev": ["nmxo18xe2tw4o"]},
+  {"id": "nli04", "key": "Node44", "name": "번개 범위 +25%", "x": 175, "y": -275, "gold": 500, "dia": 0, "icon": "", "memo": "번개 범위 1.25배", "prev": ["nli03"]},
+  {"id": "nli05", "key": "Node45", "name": "연쇄 번개", "x": 525, "y": -100, "gold": 500, "dia": 0, "icon": "", "memo": "맞은 적에서 가까운 적에게 2번 튕김", "prev": ["nmxo18xe2tw4o"]},
+  {"id": "nli06", "key": "Node46", "name": "연쇄 횟수 +2", "x": 525, "y": -275, "gold": 750, "dia": 0, "icon": "", "memo": "연쇄 튕기는 횟수 +2", "prev": ["nli05"]},
+  {"id": "nli07", "key": "Node47", "name": "연쇄 줄기 +1", "x": 525, "y": -450, "gold": 1000, "dia": 0, "icon": "", "memo": "연쇄 번개가 한 줄기 더 갈라짐", "prev": ["nli06"]},
+  {"id": "nli08", "key": "Node48", "name": "적중 시 데미지 누적", "x": 700, "y": -100, "gold": 500, "dia": 0, "icon": "", "memo": "적을 맞출 때마다 데미지 +0.1 (전투마다 초기화, 최대 +10)", "prev": ["nmxo18xe2tw4o"]},
+  {"id": "nli09", "key": "Node49", "name": "누적 데미지 +0.1", "x": 700, "y": -275, "gold": 750, "dia": 0, "icon": "", "memo": "적중마다 쌓이는 데미지 +0.1", "prev": ["nli08"]},
+  {"id": "nli10", "key": "Node50", "name": "자동 번개", "x": 350, "y": -650, "gold": 3000, "dia": 0, "icon": "", "memo": "2초마다 랜덤한 적에게 번개", "prev": ["nli02", "nli04", "nli07", "nli09"]},
+  {"id": "ntu01", "key": "Node51", "name": "터렛 공격력 +1", "x": 950, "y": 775, "gold": 250, "dia": 0, "icon": "", "memo": "터렛 공격력 +1", "prev": ["nmxo198ps7w99"]},
+  {"id": "ntu02", "key": "Node52", "name": "터렛 공격력 +2", "x": 950, "y": 950, "gold": 500, "dia": 0, "icon": "", "memo": "터렛 공격력 +2", "prev": ["ntu01"]},
+  {"id": "ntu03", "key": "Node53", "name": "지뢰 폭발 범위 +50%", "x": 1125, "y": 775, "gold": 250, "dia": 0, "icon": "", "memo": "지뢰 폭발 범위 1.5배", "prev": ["nmxo198ps7w99"]},
+  {"id": "ntu04", "key": "Node54", "name": "지뢰 폭발 범위 +50%", "x": 1125, "y": 950, "gold": 500, "dia": 0, "icon": "", "memo": "지뢰 폭발 범위 1.5배", "prev": ["ntu03"]},
+  {"id": "ntu05", "key": "Node55", "name": "터렛 유지시간 +2", "x": 1300, "y": 775, "gold": 250, "dia": 0, "icon": "", "memo": "터렛 유지시간 +2초", "prev": ["nmxo198ps7w99"]},
+  {"id": "ntu06", "key": "Node56", "name": "터렛 유지시간 +3", "x": 1300, "y": 950, "gold": 750, "dia": 0, "icon": "", "memo": "터렛 유지시간 +3초", "prev": ["ntu05"]},
+  {"id": "ntu07", "key": "Node57", "name": "터렛 공격 속도 +0.5", "x": 1475, "y": 775, "gold": 500, "dia": 0, "icon": "", "memo": "터렛이 초당 지뢰를 까는/총을 쏘는 횟수 +0.5", "prev": ["nmxo198ps7w99"]},
+  {"id": "ntu08", "key": "Node58", "name": "터렛 공격 속도 +0.5", "x": 1475, "y": 950, "gold": 750, "dia": 0, "icon": "", "memo": "터렛 공격 횟수 +0.5", "prev": ["ntu07"]},
+  {"id": "ntu09", "key": "Node59", "name": "총 쏘는 터렛", "x": 1200, "y": 1150, "gold": 3000, "dia": 0, "icon": "", "memo": "지뢰 대신 범위 안의 적에게 총을 쏨", "prev": ["ntu02", "ntu04", "ntu06", "ntu08"]}
 ];
 const $ = s => document.querySelector(s);
 const view = $('#view'), world = $('#world'), nodesEl = $('#nodes'), lg = $('#lg'), panel = $('#panel'), statusEl = $('#status'), boxEl = $('#box');
@@ -133,7 +166,8 @@ let sel = null;           // 마지막에 누른 노드 (패널에 보이고, �
 let linkMode = false, snap = true, spaceDown = false;
 let cam = {x: 0, y: 0, s: 0.5};
 let hist = [], fut = [], ready = false, touched = false;
-let db = null, saveTimer = null;
+let db = null, saveTimer = null, savePending = false;
+let lastSaved = null;   // 마지막으로 이 화면이 저장하거나 불러온 저장 시각. 다른 곳에서 바뀐 걸 알아볼 때 쓴다
 
 const byId = id => nodes.find(n => n.id === id);
 const clone = v => JSON.parse(JSON.stringify(v));
@@ -197,13 +231,14 @@ const HELP = `<ul class="muted">
   <li><kbd>Shift</kbd>+클릭 또는 <b>잇기</b>: 마지막에 누른 노드 → 누른 노드로 잇기 (한 번 더 하면 끊기)</li>
   <li>빈 곳 더블클릭: 노드 추가 / 방향키: 선택한 노드 한 칸씩 옮기기</li>
   <li><kbd>Delete</kbd>: 삭제, <kbd>Ctrl</kbd>+<kbd>A</kbd>: 전체 선택, <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd>: 취소 / 다시</li>
+  <li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd>: 선택한 노드 복사 / 잘라내기 / 마우스 자리에 붙여넣기, <kbd>Ctrl</kbd>+<kbd>D</kbd>: 바로 복제 (복사한 것끼리의 연결은 그대로)</li>
 </ul>`;
 
 function drawPanel(){
   if (picked.size > 1){
     panel.innerHTML = `<h2>노드 ${picked.size}개 선택</h2>
       <p class="muted">아무 선택된 노드나 잡고 끌면 같이 옮겨져요.</p>
-      <div class="acts"><button id="bClear">선택 해제</button><button id="bDelMany" class="danger">${picked.size}개 삭제</button></div>
+      <div class="acts"><button id="bClear">선택 해제</button><button id="bCopyMany">복사</button><button id="bDupMany">복제</button><button id="bDelMany" class="danger">${picked.size}개 삭제</button></div>
       <h2 style="margin-top:20px">조작</h2>${HELP}`;
     return;
   }
@@ -262,6 +297,49 @@ function removeNodes(ids){
   scheduleSave(); setPicked([], null);
 }
 
+// ---------- 복사 / 붙여넣기 ----------
+const CLIP_TAG = 'techTreeNodes';
+let clip = [];          // 이 화면 안에서 쓰는 복사본 (시스템 클립보드를 못 쓸 때 대신 쓴다)
+let pasteCount = 0;     // 마우스가 판 밖에 있을 때 여러 번 붙여 넣으면 조금씩 비켜 놓는다
+let mouseWorld = null;  // 판 위 마우스 위치 (판 밖이면 null)
+
+function copyNodes(){
+  if (!picked.size) return false;
+  clip = clone(nodes.filter(n => picked.has(n.id)));
+  pasteCount = 0;
+  setStatus(`노드 ${clip.length}개 복사했어요`);
+  return true;
+}
+
+// 복사한 노드들을 새 id, 겹치지 않는 key로 만들어 넣는다. 복사한 것들끼리의 연결은 그대로, 바깥 노드와의 연결은 뺀다
+function pasteNodes(list){
+  if (!list || !list.length) return;
+  remember();
+  const used = new Set(nodes.map(n => n.key));
+  // 새 key는 지금 있는 NodeN 가운데 가장 큰 번호 다음부터 붙인다
+  let num = 1 + Math.max(0, ...nodes.map(n => +(/^Node(\d+)$/.exec(n.key) || [0, 0])[1]));
+  const freeKey = key => {
+    if (/^Node\d+$/.test(key) || !key){ while (used.has('Node' + num)) num++; key = 'Node' + num; }
+    else if (used.has(key)){ let i = 2; while (used.has(key + '_' + i)) i++; key = key + '_' + i; }
+    used.add(key); return key;
+  };
+  const ids = new Map(list.map(n => [n.id, newId()]));
+  const cx = list.reduce((a, n) => a + n.x, 0) / list.length, cy = list.reduce((a, n) => a + n.y, 0) / list.length;
+  let dx, dy;
+  if (mouseWorld){ dx = snapV(mouseWorld.x - cx); dy = snapV(mouseWorld.y - cy); }
+  else { pasteCount++; dx = dy = 50 * pasteCount; }
+  const made = list.map(n => ({
+    id: ids.get(n.id), key: freeKey(String(n.key || '')), name: String(n.name ?? ''),
+    x: Math.round(+n.x + dx || 0), y: Math.round(+n.y + dy || 0),
+    gold: Math.max(0, Math.floor(+n.gold || 0)), dia: Math.max(0, Math.floor(+n.dia || 0)),
+    icon: String(n.icon ?? ''), memo: String(n.memo ?? ''),
+    prev: (Array.isArray(n.prev) ? n.prev : []).filter(p => ids.has(p)).map(p => ids.get(p)),
+  }));
+  nodes.push(...made);
+  scheduleSave(); setPicked(made.map(n => n.id));
+  setStatus(`노드 ${made.length}개 붙여 넣었어요`);
+}
+
 function moveNodes(ids, dx, dy){
   if (!ids.size || (!dx && !dy)) return;
   remember();
@@ -308,11 +386,15 @@ function scheduleSave(){
   clearTimeout(saveTimer);
   setStatus(db ? '저장 중…' : '이 브라우저에만 저장됨 (JSON으로 보내 주세요)');
   if (!db) return;
+  savePending = true;
   saveTimer = setTimeout(async () => {
     try {
-      await db.doc('tree/main').set({nodes: serial(), savedAt: new Date().toISOString()});
+      const stamp = new Date().toISOString();
+      lastSaved = stamp;
+      await db.doc('tree/main').set({nodes: serial(), savedAt: stamp});
+      savePending = false;
       setStatus('저장됨 ' + new Date().toLocaleTimeString('ko-KR', {hour: '2-digit', minute: '2-digit', second: '2-digit'}));
-    } catch (err) { setStatus('저장 실패: ' + (err && err.message || err)); }
+    } catch (err) { savePending = false; setStatus('저장 실패: ' + (err && err.message || err)); }
   }, 600);
 }
 
@@ -336,7 +418,7 @@ async function load(){
       const snap = await Promise.race([d.doc('tree/main').get(), timeout(10000)]);
       if (snap !== 'timeout'){
         db = d;
-        if (snap.exists){ loaded = normalize(snap.data().nodes); how = '서버에서 불러옴'; }
+        if (snap.exists){ loaded = normalize(snap.data().nodes); lastSaved = snap.data().savedAt ?? null; how = '서버에서 불러옴'; }
       }
     }
   } catch (err) { db = null; }
@@ -346,13 +428,43 @@ async function load(){
   $('#cover').remove();
   setStatus(db ? (how || '아직 저장된 트리 없음 (고치면 저장돼요)') : (how ? how + ' · 서버 저장 안 됨' : '서버 저장 안 됨 · JSON으로 보내 주세요'));
   draw(); drawPanel(); fit();
+  watchRemote();
+}
+
+// 다른 곳(다른 창, Claude)에서 트리를 바꾸면 새로고침하지 않아도 바로 불러온다
+function watchRemote(){
+  if (!db) return;
+  const ref = db.doc('tree/main');
+  if (typeof ref.onSnapshot !== 'function') return;
+  try {
+    ref.onSnapshot(s => {
+      if (!s.exists) return;
+      const d = s.data();
+      if (!d || !d.savedAt || d.savedAt === lastSaved) return;
+      // 지금 고치는 중이면 덮어쓰지 않는다
+      if (drag || editing || savePending){ setStatus('다른 곳에서 트리가 바뀌었어요. 새로고침하면 보여요'); return; }
+      let list;
+      try { list = normalize(d.nodes); } catch { return; }
+      lastSaved = d.savedAt;
+      remember();
+      nodes = list; keepPicked();
+      draw(); drawPanel();
+      setStatus('다른 곳에서 바뀐 트리를 불러왔어요');
+    }, () => {});
+  } catch {}
 }
 
 // ---------- 마우스 ----------
 let drag = null;
 view.addEventListener('contextmenu', e => e.preventDefault());
+// 브라우저가 글자나 그림을 끌어 옮기는 기본 동작을 막는다 (안 막으면 좌클릭 드래그가 그림 끌기로 바뀐다)
+view.addEventListener('dragstart', e => e.preventDefault());
+view.addEventListener('selectstart', e => e.preventDefault());
 view.addEventListener('pointerdown', e => {
   if (!ready) return;
+  e.preventDefault();
+  getSelection().removeAllRanges();
+  if (document.activeElement && panel.contains(document.activeElement)) document.activeElement.blur();
   const v = viewPos(e);
 
   // 오른쪽 버튼, 휠 버튼, Space+왼쪽 버튼은 화면 이동
@@ -428,6 +540,8 @@ const endDrag = () => {
   view.classList.remove('pan'); drag = null;
 };
 view.addEventListener('pointerup', endDrag);
+view.addEventListener('pointermove', e => { mouseWorld = toWorld(e); });
+view.addEventListener('pointerleave', () => { if (!drag) mouseWorld = null; });
 view.addEventListener('pointercancel', endDrag);
 view.addEventListener('dblclick', e => { if (!ready || e.target.closest('.node')) return; const w = toWorld(e); addNode(w.x, w.y); });
 view.addEventListener('wheel', e => {
@@ -462,7 +576,9 @@ panel.addEventListener('click', e => {
   else if (b.id === 'bDel' && n) removeNodes(new Set([n.id]));
   else if (b.id === 'bDelMany') removeNodes(new Set(picked));
   else if (b.id === 'bClear') setPicked([], null);
-  else if (b.id === 'bDup' && n){ remember(); const c = {...clone(n), id: newId(), key: n.key + '_2', x: n.x + 50, y: n.y + 50}; nodes.push(c); scheduleSave(); setPicked([c.id], c.id); }
+  else if (b.id === 'bCopyMany') copyNodes();
+  else if (b.id === 'bDupMany' && copyNodes()){ const m = mouseWorld; mouseWorld = null; pasteNodes(clip); mouseWorld = m; }
+  else if (b.id === 'bDup' && n && copyNodes()){ const m = mouseWorld; mouseWorld = null; pasteNodes(clip); mouseWorld = m; }
   else if (b.id === 'bChild' && n) addNode(n.x + 200, n.y, n.id);
 });
 
@@ -488,6 +604,16 @@ document.addEventListener('keydown', e => {
   else if (mod && k === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if (mod && k === 'y'){ e.preventDefault(); redo(); }
   else if (mod && k === 'a'){ e.preventDefault(); setPicked(nodes.map(n => n.id)); }
+  else if (mod && (k === 'c' || k === 'x')){
+    // 시스템 클립보드에는 아래 copy 이벤트가 넣는다. 여기서는 화면 안 복사본만 만든다
+    if (copyNodes() && k === 'x'){ removeNodes(new Set(picked)); setStatus(`노드 ${clip.length}개 잘라 냈어요`); }
+  }
+  else if (mod && k === 'v'){
+    // paste 이벤트가 오면 거기서 붙여 넣고, 안 오면 화면 안 복사본을 붙여 넣는다
+    clearTimeout(pasteTimer);
+    pasteTimer = setTimeout(() => pasteNodes(clip), 80);
+  }
+  else if (mod && k === 'd'){ e.preventDefault(); if (copyNodes()){ const m = mouseWorld; mouseWorld = null; pasteCount = 0; pasteNodes(clip); mouseWorld = m; } }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && picked.size) removeNodes(new Set(picked));
   else if (ARROWS[e.key] && picked.size){
     e.preventDefault();
@@ -495,6 +621,31 @@ document.addEventListener('keydown', e => {
     moveNodes(picked, ARROWS[e.key][0] * step, ARROWS[e.key][1] * step);
   }
   else if (e.key === 'Escape'){ linkMode = false; setPicked([], null); }
+});
+let pasteTimer = 0;
+const typingNow = () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('#dlg').open;
+// 시스템 클립보드에도 넣어 두면 다른 탭의 에디터에 붙여 넣거나, 채팅에 붙여서 보낼 수 있다
+document.addEventListener('copy', e => {
+  if (typingNow() || !picked.size) return;
+  e.preventDefault();
+  e.clipboardData.setData('text/plain', JSON.stringify({[CLIP_TAG]: nodes.filter(n => picked.has(n.id))}, null, 1));
+});
+document.addEventListener('cut', e => {
+  if (typingNow() || !clip.length) return;
+  e.preventDefault();
+  e.clipboardData.setData('text/plain', JSON.stringify({[CLIP_TAG]: clip}, null, 1));
+});
+document.addEventListener('paste', e => {
+  if (typingNow()) return;
+  e.preventDefault();
+  clearTimeout(pasteTimer);
+  let list = null;
+  try {
+    const v = JSON.parse(e.clipboardData.getData('text/plain'));
+    const arr = v && (v[CLIP_TAG] || v.nodes);
+    if (Array.isArray(arr) && arr.length && arr.every(n => n && typeof n === 'object' && 'x' in n && 'y' in n)) list = arr.map(n => ({...n, id: n.id || newId()}));
+  } catch {}
+  pasteNodes(list || clip);
 });
 document.addEventListener('keyup', e => { if (e.code === 'Space'){ spaceDown = false; view.classList.remove('space'); } });
 window.addEventListener('blur', () => { spaceDown = false; view.classList.remove('space'); });

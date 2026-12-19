@@ -7,3 +7,7 @@ __interface ICollisionable
 	void OnCollisionStay(Collider* other);
 	void OnCollisionExit(Collider* other);
 };
+
+
+
+

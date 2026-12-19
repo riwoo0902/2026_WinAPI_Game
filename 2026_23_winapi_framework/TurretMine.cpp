@@ -43,7 +43,7 @@ void TurretMine::Explode()
 	if (weapon == nullptr)
 		return;
 
-	Weapon::CircleAttack(GetPos(), weapon->mineExplodeRadius, weapon->Damage);
+	Weapon::CircleAttack(GetPos(), weapon->mineExplodeRadius, weapon->GetDamage());
 
 	// Æø¹ß ÀÌÆåÆ®
 	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();

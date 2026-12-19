@@ -37,12 +37,12 @@ void GasWeapon::SpawnGas(Vector2 pos, bool isPool)
 
 	PoisonArea* gas = scene->AddObject<PoisonArea>(Layer::Effect);
 	gas->SetPos(pos);
-	gas->Init(radius, gasDuration);
+	gas->Init(GetRadius(), gasDuration);
 
 	// 그림은 GasEffect가 따로 맡는다 (isPool이 true면 독 장판 그림, false면 독가스 그림)
 	GasEffect* effect = scene->AddObject<GasEffect>(Layer::Effect);
 	effect->SetPos(pos);
-	effect->Play(radius, gasDuration, isPool);
+	effect->Play(GetRadius(), gasDuration, isPool);
 }
 
 void GasWeapon::OnEnemyKilled(Vector2 pos)
