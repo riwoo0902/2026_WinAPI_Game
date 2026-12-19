@@ -40,7 +40,7 @@ void Time::Update()
 
 void Time::UpdateTitle()
 {
-	// Release build keeps the window title as GAME_TITLE (SlimeSlayer). FPS and DT are shown only in Debug.
+	// 디버그 빌드에서만 창 제목에 FPS, DT, 마우스 위치를 띄운다. 릴리즈는 GAME_TITLE(SlimeSlayer) 그대로 둔다
 #ifdef _DEBUG
 	wstring strTitle = std::format(
 		L"FPS: {0} DT: {1:.6f} Mouse: {2}, {3}",
