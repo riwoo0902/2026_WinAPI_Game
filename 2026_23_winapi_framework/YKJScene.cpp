@@ -25,6 +25,8 @@ const float BURST_SPAWN_TIME = 0.05f;   // 슬라임이 따다닥 나오는 간격
 const int MAX_ENEMY_STEP = 5;           // 라운드가 넘어갈 때마다 늘어나는 최대 수
 const int MAX_ENEMY_LIMIT = 80;         // 아무리 높은 라운드여도 이 수를 넘기지 않는다 (너무 많으면 느려진다)
 const int ROUND_SPAWN_STEP = 3;         // 라운드가 시작될 때 한꺼번에 나오는 수 = 이 값 x 라운드 수
+const long long FIRST_ENEMY_HP = 5;     // 1라운드 슬라임 체력
+const float ENEMY_HP_RATE = 1.2f;       // 라운드가 넘어갈 때마다 슬라임 체력에 곱해지는 배율
 const float END_WAIT_TIME = 2.f;        // GameEnd를 보여 준 뒤 메뉴로 넘어가기까지의 시간
 
 // 라운드 시간, 처음 슬라임 수, 다시 채우는 속도는 테크트리 공용 스탯(StatManager)에서 읽는다
@@ -284,8 +286,18 @@ void YKJScene::OnRender(HDC hdc)
 	}
 }
 
+long long YKJScene::GetEnemyHp() const
+{
+	// 1라운드 체력에서 시작해서, 라운드가 하나 넘어갈 때마다 배율을 한 번씩 곱하고 반올림한다
+	// 5 -> 6 -> 7 -> 9 -> 10 -> 12 -> 15 -> 18 -> 21 -> 26 ...
+	double hp = (double)FIRST_ENEMY_HP * std::pow((double)ENEMY_HP_RATE, m_round - 1);
+	return std::max(1LL, std::llround(hp));
+}
+
 void YKJScene::SpawnEnemie()
 {
-	Object* enemy = AddObject<Slime>(Layer::Enemy);
+	// 이번 라운드 체력으로 나온다. 앞 라운드에 나와서 남아 있는 슬라임은 그때 체력 그대로다
+	Slime* enemy = AddObject<Slime>(Layer::Enemy);
 	enemy->SetPos(BattleArea::GetRandomPos());
+	enemy->SetMaxHp(GetEnemyHp());
 }

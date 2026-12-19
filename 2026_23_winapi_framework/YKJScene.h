@@ -21,6 +21,7 @@ private:
     void NextRound();
     int GetTargetKill() const;
     int GetMaxEnemy() const;
+    long long GetEnemyHp() const;
 private:
     float m_spawnTimer = 0.f;
     int m_spawnCount = 0;
