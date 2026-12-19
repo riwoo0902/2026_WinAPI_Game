@@ -2,6 +2,8 @@
 #include "Scene.h"
 
 class IrisEffect;
+class VolumeUI;
+enum class VolumeType;
 
 // 왼쪽에는 로고와 버튼, 오른쪽에서는 게임이 스스로 플레이되는 타이틀 화면
 class DemoTitleScene : public Scene
@@ -20,8 +22,12 @@ private:
 	void InitGameTitleImage();
 	void InitStartButton();
 	void InitQuitButton();
+	void InitVolume();
 	void InitIris();
 	void InitSound();
+private:
+	void AddVolumeRow(VolumeType type, float y);
+	void AddVolumeButton(VolumeUI* volume, int delta, float x, float y);
 private:
 	void DropSlimes();
 	void GameStart();

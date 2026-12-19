@@ -14,6 +14,7 @@
 #include "HoverButton.h"
 #include "Renderer.h"
 #include "IrisEffect.h"
+#include "VolumeUI.h"
 
 // 맵을 게임 씬보다 몇 배로 키워서 보여 줄지
 const float ZOOM = 2.f;
@@ -31,8 +32,15 @@ const BYTE PANEL_ALPHA = 166;
 
 // 공격 소리를 동시에 몇 겹까지 낼지
 const int ATTACK_SOUND_COUNT = 3;
-// 배경음악 크기 (0 ~ 1), 공격 소리가 묻히지 않게 절반으로 줄여 둔다
-const float BGM_VOLUME = 0.5f;
+
+// 소리 조절 줄의 자리: 배경음악 줄과 효과음 줄의 y, 눈금 가운데와 -, + 버튼의 x
+const float VOLUME_BGM_Y = 518.f;
+const float VOLUME_SFX_Y = 554.f;
+const float VOLUME_BAR_X = 224.f;
+const float VOLUME_MINUS_X = 144.f;
+const float VOLUME_PLUS_X = 304.f;
+// -, + 버튼의 크기
+const float VOLUME_BUTTON_SIZE = 28.f;
 
 // 슬라임이 화면 끝이나 판에 바짝 붙지 않게 두는 여백 (맵 좌표)
 const float AREA_MARGIN = 20.f;
@@ -58,6 +66,7 @@ void DemoTitleScene::Init()
 	InitGameTitleImage();
 	InitStartButton();
 	InitQuitButton();
+	InitVolume();
 	InitIris();
 	InitSound();
 
@@ -193,6 +202,55 @@ void DemoTitleScene::InitQuitButton()
 	hover->SetTextures(normalTex, hoverTex);
 }
 
+void DemoTitleScene::InitVolume()
+{
+	AddVolumeRow(VolumeType::BGM, VOLUME_BGM_Y);
+	AddVolumeRow(VolumeType::SFX, VOLUME_SFX_Y);
+}
+
+void DemoTitleScene::AddVolumeRow(VolumeType type, float y)
+{
+	// 이름과 눈금을 그리는 오브젝트
+	VolumeUI* volume = AddObject<VolumeUI>(Layer::UI);
+	volume->SetPos({ VOLUME_BAR_X, y });
+	volume->SetType(type);
+
+	// 눈금 양옆에 내리는 버튼(-1)과 올리는 버튼(+1)을 붙인다
+	AddVolumeButton(volume, -1, VOLUME_MINUS_X, y);
+	AddVolumeButton(volume, +1, VOLUME_PLUS_X, y);
+}
+
+void DemoTitleScene::AddVolumeButton(VolumeUI* volume, int delta, float x, float y)
+{
+	UIObject* volumeBtn = AddObject<UIObject>(Layer::UI);
+	volumeBtn->SetSize({ VOLUME_BUTTON_SIZE, VOLUME_BUTTON_SIZE });
+	volumeBtn->SetPos({ x, y });
+
+	// 눌리면 어느 줄(volume)을 얼마나(delta) 바꿀지 기억해 뒀다가 Change를 부른다
+	Button* btn = volumeBtn->AddComponent<Button>();
+	btn->OnEvent.Subscribe([volume, delta](ButtonEvt evt) { volume->Change(delta); });
+
+	// delta가 음수면 - 그림, 양수면 + 그림을 쓴다
+	Texture* normalTex = nullptr;
+	Texture* hoverTex = nullptr;
+	if (delta < 0)
+	{
+		normalTex = GET_SINGLE(ResourceManager)->GetTexture(L"VolumeMinusNormal");
+		hoverTex = GET_SINGLE(ResourceManager)->GetTexture(L"VolumeMinusHover");
+	}
+	else
+	{
+		normalTex = GET_SINGLE(ResourceManager)->GetTexture(L"VolumePlusNormal");
+		hoverTex = GET_SINGLE(ResourceManager)->GetTexture(L"VolumePlusHover");
+	}
+
+	Renderer* btnRender = volumeBtn->AddComponent<Renderer>();
+	btnRender->SetTexture(normalTex);
+
+	HoverButton* hover = volumeBtn->AddComponent<HoverButton>();
+	hover->SetTextures(normalTex, hoverTex);
+}
+
 void DemoTitleScene::InitIris()
 {
 	// 판, 로고, 버튼까지 전부 가려야 해서 같은 층에서 순서(ZOrder)를 가장 높게 준다
@@ -208,7 +266,9 @@ void DemoTitleScene::InitSound()
 	GET_SINGLE(SoundManager)->Load("TitleAttack", L"Sound\\title_attack.wav", false, ATTACK_SOUND_COUNT);
 
 	// 배경음악은 등록 없이 파일 경로로 바로 틀고, 끝나면 알아서 처음부터 다시 나온다
-	GET_SINGLE(SoundManager)->SetBGMVolume(BGM_VOLUME);
+	// 소리 크기는 소리 조절 줄(VolumeUI)에 저장된 단계대로 맞춘다
+	VolumeUI::Apply(VolumeType::BGM);
+	VolumeUI::Apply(VolumeType::SFX);
 	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\title_bgm.ogg");
 }
 

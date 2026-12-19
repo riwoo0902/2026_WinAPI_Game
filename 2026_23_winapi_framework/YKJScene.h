@@ -3,6 +3,7 @@
 
 class IrisEffect;
 class RoundIntro;
+class KillGauge;
 class YKJScene : public Scene
 {
 private:
@@ -16,6 +17,10 @@ public:
 private:
     void IntroUpdate();
     void SpawnEnemie();
+    void BurstSpawn();
+    void NextRound();
+    int GetTargetKill() const;
+    int GetMaxEnemy() const;
 private:
     float m_spawnTimer = 0.f;
     int m_spawnCount = 0;
@@ -27,4 +32,5 @@ private:
     IrisEffect* m_iris = nullptr;   // 씬이 시작될 때 화면을 여는 전환 효과
     RoundIntro* m_intro = nullptr;  // 라운드 시작 연출
     int m_round = 1;                // 지금 몇 번째 라운드인지
+    KillGauge* m_gauge = nullptr;   // 이번 라운드에서 잡은 수를 보여 주는 막대
 };

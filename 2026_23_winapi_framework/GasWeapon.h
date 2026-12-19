@@ -11,7 +11,7 @@ public:
 	void Attack(Vector2 pos) override;
 	void Reset() override;
 public:
-	void SpawnGas(Vector2 pos);		// 독가스 장판 생성 (기본공격, 독으로 죽은 적 공용)
+	void SpawnGas(Vector2 pos, bool isPool);		// 독가스 장판 생성 (기본공격, 독으로 죽은 적 공용)
 	void OnEnemyKilled(Vector2 pos);	// 독으로 적이 죽었을 때 PoisonArea 에서 호출
 public:
 	float tickDelay = 0.5f;				// 데미지 간격

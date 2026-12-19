@@ -7,6 +7,7 @@
 #include "ResourceManager.h"
 #include "TextComponent.h"
 #include "LineObject.h"
+#include "TreeLine.h"
 #include "StatManager.h"
 #include "WeaponManager.h"
 #include "SwordWeapon.h"
@@ -16,11 +17,13 @@
 
 // 테크트리 툴에서 "시작" 노드가 놓인 자리. 툴 좌표에서 이 값을 빼고 화면 가운데에 더한다
 const Vector2 TOOL_CENTER = { 600, 350 };
+// 툴에서 잡은 칸 사이 거리를 화면에서는 이 배율로 줄여서 놓는다 (칸이 100에서 40으로 작아진 만큼)
+const float TREE_SCALE = 0.4f;
 
 vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 {
 	Vector2 center = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
-	auto toolPos = [center](float x, float y) { return center + Vector2{ x, y } - TOOL_CENTER; };
+	auto toolPos = [center](float x, float y) { return center + (Vector2{ x, y } - TOOL_CENTER) * TREE_SCALE; };
 	auto addStat = [](StatType type, float value)
 		{
 			return [type, value]() { GET_SINGLE(StatManager)->Add(type, value); };
@@ -131,6 +134,35 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 	Connect(scene, gasSlowUp3, gasDeathPool);
 	Connect(scene, gasTickUp2, gasDeathPool);
 
+	// 칸마다 가운데에 그릴 아이콘을 정한다 (무기 해금 칸은 아래쪽 무기 칸과 같은 그림, 골드 칸은 골드 아이콘을 쓴다)
+	auto* rm = GET_SINGLE(ResourceManager);
+	start->SetTexture(rm->GetTexture(L"IconStart"));
+	attackUp->SetTexture(rm->GetTexture(L"IconAttack"));
+	attackUp2->SetTexture(rm->GetTexture(L"IconAttack"));
+	rangeUp->SetTexture(rm->GetTexture(L"IconRange"));
+	rangeUp2->SetTexture(rm->GetTexture(L"IconRange"));
+	speedUp->SetTexture(rm->GetTexture(L"IconSpeed"));
+	speedUp2->SetTexture(rm->GetTexture(L"IconSpeed"));
+	goldUp->SetTexture(rm->GetTexture(L"GoldIcon"));
+	roundTimeUp->SetTexture(rm->GetTexture(L"IconTime"));
+	startSlimeUp->SetTexture(rm->GetTexture(L"IconSlime"));
+	spawnSpeedUp->SetTexture(rm->GetTexture(L"IconSpawn"));
+	goldUp2->SetTexture(rm->GetTexture(L"GoldIcon"));
+	lightningUnlock->SetTexture(rm->GetTexture(L"IconWeaponLightning"));
+	swordUnlock->SetTexture(rm->GetTexture(L"IconWeaponSword"));
+	gasUnlock->SetTexture(rm->GetTexture(L"IconWeaponGas"));
+	turretUnlock->SetTexture(rm->GetTexture(L"IconWeaponTurret"));
+	gasSizeUp->SetTexture(rm->GetTexture(L"IconGasSize"));
+	gasSizeUp2->SetTexture(rm->GetTexture(L"IconGasSize"));
+	gasDurationUp->SetTexture(rm->GetTexture(L"IconGasTime"));
+	gasDurationUp2->SetTexture(rm->GetTexture(L"IconGasTime"));
+	gasSlowUp->SetTexture(rm->GetTexture(L"IconGasSlow"));
+	gasSlowUp2->SetTexture(rm->GetTexture(L"IconGasSlow"));
+	gasSlowUp3->SetTexture(rm->GetTexture(L"IconGasSlow"));
+	gasTickUp->SetTexture(rm->GetTexture(L"IconGasTick"));
+	gasTickUp2->SetTexture(rm->GetTexture(L"IconGasTick"));
+	gasDeathPool->SetTexture(rm->GetTexture(L"IconGasPool"));
+
 	vector<TechTreeNode*> nodes = {
 		start, attackUp, attackUp2, rangeUp, rangeUp2, speedUp, speedUp2, goldUp,
 		roundTimeUp, startSlimeUp, spawnSpeedUp,
@@ -160,7 +192,9 @@ TechTreeNode* NodeInits::CreateNode(Scene* scene, const wstring& key, Vector2 po
 
 void NodeInits::Connect(Scene* scene, TechTreeNode* prev, TechTreeNode* next)
 {
-	LineObject* line = CreateLine(scene, prev, next);
+	// 가로와 세로로만 꺾이는 연결선. 양쪽 칸을 알려 주면 선이 스스로 길과 색을 정한다
+	TreeLine* line = scene->AddObject<TreeLine>(Layer::Default);
+	line->SetNodes(prev, next);
 	next->AddPrevNode(prev, line);
 }
 

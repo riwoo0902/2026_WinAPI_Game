@@ -9,22 +9,33 @@
 #include "WeaponSlot.h"
 #include "TechTreeNode.h"
 #include "CurrencyManager.h"
+#include "TreeTooltip.h"
+#include "GoldUI.h"
 
 // 가장 바깥 노드에서 이만큼 더 끌어서 볼 수 있다 (노드 반 크기 + 비용 글씨 + 여백)
 const float TREE_VIEW_MARGIN = 150.f;
 // 위에서 구한 범위를 상하좌우로 이만큼씩 더 넓힌다
 const float TREE_EXTRA_SPACE = 500.f;
 
-const Vector2 BATTLE_BTN_POS = { WINDOW_WIDTH / 2, 660 };
-const Vector2 BATTLE_BTN_SIZE = { 200, 100 };
+// 화면 아래의 어두운 띠. 무기 버튼, 골드, 시작 버튼을 이 위에 한 줄로 놓는다
+// 여기 놓는 그림은 모두 스킬 트리의 칸처럼 2배로 키운 크기라서 픽셀 한 칸의 크기가 화면 전체에서 같다
+const Vector2 BAR_SIZE = { WINDOW_WIDTH, 64 };
+const Vector2 BAR_POS = { WINDOW_WIDTH / 2, WINDOW_HEIGHT - 32 };
+const int BAR_ZORDER = -1;              // 같은 UI 층의 버튼들보다 먼저(뒤에) 그려지게 한다
+const BYTE BAR_ALPHA = 215;             // 띠의 진하기. 뒤의 스킬 트리가 살짝 비친다 (255면 완전히 덮는다)
+const float BAR_ITEM_Y = 688;           // 띠 위에 놓는 것들의 세로 위치 (띠의 한가운데)
 
-const Vector2 SLOT_SIZE = { 100, 100 };
-const float SLOT_Y = 650;
+const Vector2 BATTLE_BTN_POS = { WINDOW_WIDTH - 80, BAR_ITEM_Y };
+const Vector2 BATTLE_BTN_SIZE = { 112, 40 };     // 그림 56 x 20 의 2배
+const Vector2 SLOT_SIZE = { 40, 40 };            // 스킬 트리의 칸과 같은 크기
+const float SLOT_Y = BAR_ITEM_Y;
+const Vector2 GOLD_POS = { WINDOW_WIDTH / 2 - 30, BAR_ITEM_Y };
 
 void MenuScene::Init()
 {
 	InitBackGround();
 	InitTechTree();
+	InitBottomBar();
 	InitBattleBtn();
 	InitWeaponSlots();
 
@@ -59,7 +70,7 @@ void MenuScene::InitBackGround()
 	backGround->SetSize({ WINDOW_WIDTH, WINDOW_HEIGHT });
 
 	Renderer* renderer = backGround->AddComponent<Renderer>();
-	renderer->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"TechTreeBackGround"));
+	renderer->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"TreeBackGround"));
 }
 
 void MenuScene::InitTechTree()
@@ -67,6 +78,10 @@ void MenuScene::InitTechTree()
 	vector<TechTreeNode*> nodes = NodeInits::InitTechTreeNodes(this);
 	for (TechTreeNode* node : nodes)
 		m_buttons.push_back(node->GetComponent<Button>());
+
+	// 마우스를 올린 칸의 이름과 가격을 보여 주는 설명창
+	TreeTooltip* tooltip = AddObject<TreeTooltip>(Layer::UI);
+	tooltip->SetNodes(nodes);
 
 	// 처음 보이는 화면(카메라 0, 0)과 모든 노드가 들어가도록 카메라 범위를 잡는다
 	m_camMin = { 0, 0 };
@@ -85,6 +100,23 @@ void MenuScene::InitTechTree()
 	m_camMax = m_camMax + extra;
 }
 
+void MenuScene::InitBottomBar()
+{
+	// 띠는 작은 그림 한 장을 화면 가로 길이만큼 늘려서 그린다
+	UIObject* bar = AddObject<UIObject>(Layer::UI);
+	bar->SetSize(BAR_SIZE);
+	bar->SetPos(BAR_POS);
+	bar->SetZOrder(BAR_ZORDER);
+
+	Renderer* barRender = bar->AddComponent<Renderer>();
+	barRender->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"MenuBar"));
+	barRender->SetAlpha(BAR_ALPHA);
+
+	// 지금 가진 골드. 스킬을 살 때 얼마가 있는지 볼 수 있게 띠 가운데에 둔다
+	GoldUI* goldUI = AddObject<GoldUI>(Layer::UI);
+	goldUI->SetPos(GOLD_POS);
+}
+
 void MenuScene::InitBattleBtn()
 {
 	UIObject* startBtn = AddObject<UIObject>(Layer::UI);
@@ -95,7 +127,7 @@ void MenuScene::InitBattleBtn()
 	btn->OnEvent.Subscribe([this](ButtonEvt evt) { BattleBtn(); });
 
 	Renderer* btnRender = startBtn->AddComponent<Renderer>();
-	btnRender->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"StartBtn"));
+	btnRender->SetTexture(GET_SINGLE(ResourceManager)->GetTexture(L"MenuStartBtn"));
 
 	m_buttons.push_back(btn);
 }
@@ -109,13 +141,13 @@ void MenuScene::InitWeaponSlots()
 		float x;
 	};
 
-	// 왼쪽 아래 2개, 오른쪽 아래 2개
+	// 띠의 왼쪽에 4개를 나란히 놓는다
 	const SlotInfo slots[] =
 	{
-		{ WeaponType::Sword,     L"SwordWeapon",     70 },
-		{ WeaponType::Lightning, L"LightningWeapon", 190 },
-		{ WeaponType::Gas,       L"GasWeapon",       WINDOW_WIDTH - 190 },
-		{ WeaponType::Turret,    L"TurretWeapon",    WINDOW_WIDTH - 70 },
+		{ WeaponType::Sword,     L"IconWeaponSword",     44 },
+		{ WeaponType::Lightning, L"IconWeaponLightning", 92 },
+		{ WeaponType::Gas,       L"IconWeaponGas",       140 },
+		{ WeaponType::Turret,    L"IconWeaponTurret",    188 },
 	};
 
 	for (const SlotInfo& info : slots)

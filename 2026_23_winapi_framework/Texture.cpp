@@ -51,8 +51,48 @@ void Texture::CreateFlipped()
 	}
 }
 
+void Texture::MakeGray()
+{
+	// 이미 만들어 둔 그림이면 다시 만들지 않는다
+	if (m_hGrayDC != nullptr)
+		return;
+
+	int w = GetWidth();
+	int h = GetHeight();
+
+	// 원본과 같은 크기의 빈 도화지를 하나 만든다 (좌우 거울 판을 만들 때와 같은 방법)
+	HDC mainDC = GET_SINGLE(Core)->GetMainDC();
+	m_hGrayBit = ::CreateCompatibleBitmap(mainDC, w, h);
+	m_hGrayDC = ::CreateCompatibleDC(mainDC);
+	::SelectObject(m_hGrayDC, m_hGrayBit);
+
+	// 원본의 픽셀을 하나씩 읽어서 흑백으로 바꿔 옮긴다
+	for (int y = 0; y < h; ++y)
+	{
+		for (int x = 0; x < w; ++x)
+		{
+			COLORREF color = ::GetPixel(m_hDC, x, y);
+
+			// 분홍색(255, 0, 255)은 투명색이라 그대로 둬야 그릴 때 빠진다
+			if (color != RGB(255, 0, 255))
+			{
+				// 빨강, 초록, 파랑의 평균을 세 색에 똑같이 넣으면 회색이 된다
+				int gray = (GetRValue(color) + GetGValue(color) + GetBValue(color)) / 3;
+				color = RGB(gray, gray, gray);
+			}
+
+			::SetPixel(m_hGrayDC, x, y, color);
+		}
+	}
+}
+
 Texture::~Texture()
 {
+	if (m_hGrayDC != nullptr)
+	{
+		::DeleteDC(m_hGrayDC);
+		::DeleteObject(m_hGrayBit);
+	}
 	::DeleteDC(m_hFlipDC);       // 거울 판도 붓 → 종이 순서로
 	::DeleteObject(m_hFlipBit);
 	if (m_hMaskBit != nullptr)
