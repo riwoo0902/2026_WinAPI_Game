@@ -25,7 +25,7 @@ public:
     int GetLevel(StatType type) const { return m_levels[(int)type]; }
 private:
     // SlimeSpawnSpeed, StartSlimeCount, GoldGain, Range, AttackSpeed, Damage, RoundTime 순서
-    // 기본값은 전투 씬(YKJScene)이 쓰던 값과 같다 : 0.3초마다 하나 채우기, 30마리, 라운드 10초
-    float m_stats[(int)StatType::END] = { 1.f / 0.3f, 30.f, 1.f, 1.f, 1.f, 0.f, 10.f };
+    // 기본값 : 0.3초마다 하나 채우기, 30마리, 모든 무기 공격력 +2, 라운드 15초
+    float m_stats[(int)StatType::END] = { 1.f / 0.3f, 30.f, 1.f, 1.f, 1.f, 2.f, 15.f };
     int m_levels[(int)StatType::END] = {};
 };

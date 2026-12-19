@@ -67,6 +67,10 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 		addStat(StatType::StartSlimeCount, 10.f));
 	TechTreeNode* spawnSpeedUp = CreateNode(scene, L"Node12", toolPos(1650, 100), L"슬라임 생성 속도 +5", 200,
 		addStat(StatType::SlimeSpawnSpeed, 5.f));
+	TechTreeNode* startSlimeUp2 = CreateNode(scene, L"Node66", toolPos(1925, 100), L"시작 슬라임 + 20", 100,
+		addStat(StatType::StartSlimeCount, 20.f));
+	TechTreeNode* spawnSpeedUp2 = CreateNode(scene, L"Node67", toolPos(2100, 100), L"슬라임 생성 속도 +10", 200,
+		addStat(StatType::SlimeSpawnSpeed, 10.f));
 
 	// 골드 획득량 뒤: 공격력, 공격 속도, 범위 3~4단계
 	TechTreeNode* attackUp3 = CreateNode(scene, L"AttackUp_2", toolPos(1475, 400), L"공격력 +3", 60,
@@ -213,6 +217,8 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 	Connect(scene, roundTimeUp, roundTimeUp2);
 	Connect(scene, goldUp, startSlimeUp);
 	Connect(scene, startSlimeUp, spawnSpeedUp);
+	Connect(scene, spawnSpeedUp, startSlimeUp2);
+	Connect(scene, startSlimeUp2, spawnSpeedUp2);
 	Connect(scene, goldUp, attackUp3);
 	Connect(scene, attackUp3, attackUp4);
 	Connect(scene, goldUp, speedUp3);
@@ -294,6 +300,8 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 	roundTimeUp2->SetTexture(rm->GetTexture(L"IconTime"));
 	startSlimeUp->SetTexture(rm->GetTexture(L"IconSlime"));
 	spawnSpeedUp->SetTexture(rm->GetTexture(L"IconSpawn"));
+	startSlimeUp2->SetTexture(rm->GetTexture(L"IconSlime"));
+	spawnSpeedUp2->SetTexture(rm->GetTexture(L"IconSpawn"));
 	attackUp3->SetTexture(rm->GetTexture(L"IconAttack"));
 	attackUp4->SetTexture(rm->GetTexture(L"IconAttack"));
 	speedUp3->SetTexture(rm->GetTexture(L"IconSpeed"));
@@ -319,12 +327,12 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 
 	vector<TechTreeNode*> nodes = {
 		start, attackUp, attackUp2, rangeUp, rangeUp2, speedUp, speedUp2, goldUp, roundTimeUp, roundTimeUp2,
-		startSlimeUp, spawnSpeedUp, attackUp3, attackUp4, speedUp3, speedUp4, rangeUp3, rangeUp4, goldUp3, roundTimeBig,
-		weaponUnlock, lightningUnlock, swordUnlock, gasUnlock, turretUnlock, gasSizeUp, gasSizeUp2, gasDurationUp, gasDurationUp2, gasSlowUp,
-		gasSlowUp2, gasSlowUp3, gasTickUp, gasTickUp2, gasDeathPool, swordDamageUp, swordDamageUp2, swordRangeUp, swordRangeUp2, swordSpeedUp,
-		swordSpeedUp2, swordExtraSpin, swordExtraSpin2, swordExtraSpin3, swordAdditional, lightningDamageUp, lightningDamageUp2, lightningRangeUp, lightningRangeUp2, lightningAutoStrike,
-		lightningAutoStrike2, lightningChain, lightningChain2, lightningChain3, lightningStack, lightningStack2, turretDamageUp, turretDamageUp2, turretMineUp, turretMineUp2,
-		turretDurationUp, turretDurationUp2, turretSpeedUp, turretSpeedUp2, turretGun };
+		startSlimeUp, spawnSpeedUp, startSlimeUp2, spawnSpeedUp2, attackUp3, attackUp4, speedUp3, speedUp4, rangeUp3, rangeUp4,
+		goldUp3, roundTimeBig, weaponUnlock, lightningUnlock, swordUnlock, gasUnlock, turretUnlock, gasSizeUp, gasSizeUp2, gasDurationUp,
+		gasDurationUp2, gasSlowUp, gasSlowUp2, gasSlowUp3, gasTickUp, gasTickUp2, gasDeathPool, swordDamageUp, swordDamageUp2, swordRangeUp,
+		swordRangeUp2, swordSpeedUp, swordSpeedUp2, swordExtraSpin, swordExtraSpin2, swordExtraSpin3, swordAdditional, lightningDamageUp, lightningDamageUp2, lightningRangeUp,
+		lightningRangeUp2, lightningAutoStrike, lightningAutoStrike2, lightningChain, lightningChain2, lightningChain3, lightningStack, lightningStack2, turretDamageUp, turretDamageUp2,
+		turretMineUp, turretMineUp2, turretDurationUp, turretDurationUp2, turretSpeedUp, turretSpeedUp2, turretGun };
 
 	// 이전 노드를 다 업그레이드한 노드만 보이게 한다
 	for (TechTreeNode* n : nodes)
