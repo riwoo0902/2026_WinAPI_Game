@@ -40,9 +40,12 @@ void Time::Update()
 
 void Time::UpdateTitle()
 {
+	// 디버그 빌드에서만 창 제목에 FPS, DT, 마우스 위치를 띄운다. 릴리즈는 GAME_TITLE(SlimeSlayer) 그대로 둔다
+#ifdef _DEBUG
 	wstring strTitle = std::format(
 		L"FPS: {0} DT: {1:.6f} Mouse: {2}, {3}",
 		m_fps, m_dt, GET_MOUSEPOS.x, GET_MOUSEPOS.y);
 	::SetWindowText(GET_SINGLE(Core)->GetHwnd(),
 		strTitle.c_str());
+#endif
 }

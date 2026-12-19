@@ -38,7 +38,7 @@ constexpr int WINDOW_HEIGHT = WINDOW_WIDTH * 9 / 16;
 constexpr int SCALE = 1;
 constexpr float FIXED_DT = 1.f / 60.f;
 
-#define GAME_TITLE L"Game Name"
+#define GAME_TITLE L"SlimeSlayer"
 //inline const wchar_t* GAME_TITLE = L"Game Name";
 
 constexpr int SUB_WIDTH = 300;
