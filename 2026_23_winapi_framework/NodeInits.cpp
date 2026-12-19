@@ -65,7 +65,7 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 	// 무기 해금 (골드 획득량 노드 뒤에 네 갈래)
 	TechTreeNode* goldUp2 = CreateNode(scene, L"Node13", toolPos(355, 352), L"골드 획득량 + 10%", 150,
 		addStat(StatType::GoldGain, 0.1f));
-	TechTreeNode* lightningUnlock = CreateNode(scene, L"Node14", toolPos(350, 175), L"번개 해금", 500,
+	TechTreeNode* lightningUnlock = CreateNode(scene, L"Node14", toolPos(350, 125), L"번개 해금", 500,
 		[wm]() { wm->lightning->canUse = true; });
 	TechTreeNode* swordUnlock = CreateNode(scene, L"Node15", toolPos(175, 350), L"검 해금", 500,
 		[wm]() { wm->sword->canUse = true; });
@@ -93,9 +93,9 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 	TechTreeNode* gasSlowUp3 = CreateNode(scene, L"Node22", toolPos(575, 1100), L"독가스 둔화 + 20%", 750,
 		[wm]() { wm->gas->poolSlowRate += 0.2f; });
 
-	TechTreeNode* gasTickUp = CreateNode(scene, L"Node23", toolPos(50, 775), L"독 데미지 간격 -0.1", 500,
+	TechTreeNode* gasTickUp = CreateNode(scene, L"Node23", toolPos(0, 775), L"독 데미지 간격 -0.1", 500,
 		[wm]() { wm->gas->tickDelay -= 0.1f; });
-	TechTreeNode* gasTickUp2 = CreateNode(scene, L"Node27", toolPos(50, 1100), L"독 데미지 간격 -0.2", 1000,
+	TechTreeNode* gasTickUp2 = CreateNode(scene, L"Node27", toolPos(0, 1100), L"독 데미지 간격 -0.2", 1000,
 		[wm]() { wm->gas->tickDelay -= 0.2f; });
 
 	// 네 갈래 마지막 노드를 다 찍어야 열린다
@@ -137,7 +137,7 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 			lightning->stackDamagePerHit = 0.5f;
 			lightning->maxStackDamage = 50.f;
 		});
-	TechTreeNode* turretTest = CreateNode(scene, L"Node30", toolPos(725, 775), L"터렛 테스트", 0,
+	TechTreeNode* turretTest = CreateNode(scene, L"Node30", toolPos(750, 775), L"터렛 테스트", 0,
 		[wm]()
 		{
 			TurretWeapon* turret = wm->turret;
@@ -150,6 +150,73 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 			turret->isGun = true;	// 켜면 지뢰 대신 총을 쏜다
 			turret->bulletSpeed = 800.f;
 		});
+
+	// 검 트리 (검 해금 뒤에 네 갈래, 마지막에 하나로 모인다)
+	TechTreeNode* swordDamageUp = CreateNode(scene, L"Node31", toolPos(-150, 25), L"검 공격력 +1", 250,
+		[wm]() { wm->sword->Damage += 1.f; });
+	TechTreeNode* swordDamageUp2 = CreateNode(scene, L"Node32", toolPos(-350, 25), L"검 공격력 +2", 500,
+		[wm]() { wm->sword->Damage += 2.f; });
+	TechTreeNode* swordRangeUp = CreateNode(scene, L"Node33", toolPos(-150, 175), L"검 범위 +25%", 250,
+		[wm]() { wm->sword->radius *= 1.25f; });
+	TechTreeNode* swordRangeUp2 = CreateNode(scene, L"Node34", toolPos(-350, 175), L"검 범위 +25%", 500,
+		[wm]() { wm->sword->radius *= 1.25f; });
+	TechTreeNode* swordSpeedUp = CreateNode(scene, L"Node35", toolPos(-150, 525), L"검 공격 속도 +20%", 250,
+		[wm]() { wm->sword->attackSpeed *= 1.2f; });
+	TechTreeNode* swordSpeedUp2 = CreateNode(scene, L"Node36", toolPos(-350, 525), L"검 공격 속도 +30%", 500,
+		[wm]() { wm->sword->attackSpeed *= 1.3f; });
+	TechTreeNode* swordExtraSpin = CreateNode(scene, L"Node37", toolPos(-150, 675), L"추가 회전 20%", 500,
+		[wm]() { wm->sword->isExtraSpin = true; });
+	TechTreeNode* swordExtraSpin2 = CreateNode(scene, L"Node38", toolPos(-350, 675), L"추가 회전 확률 +20%", 750,
+		[wm]() { wm->sword->extraSpinChance += 0.2f; });
+	TechTreeNode* swordExtraSpin3 = CreateNode(scene, L"Node39", toolPos(-550, 675), L"추가 회전 확률 +20%", 1000,
+		[wm]() { wm->sword->extraSpinChance += 0.2f; });
+	// 네 갈래 마지막 노드를 다 찍어야 열린다
+	TechTreeNode* swordAdditional = CreateNode(scene, L"Node40", toolPos(-750, 350), L"다른 적에게도 회전", 3000,
+		[wm]() { wm->sword->isAdditionalAttack = true; wm->sword->AdditionalAttack += 1; });
+
+	// 번개 트리 (번개 해금 뒤에 네 갈래, 마지막에 하나로 모인다)
+	TechTreeNode* lightningDamageUp = CreateNode(scene, L"Node41", toolPos(0, -100), L"번개 공격력 +2", 250,
+		[wm]() { wm->lightning->Damage += 2.f; });
+	TechTreeNode* lightningDamageUp2 = CreateNode(scene, L"Node42", toolPos(0, -275), L"번개 공격력 +3", 500,
+		[wm]() { wm->lightning->Damage += 3.f; });
+	TechTreeNode* lightningRangeUp = CreateNode(scene, L"Node43", toolPos(175, -100), L"번개 범위 +25%", 250,
+		[wm]() { wm->lightning->radius *= 1.25f; });
+	TechTreeNode* lightningRangeUp2 = CreateNode(scene, L"Node44", toolPos(175, -275), L"번개 범위 +25%", 500,
+		[wm]() { wm->lightning->radius *= 1.25f; });
+	TechTreeNode* lightningChain = CreateNode(scene, L"Node45", toolPos(525, -100), L"연쇄 번개", 500,
+		[wm]() { wm->lightning->isChain = true; });
+	TechTreeNode* lightningChain2 = CreateNode(scene, L"Node46", toolPos(525, -275), L"연쇄 횟수 +2", 750,
+		[wm]() { wm->lightning->chainCount += 2; });
+	TechTreeNode* lightningChain3 = CreateNode(scene, L"Node47", toolPos(525, -450), L"연쇄 줄기 +1", 1000,
+		[wm]() { wm->lightning->chainBoltCount += 1; });
+	TechTreeNode* lightningStack = CreateNode(scene, L"Node48", toolPos(700, -100), L"적중 시 데미지 누적", 500,
+		[wm]() { wm->lightning->isStackDamage = true; });
+	TechTreeNode* lightningStack2 = CreateNode(scene, L"Node49", toolPos(700, -275), L"누적 데미지 +0.1", 750,
+		[wm]() { wm->lightning->stackDamagePerHit += 0.1f; });
+	// 네 갈래 마지막 노드를 다 찍어야 열린다
+	TechTreeNode* lightningAutoStrike = CreateNode(scene, L"Node50", toolPos(350, -650), L"자동 번개", 3000,
+		[wm]() { wm->lightning->isAutoStrike = true; });
+
+	// 터렛 트리 (터렛 해금 뒤에 네 갈래, 마지막에 하나로 모인다)
+	TechTreeNode* turretDamageUp = CreateNode(scene, L"Node51", toolPos(950, 775), L"터렛 공격력 +1", 250,
+		[wm]() { wm->turret->Damage += 1.f; });
+	TechTreeNode* turretDamageUp2 = CreateNode(scene, L"Node52", toolPos(950, 950), L"터렛 공격력 +2", 500,
+		[wm]() { wm->turret->Damage += 2.f; });
+	TechTreeNode* turretMineUp = CreateNode(scene, L"Node53", toolPos(1125, 775), L"지뢰 폭발 범위 +50%", 250,
+		[wm]() { wm->turret->mineExplodeRadius *= 1.5f; });
+	TechTreeNode* turretMineUp2 = CreateNode(scene, L"Node54", toolPos(1125, 950), L"지뢰 폭발 범위 +50%", 500,
+		[wm]() { wm->turret->mineExplodeRadius *= 1.5f; });
+	TechTreeNode* turretDurationUp = CreateNode(scene, L"Node55", toolPos(1300, 775), L"터렛 유지시간 +2", 250,
+		[wm]() { wm->turret->turretDuration += 2.f; });
+	TechTreeNode* turretDurationUp2 = CreateNode(scene, L"Node56", toolPos(1300, 950), L"터렛 유지시간 +3", 750,
+		[wm]() { wm->turret->turretDuration += 3.f; });
+	TechTreeNode* turretSpeedUp = CreateNode(scene, L"Node57", toolPos(1475, 775), L"터렛 공격 속도 +0.5", 500,
+		[wm]() { wm->turret->turretAttackSpeed += 0.5f; });
+	TechTreeNode* turretSpeedUp2 = CreateNode(scene, L"Node58", toolPos(1475, 950), L"터렛 공격 속도 +0.5", 750,
+		[wm]() { wm->turret->turretAttackSpeed += 0.5f; });
+	// 네 갈래 마지막 노드를 다 찍어야 열린다
+	TechTreeNode* turretGun = CreateNode(scene, L"Node59", toolPos(1200, 1150), L"총 쏘는 터렛", 3000,
+		[wm]() { wm->turret->isGun = true; });
 
 	Connect(scene, start, attackUp);
 	Connect(scene, attackUp, attackUp2);
@@ -184,6 +251,44 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 	Connect(scene, swordUnlock, swordTest);
 	Connect(scene, lightningUnlock, lightningTest);
 	Connect(scene, turretUnlock, turretTest);
+	Connect(scene, swordUnlock, swordDamageUp);
+	Connect(scene, swordDamageUp, swordDamageUp2);
+	Connect(scene, swordUnlock, swordRangeUp);
+	Connect(scene, swordRangeUp, swordRangeUp2);
+	Connect(scene, swordUnlock, swordSpeedUp);
+	Connect(scene, swordSpeedUp, swordSpeedUp2);
+	Connect(scene, swordUnlock, swordExtraSpin);
+	Connect(scene, swordExtraSpin, swordExtraSpin2);
+	Connect(scene, swordExtraSpin2, swordExtraSpin3);
+	Connect(scene, swordDamageUp2, swordAdditional);
+	Connect(scene, swordRangeUp2, swordAdditional);
+	Connect(scene, swordSpeedUp2, swordAdditional);
+	Connect(scene, swordExtraSpin3, swordAdditional);
+	Connect(scene, lightningUnlock, lightningDamageUp);
+	Connect(scene, lightningDamageUp, lightningDamageUp2);
+	Connect(scene, lightningUnlock, lightningRangeUp);
+	Connect(scene, lightningRangeUp, lightningRangeUp2);
+	Connect(scene, lightningUnlock, lightningChain);
+	Connect(scene, lightningChain, lightningChain2);
+	Connect(scene, lightningChain2, lightningChain3);
+	Connect(scene, lightningUnlock, lightningStack);
+	Connect(scene, lightningStack, lightningStack2);
+	Connect(scene, lightningDamageUp2, lightningAutoStrike);
+	Connect(scene, lightningRangeUp2, lightningAutoStrike);
+	Connect(scene, lightningChain3, lightningAutoStrike);
+	Connect(scene, lightningStack2, lightningAutoStrike);
+	Connect(scene, turretUnlock, turretDamageUp);
+	Connect(scene, turretDamageUp, turretDamageUp2);
+	Connect(scene, turretUnlock, turretMineUp);
+	Connect(scene, turretMineUp, turretMineUp2);
+	Connect(scene, turretUnlock, turretDurationUp);
+	Connect(scene, turretDurationUp, turretDurationUp2);
+	Connect(scene, turretUnlock, turretSpeedUp);
+	Connect(scene, turretSpeedUp, turretSpeedUp2);
+	Connect(scene, turretDamageUp2, turretGun);
+	Connect(scene, turretMineUp2, turretGun);
+	Connect(scene, turretDurationUp2, turretGun);
+	Connect(scene, turretSpeedUp2, turretGun);
 
 	vector<TechTreeNode*> nodes = {
 		start, attackUp, attackUp2, rangeUp, rangeUp2, speedUp, speedUp2, goldUp,
@@ -191,7 +296,10 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 		goldUp2, lightningUnlock, swordUnlock, gasUnlock, turretUnlock,
 		gasSizeUp, gasSizeUp2, gasDurationUp, gasDurationUp2, gasSlowUp, gasSlowUp2, gasSlowUp3,
 		gasTickUp, gasTickUp2, gasDeathPool,
-		swordTest, lightningTest, turretTest };
+		swordTest, lightningTest, turretTest,
+		swordDamageUp, swordDamageUp2, swordRangeUp, swordRangeUp2, swordSpeedUp, swordSpeedUp2, swordExtraSpin, swordExtraSpin2, swordExtraSpin3, swordAdditional,
+		lightningDamageUp, lightningDamageUp2, lightningRangeUp, lightningRangeUp2, lightningChain, lightningChain2, lightningChain3, lightningStack, lightningStack2, lightningAutoStrike,
+		turretDamageUp, turretDamageUp2, turretMineUp, turretMineUp2, turretDurationUp, turretDurationUp2, turretSpeedUp, turretSpeedUp2, turretGun };
 
 	// 이전 노드를 다 업그레이드한 노드만 보이게 한다
 	for (TechTreeNode* n : nodes)
