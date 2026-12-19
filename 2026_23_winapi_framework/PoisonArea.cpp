@@ -71,10 +71,5 @@ void PoisonArea::Update()
 
 void PoisonArea::Render(HDC hdc)
 {
-	constexpr float FADE_TIME = 0.5f;
-	constexpr float MAX_ALPHA = 160.f;
-
-	// 사라지기 직전에 서서히 흐려짐
-	float rate = std::min(m_remain / FADE_TIME, 1.f);
-	Utils::DrawTextureAlpha(hdc, m_texture, GetPos(), GetSize(), (BYTE)(MAX_ALPHA * rate));
+	// 그림은 GasEffect가 그린다. 여기서는 데미지 판정만 한다
 }

@@ -16,11 +16,18 @@
 #include "IrisEffect.h"
 #include "RoundIntro.h"
 #include "SoundManager.h"
+#include "VolumeUI.h"
+#include "KillGauge.h"
 
-constexpr float ROUND_TIME = 30.f;
-constexpr int MAX_ENEMY = 30;           // 화면에 동시에 있을 수 있는 슬라임 수
+const float ROUND_TIME = 10.f;           // 라운드마다 주어지는 시간. 라운드가 넘어가면 이 값으로 다시 맞춘다
+const int FIRST_TARGET = 10;            // 1라운드에 잡아야 하는 수
+const float TARGET_RATE = 1.3f;         // 라운드가 넘어갈 때마다 목표 수에 곱해지는 배율 (1.3 = 30%씩 늘어난다)
+const float BURST_SPAWN_TIME = 0.05f;   // 슬라임이 따다닥 나오는 간격
+const int MAX_ENEMY = 30;               // 1라운드에 화면에 동시에 있을 수 있는 슬라임 수
+const int MAX_ENEMY_STEP = 5;           // 라운드가 넘어갈 때마다 늘어나는 최대 수
+const int MAX_ENEMY_LIMIT = 80;         // 아무리 높은 라운드여도 이 수를 넘기지 않는다 (너무 많으면 느려진다)
+const int ROUND_SPAWN_STEP = 3;         // 라운드가 시작될 때 한꺼번에 나오는 수 = 이 값 x 라운드 수
 const float END_WAIT_TIME = 2.f;        // GameEnd를 보여 준 뒤 메뉴로 넘어가기까지의 시간
-const float BGM_VOLUME = 0.5f;          // 배경음악 크기 (0 ~ 1), 타이틀과 같은 크기
 
 void YKJScene::Init()
 {
@@ -45,6 +52,11 @@ void YKJScene::Init()
 	GoldUI* goldUI = AddObject<GoldUI>(Layer::UI);
 	goldUI->SetPos({ WINDOW_WIDTH - 140, 30 });
 
+	// 화면 위쪽 가운데에 처치 게이지. 라운드 시작 연출 동안은 숨겨 둔다
+	m_gauge = AddObject<KillGauge>(Layer::UI);
+	m_gauge->SetPos({ WINDOW_WIDTH / 2, 58 });
+	m_gauge->SetActive(false);
+
 	m_range = AddObject<AttackRange>(Layer::Player);
 	m_range->SetActive(false);   // 라운드 시작 연출 동안은 공격 못 하게
 
@@ -59,6 +71,9 @@ void YKJScene::Init()
 	// 골드 표시는 덮고 화면을 여는 효과(m_iris)에는 가려지도록 순서를 그 사이로 준다
 	m_intro = AddObject<RoundIntro>(Layer::UI);
 	m_intro->SetZOrder(50);
+
+	// 전투에 들어올 때마다 1라운드부터 다시 시작한다
+	m_round = 1;
 	m_intro->Play(m_round);
 
 	m_spawnTimer = 0.f;
@@ -68,7 +83,8 @@ void YKJScene::Init()
 	m_stateTimer = 0.f;
 
 	// 전투 배경음악. 끝나면 알아서 처음부터 다시 나온다
-	GET_SINGLE(SoundManager)->SetBGMVolume(BGM_VOLUME);
+	// 소리 크기는 타이틀에서 정한 단계를 그대로 쓴다
+	VolumeUI::Apply(VolumeType::BGM);
 	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\battle_bgm.ogg");
 
 	// [테스트용] 낙뢰 연출을 확인하려고 번개 무기를 바로 들고 시작한다. 확인이 끝나면 이 두 줄을 지운다
@@ -140,34 +156,95 @@ void YKJScene::OnUpdate()
 		return;
 	}
 
-	// 잡혀서 자리가 비면 0.3초마다 하나씩 다시 채운다
+	// 알갱이가 날아와 막대의 칸이 다 찼으면 다음 라운드로 넘어간다
+	// 한 번에 많이 잡아서 알갱이가 남았으면, 남은 것은 다음 막대에 이어서 들어간다
+	if (m_gauge->IsFull())
+	{
+		NextRound();
+		return;
+	}
+
+	// 라운드가 막 시작돼서 아직 다 안 나왔으면 하나씩 빠르게 채운다
+	if (m_spawnCount < MAX_ENEMY)
+	{
+		BurstSpawn();
+		return;
+	}
+
+	// 다 나온 뒤에는, 잡혀서 자리가 비면 0.3초마다 하나씩 다시 채운다
 	constexpr float SPAWN_TIME = 0.3f;
 
 	m_spawnTimer += fDT;
 	if (m_spawnTimer >= SPAWN_TIME)
 	{
 		m_spawnTimer -= SPAWN_TIME;
-		if ((int)GET_SINGLE(EnemyManager)->GetEnemies().size() < MAX_ENEMY)
+		if ((int)GET_SINGLE(EnemyManager)->GetEnemies().size() < GetMaxEnemy())
 			SpawnEnemie();
 	}
+}
+
+void YKJScene::NextRound()
+{
+	++m_round;
+
+	// 시간은 더하지 않고 처음 값으로 다시 맞춘다. 가득 찬 막대는 치우고 다음 라운드의 막대를 꺼낸다
+	m_remainTime = ROUND_TIME;
+	m_gauge->NextGauge(GetTargetKill(), m_round);
+
+	// 남아 있는 슬라임은 그대로 두고, 라운드 수에 비례한 만큼을 한꺼번에 더 내보낸다
+	// 2라운드 6마리, 3라운드 9마리 ... 단, 이번 라운드의 최대 수는 넘기지 않는다
+	int spawnCount = ROUND_SPAWN_STEP * m_round;
+	for (int i = 0; i < spawnCount; ++i)
+	{
+		if ((int)GET_SINGLE(EnemyManager)->GetEnemies().size() >= GetMaxEnemy())
+			break;
+
+		SpawnEnemie();
+	}
+
+	m_spawnTimer = 0.f;
+}
+
+int YKJScene::GetMaxEnemy() const
+{
+	// 1라운드 30마리, 2라운드 35마리, 3라운드 40마리 ... 한도(80마리)까지만 늘어난다
+	int maxEnemy = MAX_ENEMY + MAX_ENEMY_STEP * (m_round - 1);
+	return std::min(maxEnemy, MAX_ENEMY_LIMIT);
+}
+
+void YKJScene::BurstSpawn()
+{
+	// 정해진 간격(0.05초)마다 한 마리씩, 최대 수가 될 때까지 내보낸다
+	// 한 프레임이 그 간격보다 길면 여러 마리를 한꺼번에 내보내야 해서 while로 돌린다
+	m_spawnTimer += fDT;
+	while (m_spawnTimer >= BURST_SPAWN_TIME && m_spawnCount < MAX_ENEMY)
+	{
+		m_spawnTimer -= BURST_SPAWN_TIME;
+		SpawnEnemie();
+		++m_spawnCount;
+	}
+}
+
+int YKJScene::GetTargetKill() const
+{
+	// 1라운드의 목표 수에서 시작해서, 라운드가 하나 넘어갈 때마다 배율을 한 번씩 곱한다
+	// 같은 배율을 계속 곱하기 때문에 뒤로 갈수록 늘어나는 양이 점점 커진다
+	// 10 -> 13 -> 16 -> 21 -> 28 -> 37 -> 48 -> 62 -> 81 -> 106 ...
+	float target = (float)FIRST_TARGET;
+	for (int i = 1; i < m_round; ++i)
+		target *= TARGET_RATE;
+
+	// 소수점 아래는 버리고 정수로 쓴다
+	return (int)target;
 }
 
 void YKJScene::IntroUpdate()
 {
 	// 화면이 멀어지기 시작할 때(연출 시작 0.3초 뒤)부터, 어두운 동안 슬라임이 따다닥 나온다
 	const float SPAWN_START_TIME = 0.3f;
-	const float BURST_SPAWN_TIME = 0.05f;   // 따다닥 나오는 간격
 
 	if (m_stateTimer >= SPAWN_START_TIME && m_spawnCount < MAX_ENEMY)
-	{
-		m_spawnTimer += fDT;
-		while (m_spawnTimer >= BURST_SPAWN_TIME && m_spawnCount < MAX_ENEMY)
-		{
-			m_spawnTimer -= BURST_SPAWN_TIME;
-			SpawnEnemie();
-			++m_spawnCount;
-		}
-	}
+		BurstSpawn();
 
 	// 연출이 끝나서 화면이 밝아지면 그때부터 공격할 수 있고 시간이 흐른다
 	if (!m_intro->IsPlaying())
@@ -176,6 +253,8 @@ void YKJScene::IntroUpdate()
 		m_stateTimer = 0.f;
 		m_spawnTimer = 0.f;
 		m_range->SetActive(true);
+		m_gauge->Start(GetTargetKill());
+		m_gauge->SetActive(true);
 	}
 }
 
@@ -189,8 +268,8 @@ void YKJScene::OnRender(HDC hdc)
 	if (m_state == BattleState::Intro)
 		return;
 
-	Utils::DrawTextColor(hdc, { WINDOW_WIDTH / 2 - 30, 20 },
-		std::format(L"Time : {:.1f}", m_remainTime), color);
+	Utils::DrawTextColor(hdc, { WINDOW_WIDTH / 2 - 70, 20 },
+		std::format(L"Round {}    Time : {:.1f}", m_round, m_remainTime), color);
 
 	if (m_state == BattleState::End)
 	{

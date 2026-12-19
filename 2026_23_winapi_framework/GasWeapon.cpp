@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "GasWeapon.h"
 #include "PoisonArea.h"
+#include "GasEffect.h"
 #include "SceneManager.h"
 #include "Scene.h"
 
@@ -20,7 +21,7 @@ void GasWeapon::Attack(Vector2 pos)
 {
 	m_lastAttackTime = Time::GetTime();
 
-	SpawnGas(pos);
+	SpawnGas(pos, false);
 }
 
 void GasWeapon::Reset()
@@ -28,7 +29,7 @@ void GasWeapon::Reset()
 	m_lastAttackTime = -1000.f;
 }
 
-void GasWeapon::SpawnGas(Vector2 pos)
+void GasWeapon::SpawnGas(Vector2 pos, bool isPool)
 {
 	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
 	if (scene == nullptr)
@@ -37,6 +38,11 @@ void GasWeapon::SpawnGas(Vector2 pos)
 	PoisonArea* gas = scene->AddObject<PoisonArea>(Layer::Effect);
 	gas->SetPos(pos);
 	gas->Init(radius, gasDuration);
+
+	// 그림은 GasEffect가 따로 맡는다 (isPool이 true면 독 장판 그림, false면 독가스 그림)
+	GasEffect* effect = scene->AddObject<GasEffect>(Layer::Effect);
+	effect->SetPos(pos);
+	effect->Play(radius, gasDuration, isPool);
 }
 
 void GasWeapon::OnEnemyKilled(Vector2 pos)
@@ -44,5 +50,5 @@ void GasWeapon::OnEnemyKilled(Vector2 pos)
 	if (!isDeathPool)
 		return;
 
-	SpawnGas(pos);
+	SpawnGas(pos, true);
 }

@@ -13,6 +13,7 @@ public:
 private:
 	void InitBackGround();
 	void InitTechTree();
+	void InitBottomBar();
 	void InitBattleBtn();
 	void InitWeaponSlots();
 private:

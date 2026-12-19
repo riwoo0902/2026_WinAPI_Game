@@ -166,6 +166,21 @@
     <ClInclude Include="LightningBolt.h">
       <Filter>YANG</Filter>
     </ClInclude>
+    <ClInclude Include="GasEffect.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="KillGauge.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="TreeLine.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="TreeTooltip.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
+    <ClInclude Include="VolumeUI.h">
+      <Filter>YANG</Filter>
+    </ClInclude>
     <ClInclude Include="IrisEffect.h">
       <Filter>YANG</Filter>
     </ClInclude>
@@ -426,6 +441,21 @@
       <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="LightningBolt.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="GasEffect.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="KillGauge.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="TreeLine.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="TreeTooltip.cpp">
+      <Filter>YANG</Filter>
+    </ClCompile>
+    <ClCompile Include="VolumeUI.cpp">
       <Filter>YANG</Filter>
     </ClCompile>
     <ClCompile Include="IrisEffect.cpp">

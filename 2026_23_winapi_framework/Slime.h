@@ -29,6 +29,7 @@ private:
 	void OnHit();
 	void OnDead();
 	void SetFlash(bool flash);
+	void UpdateSquash();
 	int GetShade() const;
 	void SetTarget();
 private:
@@ -40,6 +41,9 @@ private:
 	int m_color = 0;
 	float m_flashTimer = 0.f;   // 맞고 나서 하얗게 보이는 남은 시간
 	float m_landTimer = 0.f;    // 착지하고 나서 납작하게 있는 남은 시간
+	float m_squashTimer = 0.f;  // 맞고 나서 찌그러져 있는 남은 시간
+	float m_squashOffset = 0.f; // 찌그러진 동안 발밑을 맞추려고 아래로 내려 둔 거리
+	Vec2 m_baseSize;            // 찌그러지기 전 원래 크기
 	Texture* m_shadowTex = nullptr;
 	Vec2 m_target;
 	Vec2 m_dir;

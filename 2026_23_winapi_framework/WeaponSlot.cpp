@@ -2,27 +2,24 @@
 #include "WeaponSlot.h"
 #include "Button.h"
 #include "Texture.h"
+#include "ResourceManager.h"
 #include "WeaponManager.h"
 
-const int NORMAL_PEN_WIDTH = 4;          // 평소 테두리 두께
-const int EQUIP_PEN_WIDTH = 7;           // 장착 중일 때 테두리 두께
-const COLORREF NORMAL_LINE_COLOR = RGB(16, 20, 40);
-const COLORREF EQUIP_LINE_COLOR = RGB(242, 180, 65);
-const COLORREF NORMAL_FILL_COLOR = RGB(255, 255, 255);
-const COLORREF EQUIP_FILL_COLOR = RGB(255, 244, 207);
-const COLORREF LOCK_LINE_COLOR = RGB(60, 62, 72);      // 쓸 수 없을 때 테두리
-const COLORREF LOCK_FILL_COLOR = RGB(110, 112, 122);    // 쓸 수 없을 때 바탕
-const BYTE LOCK_ICON_ALPHA = 90;                         // 쓸 수 없을 때 무기 그림 진하기 (255가 원래 진하기)
-const float ICON_SIZE = 64.f;            // 무기 그림이 들어갈 칸의 크기 (비율은 유지한다)
+// 칸은 스킬 트리의 칸 그림을 같이 쓴다
+const wchar_t* const SLOT_USABLE_KEY = L"SlotBuyable";   // 쓸 수 있는 무기
+const wchar_t* const SLOT_LOCKED_KEY = L"SlotLocked";    // 아직 해금하지 않은 무기
+
+// 칸 그림은 20픽셀, 무기 그림은 16픽셀이라서 무기 그림은 칸 크기의 0.8배로 그린다
+const float ICON_RATE = 0.8f;
+
+// 장착 중인 무기는 칸 둘레에 노란 테두리를 두른다
+const int EQUIP_PEN_WIDTH = 2;                           // 테두리 두께
+const COLORREF EQUIP_LINE_COLOR = RGB(255, 214, 90);
+const float EQUIP_BORDER_GAP = 3.f;                      // 칸에서 이만큼 바깥에 두른다
 
 WeaponSlot::WeaponSlot()
 {
-	m_normalPen = ::CreatePen(PS_SOLID, NORMAL_PEN_WIDTH, NORMAL_LINE_COLOR);
 	m_equipPen = ::CreatePen(PS_SOLID, EQUIP_PEN_WIDTH, EQUIP_LINE_COLOR);
-	m_normalBrush = ::CreateSolidBrush(NORMAL_FILL_COLOR);
-	m_equipBrush = ::CreateSolidBrush(EQUIP_FILL_COLOR);
-	m_lockPen = ::CreatePen(PS_SOLID, NORMAL_PEN_WIDTH, LOCK_LINE_COLOR);
-	m_lockBrush = ::CreateSolidBrush(LOCK_FILL_COLOR);
 
 	Button* btn = AddComponent<Button>();
 	btn->OnEvent.Subscribe([this](ButtonEvt evt) { OnClick(); });
@@ -30,18 +27,17 @@ WeaponSlot::WeaponSlot()
 
 WeaponSlot::~WeaponSlot()
 {
-	::DeleteObject(m_normalPen);
 	::DeleteObject(m_equipPen);
-	::DeleteObject(m_normalBrush);
-	::DeleteObject(m_equipBrush);
-	::DeleteObject(m_lockPen);
-	::DeleteObject(m_lockBrush);
 }
 
 void WeaponSlot::SetWeapon(WeaponType type, Texture* icon)
 {
 	m_type = type;
 	m_icon = icon;
+
+	// 잠긴 무기를 그릴 때 쓸 흑백 그림을 미리 만들어 둔다 (같은 그림은 한 번만 만들어진다)
+	if (m_icon != nullptr)
+		m_icon->MakeGray();
 }
 
 void WeaponSlot::Render(HDC hdc)
@@ -50,24 +46,35 @@ void WeaponSlot::Render(HDC hdc)
 	bool canUse = wm->CanUse(m_type);
 	bool equipped = canUse && wm->GetCurWeaponType() == m_type;
 
-	HPEN pen = !canUse ? m_lockPen : (equipped ? m_equipPen : m_normalPen);
-	HBRUSH brush = !canUse ? m_lockBrush : (equipped ? m_equipBrush : m_normalBrush);
-	HPEN oldPen = (HPEN)::SelectObject(hdc, pen);
-	HBRUSH oldBrush = (HBRUSH)::SelectObject(hdc, brush);
-	Utils::DrawRect(hdc, GetPos(), GetSize());
-	::SelectObject(hdc, oldPen);
-	::SelectObject(hdc, oldBrush);
+	// 1. 칸. 쓸 수 있으면 흰 칸, 잠겨 있으면 회색 칸
+	const wchar_t* slotKey = canUse ? SLOT_USABLE_KEY : SLOT_LOCKED_KEY;
+	Utils::DrawTexture(hdc, GET_SINGLE(ResourceManager)->GetTexture(slotKey), GetPos(), GetSize());
 
-	if (m_icon == nullptr)
-		return;
+	// 2. 무기 그림. 잠겨 있으면 흑백 복사본으로 그린다
+	if (m_icon != nullptr)
+	{
+		HDC texDC = canUse ? m_icon->GetTextureDC() : m_icon->GetGrayDC();
 
-	// 무기 그림마다 가로세로 비율이 달라서, 긴 쪽을 ICON_SIZE에 맞춰 늘린다
-	float scale = std::min(ICON_SIZE / m_icon->GetWidth(), ICON_SIZE / m_icon->GetHeight());
-	Vec2 iconSize = Vec2((float)m_icon->GetWidth(), (float)m_icon->GetHeight()) * scale;
-	if (canUse)
-		Utils::DrawTexture(hdc, m_icon, GetPos(), iconSize);
-	else
-		Utils::DrawTextureAlpha(hdc, m_icon, GetPos(), iconSize, LOCK_ICON_ALPHA);
+		// 분홍색(255, 0, 255)은 투명색이라 그려지지 않는다
+		RECT rt = Utils::MakeRect(GetPos(), GetSize() * ICON_RATE);
+		::TransparentBlt(hdc, rt.left, rt.top, rt.right - rt.left, rt.bottom - rt.top,
+			texDC, 0, 0, m_icon->GetWidth(), m_icon->GetHeight(), RGB(255, 0, 255));
+	}
+
+	// 3. 장착 중이면 칸 둘레에 테두리를 두른다
+	if (equipped)
+	{
+		// 안을 칠하지 않고 선만 그리려고 속이 빈 브러시(NULL_BRUSH)를 고른다
+		HPEN oldPen = (HPEN)::SelectObject(hdc, m_equipPen);
+		HBRUSH oldBrush = (HBRUSH)::SelectObject(hdc, ::GetStockObject(NULL_BRUSH));
+
+		Vec2 gap = { EQUIP_BORDER_GAP * 2.f, EQUIP_BORDER_GAP * 2.f };
+		Utils::DrawRect(hdc, GetPos(), GetSize() + gap);
+
+		// 다른 오브젝트가 영향을 받지 않게 원래 펜과 브러시로 되돌린다
+		::SelectObject(hdc, oldPen);
+		::SelectObject(hdc, oldBrush);
+	}
 }
 
 void WeaponSlot::OnClick()
@@ -76,5 +83,6 @@ void WeaponSlot::OnClick()
 	WeaponManager* wm = GET_SINGLE(WeaponManager);
 	if (!wm->CanUse(m_type))
 		return;
+
 	wm->SetWeapon(wm->GetCurWeaponType() == m_type ? WeaponType::Default : m_type);
 }

@@ -4,6 +4,7 @@
 #include "BoxCollider.h"
 #include "Health.h"
 #include "EnemyManager.h"
+#include "KillGauge.h"
 #include "CurrencyManager.h"
 #include "Slow.h"
 #include "BattleArea.h"
@@ -15,16 +16,20 @@
 constexpr float SIZE_SCALE = 2.f;
 constexpr float REST_TIME = 0.6f;
 
-// ì‹œíŠ¸ëŠ” ë‘ ì¤„ì´ í•œ ë¬¶ìŒ (ìœ—ì¤„ Idle, ì•„ë«ì¤„ Hop)
-// ìƒ‰ ìˆœì„œëŠ” ë…¸ë‘, íŒŒë‘, ë¹¨ê°•ì´ê³  ìƒ‰ë§ˆë‹¤ ë°ì€ ê²ƒë¶€í„° ì–´ë‘ìš´ ê²ƒê¹Œì§€ 5ë‹¨ê³„
-// ë§¨ ë§ˆì§€ë§‰ ë¬¶ìŒì´ ë§ì•˜ì„ ë•Œ ì“°ëŠ” í°ìƒ‰
+// ½ÃÆ®´Â µÎ ÁÙÀÌ ÇÑ ¹­À½ (À­ÁÙ Idle, ¾Æ·§ÁÙ Hop)
+// »ö ¼ø¼­´Â ³ë¶û, ÆÄ¶û, »¡°­ÀÌ°í »ö¸¶´Ù ¹àÀº °ÍºÎÅÍ ¾îµÎ¿î °Í±îÁö 5´Ü°è
+// ¸Ç ¸¶Áö¸· ¹­À½ÀÌ ¸Â¾ÒÀ» ¶§ ¾²´Â Èò»ö
 constexpr int COLOR_COUNT = 3;
 constexpr int SHADE_COUNT = 5;
 constexpr int FRAME_SIZE = 16;
 constexpr int FRAME_COUNT = 8;
-// Hop ì¤„ì—ì„œ ê°€ì¥ ë‚©ì‘í•œ ê·¸ë¦¼ (ì°©ì§€í•  ë•Œ ì“´ë‹¤)
+// Hop ÁÙ¿¡¼­ °¡Àå ³³ÀÛÇÑ ±×¸² (ÂøÁöÇÒ ¶§ ¾´´Ù)
 const int LAND_FRAME = 5;
 const float LAND_TIME = 0.1f;
+// ¸Â¾ÒÀ» ¶§ Âî±×·¯Áö´Â ½Ã°£°ú Á¤µµ (°¡·Î´Â 0.35¸¸Å­ ´Ã°í, ¼¼·Î´Â 0.3¸¸Å­ ÁÙ¾ú´Ù°¡ µ¹¾Æ¿Â´Ù)
+const float SQUASH_TIME = 0.18f;
+const float SQUASH_WIDTH = 0.35f;
+const float SQUASH_HEIGHT = 0.3f;
 
 Slime::Slime()
 {
@@ -40,7 +45,7 @@ Slime::Slime()
 		{ 0, hopY }, { FRAME_SIZE, FRAME_SIZE }, { FRAME_SIZE, 0 }, FRAME_COUNT, 0.08f, false);
 	if (m_hop != nullptr)
 	{
-		// 2 ~ 4ë²ˆ ê·¸ë¦¼ì´ ê³µì¤‘ì— ëœ¬ ê·¸ë¦¼ì´ë¼ ê·¸ë™ì•ˆë§Œ ì•ìœ¼ë¡œ ê°„ë‹¤
+		// 2 ~ 4¹ø ±×¸²ÀÌ °øÁß¿¡ ¶á ±×¸²ÀÌ¶ó ±×µ¿¾È¸¸ ¾ÕÀ¸·Î °£´Ù
 		constexpr int JUMP_START = 2;
 		constexpr int JUMP_END = 5;
 		m_hop->AddFrameEvent(JUMP_START, [this]() { m_isJumping = true; });
@@ -55,6 +60,7 @@ Slime::Slime()
 	m_land = AddHopFrame(m_animator, L"Land", m_color, LAND_FRAME);
 	m_animator->Play(L"Idle");
 	SetSize(m_animator->GetFrameSize() * SIZE_SCALE);
+	m_baseSize = GetSize();
 
 	m_shadowTex = GET_SINGLE(ResourceManager)->GetTexture(L"SlimeShadow");
 
@@ -67,7 +73,7 @@ Slime::Slime()
 	GET_SINGLE(EnemyManager)->Register(this);
 	SetTarget();
 
-	// ë‹¤ ê°™ì´ í•œ ë°•ìë¡œ ë›°ì§€ ì•Šê²Œ ì²˜ìŒ ì‰¬ëŠ” ì‹œê°„ì„ ë‹¤ë¥´ê²Œ
+	// ´Ù °°ÀÌ ÇÑ ¹ÚÀÚ·Î ¶ÙÁö ¾Ê°Ô Ã³À½ ½¬´Â ½Ã°£À» ´Ù¸£°Ô
 	m_timer = REST_TIME * (rand() % 100) / 100.f;
 }
 
@@ -87,9 +93,11 @@ void Slime::Update()
 			SetFlash(false);
 	}
 
+	UpdateSquash();
+
 	if (m_landTimer > 0.f)
 	{
-		// ì°©ì§€ ì§í›„ì—ëŠ” ë‚©ì‘í•œ ê·¸ë¦¼ìœ¼ë¡œ ì ê¹ ë©ˆì¶° ìˆëŠ”ë‹¤
+		// ÂøÁö Á÷ÈÄ¿¡´Â ³³ÀÛÇÑ ±×¸²À¸·Î Àá±ñ ¸ØÃç ÀÖ´Â´Ù
 		m_landTimer -= fDT;
 		if (m_landTimer <= 0.f)
 			m_animator->Play(L"Idle");
@@ -117,14 +125,14 @@ void Slime::Update()
 
 	if (m_isEntering)
 	{
-		// í™”ë©´ ë°–ì€ ì „ë¶€ ë§‰íŒ ê³³ì´ë¼, ë“¤ì–´ì˜¤ëŠ” ì¤‘ì—ëŠ” ê²€ì‚¬í•˜ì§€ ì•Šê³  ê·¸ëƒ¥ ê°„ë‹¤
-		// ë‹¤ë‹ ìˆ˜ ìˆëŠ” ë•…ì„ ì²˜ìŒ ë°Ÿìœ¼ë©´ ê·¸ë•Œë¶€í„°ëŠ” í‰ì†Œì²˜ëŸ¼ ê²€ì‚¬í•œë‹¤
+		// È­¸é ¹ÛÀº ÀüºÎ ¸·Èù °÷ÀÌ¶ó, µé¾î¿À´Â Áß¿¡´Â °Ë»çÇÏÁö ¾Ê°í ±×³É °£´Ù
+		// ´Ù´Ò ¼ö ÀÖ´Â ¶¥À» Ã³À½ ¹âÀ¸¸é ±×¶§ºÎÅÍ´Â Æò¼ÒÃ³·³ °Ë»çÇÑ´Ù
 		if (!blocked)
 			m_isEntering = false;
 	}
 	else if (blocked)
 	{
-		// ê°€ë ¤ëŠ” ê³³ì´ ë‚˜ë¬´ë‚˜ ì—°ëª»ì´ë©´ ë©ˆì¶”ê³  ë‹¤ë¥¸ ëª©ì ì§€ë¥¼ ë‹¤ì‹œ ê³ ë¥¸ë‹¤
+		// °¡·Á´Â °÷ÀÌ ³ª¹«³ª ¿¬¸øÀÌ¸é ¸ØÃß°í ´Ù¸¥ ¸ñÀûÁö¸¦ ´Ù½Ã °í¸¥´Ù
 		m_isJumping = false;
 		SetTarget();
 		return;
@@ -135,14 +143,15 @@ void Slime::Update()
 
 void Slime::Render(HDC hdc)
 {
-	// ê·¸ë¦¼ìëŠ” ë°œë°‘ì— ê³ ì • (ìŠ¬ë¼ì„ ê·¸ë¦¼ì€ Animatorê°€ ê·¸ ìœ„ì— ê·¸ë¦°ë‹¤)
+	// ±×¸²ÀÚ´Â ¹ß¹Ø¿¡ °íÁ¤ (½½¶óÀÓ ±×¸²Àº Animator°¡ ±× À§¿¡ ±×¸°´Ù)
 	constexpr float SHADOW_OFFSET = 6.f;
 	constexpr BYTE SHADOW_ALPHA = 80;
 
 	if (m_shadowTex == nullptr)
 		return;
 
-	Vec2 pos = GetPos() + Vec2(0.f, SHADOW_OFFSET * SIZE_SCALE);
+	// Âî±×·¯Áö´Â µ¿¾È ½½¶óÀÓÀ» ¾Æ·¡·Î ³»·Á µĞ ¸¸Å­Àº »©¼­, ±×¸²ÀÚ´Â Á¦ÀÚ¸®¿¡ µĞ´Ù
+	Vec2 pos = GetPos() + Vec2(0.f, SHADOW_OFFSET * SIZE_SCALE - m_squashOffset);
 	Vec2 size = Vec2(m_shadowTex->GetWidth(), m_shadowTex->GetHeight()) * SIZE_SCALE;
 	Utils::DrawTextureAlpha(hdc, m_shadowTex, pos, size, SHADOW_ALPHA);
 }
@@ -172,7 +181,7 @@ void Slime::OnHit()
 	m_flashTimer = FLASH_TIME;
 	SetFlash(true);
 
-	// ë§ê¸°ë§Œ í–ˆì„ ë•ŒëŠ” ì‘ê²Œ, ì´ë²ˆ ê³µê²©ìœ¼ë¡œ ì£½ì„ ë•ŒëŠ” ì›ë˜ í¬ê¸°ë¡œ í„°ì§„ë‹¤
+	// ¸Â±â¸¸ ÇßÀ» ¶§´Â ÀÛ°Ô, ÀÌ¹ø °ø°İÀ¸·Î Á×À» ¶§´Â ¿ø·¡ Å©±â·Î ÅÍÁø´Ù
 	constexpr float HIT_SCALE = 0.75f;
 	constexpr float DEAD_SCALE = 1.f;
 	float scale = m_health->IsDead() ? DEAD_SCALE : HIT_SCALE;
@@ -180,16 +189,47 @@ void Slime::OnHit()
 	HitParticle* particle = GET_SINGLE(SceneManager)->GetCurScene()->AddObject<HitParticle>(Layer::Effect);
 	particle->SetPos(GetPos());
 	particle->Play(m_color, scale);
+
+	// »ì¾Æ ÀÖÀ¸¸é Âî±×·¯Á³´Ù°¡ µ¹¾Æ¿Â´Ù (Á×À¸¸é ¹Ù·Î »ç¶óÁö´Ï±î ÇÊ¿ä ¾ø´Ù)
+	if (!m_health->IsDead())
+		m_squashTimer = SQUASH_TIME;
+}
+
+void Slime::UpdateSquash()
+{
+	if (m_squashTimer <= 0.f)
+		return;
+
+	m_squashTimer = std::max(0.f, m_squashTimer - fDT);
+
+	// rate´Â 0¿¡¼­ 1·Î °£´Ù. sin(rate * PI)´Â 0 ¡æ 1 ¡æ 0 À¸·Î º¯ÇØ¼­, Âî±×·¯Á³´Ù°¡ ¿ø·¡´ë·Î µ¹¾Æ¿Â´Ù
+	float rate = 1.f - m_squashTimer / SQUASH_TIME;
+	float wave = std::sin(rate * PI);
+	if (m_squashTimer <= 0.f)
+		wave = 0.f;   // ³¡³µÀ» ¶§´Â Á¤È®È÷ ¿ø·¡ Å©±â·Î
+
+	Vec2 size = m_baseSize;
+	size.x *= 1.f + SQUASH_WIDTH * wave;
+	size.y *= 1.f - SQUASH_HEIGHT * wave;
+	SetSize(size);
+
+	// °¡¿îµ¥¸¦ ±âÁØÀ¸·Î ³³ÀÛÇØÁö¸é ¹ßÀÌ ¶° º¸¿©¼­, ÁÙ¾îµç ³ôÀÌÀÇ Àı¹İ¸¸Å­ ¾Æ·¡·Î ³»·Á ¹ß¹ØÀ» °íÁ¤ÇÑ´Ù
+	// Áö³­¹ø¿¡ ³»·Á µĞ °Å¸®(m_squashOffset)¿ÍÀÇ Â÷ÀÌ¸¸Å­¸¸ ¿òÁ÷ÀÎ´Ù
+	float offset = (m_baseSize.y - size.y) / 2.f;
+	Translate({ 0.f, offset - m_squashOffset });
+	m_squashOffset = offset;
 }
 
 void Slime::OnDead()
 {
-	// íƒ€ì´í‹€ í™”ë©´ì²˜ëŸ¼ ë³´ì—¬ ì£¼ê¸°ë§Œ í•˜ëŠ” ìŠ¬ë¼ì„ì€ ë³´ìƒì„ ì£¼ì§€ ì•ŠëŠ”ë‹¤
+	// Å¸ÀÌÆ² È­¸éÃ³·³ º¸¿© ÁÖ±â¸¸ ÇÏ´Â ½½¶óÀÓÀº º¸»óÀ» ÁÖÁö ¾Ê´Â´Ù
 	if (!m_giveReward)
 		return;
 
 	GET_SINGLE(CurrencyManager)->Add(CurrencyType::Gold, 10);
 	GET_SINGLE(EnemyManager)->AddKill();
+	// Á×Àº ÀÚ¸®¿¡¼­ ¾Ë°»ÀÌ°¡ ³ª¿Í Ã³Ä¡ ¸·´ë·Î ³¯¾Æ°¡µµ·Ï À§Ä¡¸¦ ¾Ë·Á ÁØ´Ù
+	KillGauge::ReportKill(GetPos());
 }
 
 void Slime::EnterFrom(Vec2 startPos)
@@ -201,7 +241,7 @@ void Slime::EnterFrom(Vec2 startPos)
 void Slime::SetColor(int color)
 {
 	m_color = color;
-	SetFlash(false);   // ë°”ë€ ìƒ‰ì˜ ì¤„ì„ ì½ë„ë¡ ì• ë‹ˆë©”ì´ì…˜ì„ ë‹¤ì‹œ ë§ì¶˜ë‹¤
+	SetFlash(false);   // ¹Ù²ï »öÀÇ ÁÙÀ» ÀĞµµ·Ï ¾Ö´Ï¸ŞÀÌ¼ÇÀ» ´Ù½Ã ¸ÂÃá´Ù
 }
 
 void Slime::SetMaxHp(long long maxHp)
@@ -217,7 +257,7 @@ void Slime::Land()
 
 Animation* Slime::AddHopFrame(Animator* animator, const wstring& name, int color, int frame)
 {
-	// ê·¸ ìƒ‰ì˜ ê°€ì¥ ë°ì€ ë¬¶ìŒì—ì„œ Hop ì¤„(ì•„ë«ì¤„)ì˜ frameë²ˆì§¸ ì¹¸
+	// ±× »öÀÇ °¡Àå ¹àÀº ¹­À½¿¡¼­ Hop ÁÙ(¾Æ·§ÁÙ)ÀÇ frame¹øÂ° Ä­
 	int hopY = FRAME_SIZE * 2 * (color * SHADE_COUNT) + FRAME_SIZE;
 	return animator->AddAnimation(name, L"Slime",
 		{ FRAME_SIZE * frame, hopY }, { FRAME_SIZE, FRAME_SIZE }, { FRAME_SIZE, 0 }, 1, 0.1f);
@@ -233,18 +273,18 @@ void Slime::SetFlash(bool flash)
 	if (m_idle == nullptr || m_hop == nullptr)
 		return;
 
-	// ëª‡ ë²ˆì§¸ ë¬¶ìŒì„ ì½ì„ì§€ë§Œ ë°”ê¿” ì¤€ë‹¤ (í°ìƒ‰ì€ ë§¨ ë§ˆì§€ë§‰ ë¬¶ìŒ)
+	// ¸î ¹øÂ° ¹­À½À» ÀĞÀ»Áö¸¸ ¹Ù²ã ÁØ´Ù (Èò»öÀº ¸Ç ¸¶Áö¸· ¹­À½)
 	int index = flash ? COLOR_COUNT * SHADE_COUNT : m_color * SHADE_COUNT + GetShade();
 	int idleY = FRAME_SIZE * 2 * index;
 	m_idle->SetLeftTop({ 0, idleY });
 	m_hop->SetLeftTop({ 0, idleY + FRAME_SIZE });
 	if (m_land != nullptr)
-		m_land->SetLeftTop({ FRAME_SIZE * LAND_FRAME, idleY + FRAME_SIZE });
+		m_land->SetLeftTop({ FRAME_SIZE * LAND_FRAME, idleY + FRAME_SIZE });	
 }
 
 int Slime::GetShade() const
 {
-	// ìƒì€ ì²´ë ¥ë§Œí¼ ì–´ë‘ìš´ ë‹¨ê³„ë¡œ (ì²´ë ¥ì´ ê°€ë“ì´ë©´ 0, ê±°ì˜ ì—†ìœ¼ë©´ 4)
+	// ÀÒÀº Ã¼·Â¸¸Å­ ¾îµÎ¿î ´Ü°è·Î (Ã¼·ÂÀÌ °¡µæÀÌ¸é 0, °ÅÀÇ ¾øÀ¸¸é 4)
 	long long maxHp = m_health->GetMaxHp();
 	long long lost = maxHp - m_health->GetHp();
 	int shade = (int)(lost * SHADE_COUNT / maxHp);
