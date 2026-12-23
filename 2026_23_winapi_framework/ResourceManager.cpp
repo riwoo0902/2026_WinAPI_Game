@@ -9,6 +9,9 @@ bool ResourceManager::Init()
 	GetModuleFileName(nullptr, pathBuf, MAX_PATH);
 	fs::path parentPath = fs::path(pathBuf).parent_path();
 	m_resPath = parentPath.parent_path() / L"build" / L"Resource";
+	// 배포한 build 폴더의 이름이 바뀌어도 실행되도록, exe 옆의 Resource 폴더도 찾아본다
+	if (!fs::exists(m_resPath))
+		m_resPath = parentPath / L"Resource";
 	if (!fs::exists(m_resPath))
 		return false;
 	RegisterTextures();

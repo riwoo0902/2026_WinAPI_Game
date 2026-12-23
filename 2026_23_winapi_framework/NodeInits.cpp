@@ -341,7 +341,7 @@ vector<TechTreeNode*> NodeInits::InitTechTreeNodes(Scene* scene)
 	return nodes;
 }
 
-TechTreeNode* NodeInits::CreateNode(Scene* scene, const wstring& key, Vector2 pos, wstring data, long long goldCost, std::function<void()> upgradeEvt)
+TechTreeNode* NodeInits::CreateNode(Scene* scene, const wstring& key, Vector2 pos, wstring data, long long goldCost, TechTreeNode::Event upgradeEvt)
 {
 	TechTreeNode* node = scene->AddObject<TechTreeNode>(Layer::Default);
 

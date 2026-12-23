@@ -18,6 +18,7 @@ enum class NodeState
 
 class TechTreeNode : public Object
 {
+public:
 	using Event = std::function<void()>;
 public:
 	TechTreeNode();

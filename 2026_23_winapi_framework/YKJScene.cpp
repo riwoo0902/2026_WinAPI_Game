@@ -151,6 +151,15 @@ void YKJScene::OnUpdate()
 		return;
 	}
 
+	// 목표 수만큼 잡은 순간 바로 다음 라운드로 넘어간다 (막대가 차는 것은 뒤따라오는 연출이다)
+	// 시간이 끝나는 순간에 다 잡은 것도 인정하도록 시간보다 먼저 확인한다
+	// 한 번에 많이 잡아서 목표를 넘겼으면, 남은 수는 다음 라운드에 이어서 센다
+	if (m_gauge->IsCleared())
+	{
+		NextRound();
+		return;
+	}
+
 	m_remainTime -= fDT;
 	if (m_remainTime <= 0.f)
 	{
@@ -158,14 +167,6 @@ void YKJScene::OnUpdate()
 		m_state = BattleState::End;
 		m_stateTimer = 0.f;
 		m_range->SetActive(false);
-		return;
-	}
-
-	// 알갱이가 날아와 막대의 칸이 다 찼으면 다음 라운드로 넘어간다
-	// 한 번에 많이 잡아서 알갱이가 남았으면, 남은 것은 다음 막대에 이어서 들어간다
-	if (m_gauge->IsFull())
-	{
-		NextRound();
 		return;
 	}
 
@@ -192,9 +193,9 @@ void YKJScene::NextRound()
 {
 	++m_round;
 
-	// 시간은 더하지 않고 처음 값으로 다시 맞춘다. 가득 찬 막대는 치우고 다음 라운드의 막대를 꺼낸다
+	// 시간은 더하지 않고 처음 값으로 다시 맞춘다. 막대는 꽉 찬 뒤에 알아서 다음 라운드 것으로 바뀐다
 	m_remainTime = GetRoundTime();
-	m_gauge->NextGauge(GetTargetKill(), m_round);
+	m_gauge->NextRound(GetTargetKill(), m_round);
 
 	// 남아 있는 슬라임은 그대로 두고, 라운드 수에 비례한 만큼을 한꺼번에 더 내보낸다
 	// 2라운드 6마리, 3라운드 9마리 ... 단, 이번 라운드의 최대 수는 넘기지 않는다

@@ -34,9 +34,11 @@ static bool BoxCircle(Vec2 centerBox, Vec2 halfBox, float rad, Vec2 circleCenter
 //}
 void CollisionManager::Update()
 {
-	// 충돌 모양 보기 켜기/끄기
+	// 충돌 모양 보기 켜기/끄기 (디버그 빌드에서만. 릴리즈 빌드는 콜라이더를 절대 그리지 않는다)
+#ifdef _DEBUG
 	if (GET_KEYDOWN(Key::F1))
 		Collider::ToggleShow();
+#endif
 
 	// 1. 이번 프레임 검사할 것만 레이어별 통에 (꺼진 것 빼고)
 	for (vector<Collider*>& list : m_byLayer)

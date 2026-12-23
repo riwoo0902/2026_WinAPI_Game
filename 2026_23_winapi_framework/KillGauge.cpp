@@ -91,6 +91,9 @@ void KillGauge::ReportKill(Vec2 pos)
 
 void KillGauge::Start(int target)
 {
+	m_killCount = 0;
+	m_killTarget = target;
+	m_nexts.clear();
 	m_current = 0;
 	m_target = target;
 	m_round = 1;
@@ -98,6 +101,14 @@ void KillGauge::Start(int target)
 	s_reports.clear();
 	m_isBurst = false;
 	m_chain = 0;
+}
+
+void KillGauge::NextRound(int target, int round)
+{
+	// 목표보다 더 잡은 수는 버리지 않고 다음 라운드로 넘긴다
+	m_killCount -= m_killTarget;
+	m_killTarget = target;
+	m_nexts.push_back({ target, round });
 }
 
 void KillGauge::NextGauge(int target, int round)
@@ -132,6 +143,7 @@ void KillGauge::Update()
 	m_labelTimer += fDT;
 
 	TakeReports();
+	FinishOldOrbs();
 	UpdateOrbs();
 
 	if (m_isBurst)
@@ -151,6 +163,37 @@ void KillGauge::Update()
 	{
 		m_streak = 0;
 		m_chain = 0;
+	}
+
+	// 막대가 꽉 찼으면 이미 넘어간 라운드의 막대로 바꾼다
+	if (IsFull() && !m_nexts.empty())
+		OpenNextGauge();
+}
+
+void KillGauge::OpenNextGauge()
+{
+	NextInfo next = m_nexts.front();
+	m_nexts.erase(m_nexts.begin());
+	NextGauge(next.target, next.round);
+}
+
+void KillGauge::FinishOldOrbs()
+{
+	// 새 알갱이가 나오면 앞의 알갱이는 연출을 기다리지 않고 바로 칸을 채운다
+	// 그래서 날아가는 알갱이는 항상 맨 마지막 하나뿐이고, 몰아서 잡아도 막대가 밀리지 않는다
+	while (m_orbs.size() > 1)
+	{
+		if (m_current >= m_target)
+		{
+			// 막대가 꽉 찼는데 다음 라운드가 아직 안 정해졌으면, 정해진 뒤에 이어서 채운다
+			if (m_nexts.empty())
+				return;
+			OpenNextGauge();
+		}
+
+		++m_streak;
+		Arrive();
+		m_orbs.erase(m_orbs.begin());
 	}
 }
 
@@ -175,6 +218,7 @@ void KillGauge::TakeReports()
 		m_orbs.push_back(orb);
 	}
 
+	m_killCount += (int)s_reports.size();
 	s_reports.clear();
 }
 
